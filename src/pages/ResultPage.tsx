@@ -119,6 +119,7 @@ function ResultView({
     aiInstructionPrompt: settings.aiInstructionPrompt,
     includeSource: settings.includeSource,
     question: settings.includeQuestion ? question.value : undefined,
+    includeFullResult: settings.includeFullResult,
   })
   const hasAiInstruction = settings.aiInstruction && settings.aiInstructionPrompt.trim().length > 0
   const hasQuestion = settings.includeQuestion && question.value.trim().length > 0

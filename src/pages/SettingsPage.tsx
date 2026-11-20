@@ -40,6 +40,7 @@ export function SettingsPage() {
     setAiInstructionPrompt,
     setIncludeSource,
     setIncludeQuestion,
+    setIncludeFullResult,
     setAnimation,
     setScreenFx,
     setSound,
@@ -207,6 +208,19 @@ export function SettingsPage() {
                 开
               </ToggleBtn>
               <ToggleBtn active={!settings.includeQuestion} onClick={() => setIncludeQuestion(false)}>
+                关
+              </ToggleBtn>
+            </div>
+          </SettingRow>
+          <SettingRow
+            title="附上变卦完整六爻"
+            description="默认只复制动爻变出的那一爻。开启后在排盘末尾另列变卦全部六爻，没有动的爻位也写上，并注明仅作对照；六爻安静时没有变卦，不会附上。"
+          >
+            <div className="flex shrink-0 gap-1" role="group" aria-label="附上变卦完整六爻开关">
+              <ToggleBtn active={settings.includeFullResult} onClick={() => setIncludeFullResult(true)}>
+                开
+              </ToggleBtn>
+              <ToggleBtn active={!settings.includeFullResult} onClick={() => setIncludeFullResult(false)}>
                 关
               </ToggleBtn>
             </div>

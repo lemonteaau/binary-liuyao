@@ -57,4 +57,41 @@ describe('lineTransformOf 动爻与变爻的关系', () => {
     expect(text).toContain('变 官鬼戊子水\n')
     expect(text).toMatch(/变 妻财戊申金\n/)
   })
+
+  it('开启变卦完整六爻时另列变卦六爻，静爻之位一并写出', () => {
+    const chart = generateChart({
+      inputMethod: 'manual',
+      rawLines: [7, 6, 7, 9, 7, 9],
+      when: new Date('2026-10-04T15:30:00+08:00'),
+      timezone: 'Asia/Shanghai',
+    })
+    expect(formatRawText(chart, { includeAiInstruction: false })).not.toContain('变卦六爻')
+
+    const text = formatRawText(chart, { includeAiInstruction: false, includeFullResult: true, includeSource: true })
+    expect(text).toContain([
+      '动爻汇总：上爻、四爻、二爻',
+      '',
+      '变卦六爻（静爻之位仅作对照，不作化出论）：',
+      '上爻：官鬼戊子水（动爻所化）',
+      '五爻：子孙戊戌土',
+      '四爻：妻财戊申金（动爻所化）',
+      '三爻：子孙甲辰土',
+      '二爻：父母甲寅木（动爻所化）',
+      '初爻：官鬼甲子水',
+      '',
+      '排盘来源：',
+    ].join('\n'))
+  })
+
+  it('六爻安静时没有变卦，即使开启也不附上变卦六爻', () => {
+    const chart = generateChart({
+      inputMethod: 'manual',
+      rawLines: [7, 8, 7, 7, 7, 7],
+      when: new Date('2026-10-04T15:30:00+08:00'),
+      timezone: 'Asia/Shanghai',
+    })
+    const text = formatRawText(chart, { includeAiInstruction: false, includeFullResult: true })
+    expect(text).toContain('动爻汇总：无（六爻安静）')
+    expect(text).not.toContain('变卦六爻')
+  })
 })

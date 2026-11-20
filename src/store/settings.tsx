@@ -20,6 +20,8 @@ export interface Settings {
   includeSource: boolean
   /** 复制排盘时附上结果页填写的所问之事 */
   includeQuestion: boolean
+  /** 复制排盘时附上变卦完整六爻（含静爻之位），默认关闭 */
+  includeFullResult: boolean
   animation: boolean
   screenFx: boolean
   /** 起卦音效，默认关闭 */
@@ -37,6 +39,7 @@ function loadSettings(): Settings {
     aiInstructionPrompt: DEFAULT_AI_INSTRUCTION,
     includeSource: true,
     includeQuestion: false,
+    includeFullResult: false,
     animation: true,
     screenFx: true,
     sound: false,
@@ -68,6 +71,9 @@ function loadSettings(): Settings {
       aiInstruction: typeof stored.aiInstruction === 'boolean' ? stored.aiInstruction : defaults.aiInstruction,
       includeSource: typeof stored.includeSource === 'boolean' ? stored.includeSource : defaults.includeSource,
       includeQuestion: typeof stored.includeQuestion === 'boolean' ? stored.includeQuestion : defaults.includeQuestion,
+      includeFullResult: typeof stored.includeFullResult === 'boolean'
+        ? stored.includeFullResult
+        : defaults.includeFullResult,
       animation: typeof stored.animation === 'boolean' ? stored.animation : defaults.animation,
       screenFx: typeof stored.screenFx === 'boolean' ? stored.screenFx : defaults.screenFx,
       sound: typeof stored.sound === 'boolean' ? stored.sound : defaults.sound,
@@ -96,6 +102,7 @@ interface SettingsContextValue {
   setAiInstructionPrompt: (prompt: string) => void
   setIncludeSource: (on: boolean) => void
   setIncludeQuestion: (on: boolean) => void
+  setIncludeFullResult: (on: boolean) => void
   setAnimation: (on: boolean) => void
   setScreenFx: (on: boolean) => void
   setSound: (on: boolean) => void
@@ -174,6 +181,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     (includeQuestion: boolean) => update({ includeQuestion }),
     [update],
   )
+  const setIncludeFullResult = useCallback(
+    (includeFullResult: boolean) => update({ includeFullResult }),
+    [update],
+  )
   const setAnimation = useCallback((animation: boolean) => update({ animation }), [update])
   const setScreenFx = useCallback((screenFx: boolean) => update({ screenFx }), [update])
   const setSound = useCallback((sound: boolean) => update({ sound }), [update])
@@ -190,6 +201,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setAiInstructionPrompt,
       setIncludeSource,
       setIncludeQuestion,
+      setIncludeFullResult,
       setAnimation,
       setScreenFx,
       setSound,
@@ -205,6 +217,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setAiInstructionPrompt,
       setIncludeSource,
       setIncludeQuestion,
+      setIncludeFullResult,
       setAnimation,
       setScreenFx,
       setSound,

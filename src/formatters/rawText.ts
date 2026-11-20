@@ -14,6 +14,8 @@ export interface RawTextOptions {
   includeSource?: boolean
   /** 用户填写的所问之事；为空时不输出 */
   question?: string
+  /** 是否在动爻汇总后列出变卦全部六爻（含静爻所在之位）；静卦无变卦时不输出 */
+  includeFullResult?: boolean
 }
 
 const LINE_NAMES = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'] as const
@@ -99,6 +101,18 @@ export function formatRawText(chart: ChartData, options: RawTextOptions): string
     .sort((a, b) => b.index - a.index)
     .map((line) => LINE_NAMES[line.index])
   out.push(`动爻汇总：${movingNames.length > 0 ? movingNames.join('、') : '无（六爻安静）'}`)
+
+  // 变卦完整六爻：静爻之位按传统不作化出论，标题注明仅作对照，避免读者或 AI 当成变化去断
+  if (options.includeFullResult && movingNames.length > 0) {
+    out.push('')
+    out.push('变卦六爻（静爻之位仅作对照，不作化出论）：')
+    for (let i = lines.length - 1; i >= 0; i--) {
+      const line = lines[i]!
+      const r = line.result
+      const mark = line.mutating ? '（动爻所化）' : ''
+      out.push(`${LINE_NAMES[i]}：${r.relation}${r.najia.stem}${r.najia.branch}${r.najia.element}${mark}`)
+    }
+  }
 
   if (options.includeSource) {
     out.push('')

@@ -241,6 +241,20 @@ describe('AI 指令设置', () => {
       .toBe('请先用白话总结，再逐项分析。')
   })
 
+  it('附上变卦完整六爻默认关闭，开启后写入本地存储', () => {
+    render(
+      <SettingsProvider>
+        <MemoryRouter><SettingsPage /></MemoryRouter>
+      </SettingsProvider>,
+    )
+
+    const group = screen.getByRole('group', { name: '附上变卦完整六爻开关' })
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).includeFullResult).toBe(false)
+
+    fireEvent.click(within(group).getByRole('button', { name: '开' }))
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).includeFullResult).toBe(true)
+  })
+
   it('本地存储不可用时明确提示保存失败', async () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('storage unavailable')
