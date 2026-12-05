@@ -2,9 +2,21 @@ import { TRIGRAMS } from '@/data/trigrams'
 import { zhouyiTextByKingWen } from '@/data/zhouyi'
 import { INPUT_METHOD_LABELS, lineTransformOf } from '@/engine'
 import { bitsToString } from '@/engine/binary'
+import { hexagramEn } from '@/lib/gua-en'
+import {
+  INPUT_METHOD_LABELS_EN,
+  LINE_SHORT_EN,
+  LINE_TRANSFORM_EN,
+  SHEN_SHA_EN,
+  SIX_RELATION_EN,
+  SIX_SPIRIT_EN,
+  TRIGRAM_EN,
+  hexStateMetaEn,
+  type Locale,
+} from '@/lib/i18n'
 import { isXunKong, LINE_NAMES, shenshaPosition } from '@/lib/reading-marks'
 import { formatTimezoneWithOffset, parseGregorianToDate } from '@/lib/timezone-display'
-import type { ChartData, ChartLine, HexStateInfo, LineTransform, NajiaLine } from '@/types'
+import type { ChartData, ChartLine, HexStateInfo, NajiaLine } from '@/types'
 
 export const SHARE_IMAGE_SITE = 'liuyao.lemontea.xyz'
 
@@ -41,9 +53,11 @@ const STATIC_RESULT_ALPHA = 0.42
 export interface ShareImageOptions {
   sessionId?: string
   ordinal?: number | null
+  locale?: Locale
 }
 
 export interface ShareImageModel {
+  locale: Locale
   title: string
   subtitle: string
   session: string
@@ -89,7 +103,7 @@ interface ShareLineModel {
   primary: ShareNajiaModel
   fuShen: ShareNajiaModel | null
   result: ShareNajiaModel
-  transform: LineTransform | null
+  transform: string | null
 }
 
 interface ShareClassicsModel {
@@ -121,61 +135,67 @@ export function buildShareImageModel(
   chart: ChartData,
   options: ShareImageOptions = {},
 ): ShareImageModel {
+  const locale = options.locale ?? 'zh'
+  const isEn = locale === 'en'
   const hasMutation = chart.mutationMask !== 0
   const { calendar } = chart
 
   return {
-    title: 'HEX//64 六爻排盘',
-    subtitle: `${INPUT_METHOD_LABELS[chart.inputMethod]} · ${calendar.gregorian}`,
-    session: options.sessionId ? `排盘 ${options.sessionId}` : '本地排盘',
+    locale,
+    title: isEn ? 'HEX//64 LIU YAO CHART' : 'HEX//64 六爻排盘',
+    subtitle: `${isEn ? INPUT_METHOD_LABELS_EN[chart.inputMethod] : INPUT_METHOD_LABELS[chart.inputMethod]} · ${calendar.gregorian}`,
+    session: options.sessionId
+      ? (isEn ? `Chart ${options.sessionId}` : `排盘 ${options.sessionId}`)
+      : (isEn ? 'Local Chart' : '本地排盘'),
     ordinal: typeof options.ordinal === 'number'
-      ? `全局第 ${options.ordinal.toLocaleString('zh-CN')} 次起卦`
+      ? (isEn ? `Global Cast #${options.ordinal.toLocaleString('en-US')}` : `全局第 ${options.ordinal.toLocaleString('zh-CN')} 次起卦`)
       : options.ordinal === null
-        ? '全局序号登记中'
+        ? (isEn ? 'Assigning global number…' : '全局序号登记中')
         : null,
     hasMutation,
-    primary: stateModel('本卦', chart.primary, chart.mutationMask),
-    result: stateModel('变卦', chart.result, chart.mutationMask),
+    primary: stateModel(isEn ? 'Primary' : '本卦', chart.primary, chart.mutationMask, locale),
+    result: stateModel(isEn ? 'Changed' : '变卦', chart.result, chart.mutationMask, locale),
     mutationMask: bitsToString(chart.mutationMask),
     dates: [
-      { label: '公历', value: calendar.gregorian },
-      { label: '农历', value: `${calendar.lunarText}日 · ${calendar.hourZhi}时` },
+      { label: isEn ? 'Solar' : '公历', value: calendar.gregorian },
+      { label: isEn ? 'Lunar' : '农历', value: `${calendar.lunarText}日 · ${calendar.hourZhi}时` },
       {
-        label: '时区',
+        label: isEn ? 'Zone' : '时区',
         value: formatTimezoneWithOffset(
           calendar.timezone,
           calendar.utcOffset,
           parseGregorianToDate(calendar.gregorian, calendar.utcOffset),
+          locale,
         ),
       },
     ],
     pillars: [
-      { label: '年柱', value: calendar.ganzhi.year },
-      { label: '月柱', value: calendar.ganzhi.month },
-      { label: '日柱', value: calendar.ganzhi.day },
-      { label: '时柱', value: calendar.ganzhi.hour },
-      { label: '旬空', value: calendar.xunKong.join('') },
+      { label: isEn ? 'Year' : '年柱', value: calendar.ganzhi.year },
+      { label: isEn ? 'Month' : '月柱', value: calendar.ganzhi.month },
+      { label: isEn ? 'Day' : '日柱', value: calendar.ganzhi.day },
+      { label: isEn ? 'Hour' : '时柱', value: calendar.ganzhi.hour },
+      { label: isEn ? 'Empty' : '旬空', value: calendar.xunKong.join('') },
       {
-        label: '卦身',
+        label: isEn ? 'Body' : '卦身',
         value: chart.guaShen.branch,
-        note: chart.guaShen.onHexagram ? '已上卦' : '未上卦',
+        note: chart.guaShen.onHexagram ? (isEn ? 'In' : '已上卦') : (isEn ? 'Out' : '未上卦'),
       },
     ],
     lines: [...chart.lines]
       .sort((a, b) => b.index - a.index)
-      .map((line) => lineModel(chart, line)),
+      .map((line) => lineModel(chart, line, locale)),
     classics: {
-      primary: classicModel('本卦', chart.primary, chart.mutationMask, true),
-      result: hasMutation ? classicModel('变卦', chart.result, chart.mutationMask, false) : null,
+      primary: classicModel(isEn ? 'Primary' : '本卦', chart.primary, chart.mutationMask, true, locale),
+      result: hasMutation ? classicModel(isEn ? 'Changed' : '变卦', chart.result, chart.mutationMask, false, locale) : null,
     },
     shensha: chart.shensha
       .filter((entry) => entry.branches.length > 0)
       .map((entry) => ({
-        name: entry.name,
+        name: isEn ? (SHEN_SHA_EN[entry.id] ?? entry.name) : entry.name,
         branches: entry.branches.join(''),
-        position: shenshaPosition(entry, chart),
+        position: shenshaPosition(entry, chart, locale),
       })),
-    footer: SHARE_IMAGE_SITE,
+    footer: isEn ? `${SHARE_IMAGE_SITE}/en` : SHARE_IMAGE_SITE,
   }
 }
 
@@ -231,39 +251,58 @@ export async function shareOrDownloadImage(
   return 'downloaded'
 }
 
-function stateModel(label: string, state: HexStateInfo, mutationMask: number): ShareStateModel {
+function stateModel(
+  label: string,
+  state: HexStateInfo,
+  mutationMask: number,
+  locale: Locale,
+): ShareStateModel {
   const upper = TRIGRAMS[state.record.upperKey]
   const lower = TRIGRAMS[state.record.lowerKey]
+  const isEn = locale === 'en'
+  const en = hexagramEn(state.record.kingWenNumber)
   return {
     label,
-    name: state.record.chineseName,
+    name: isEn ? `${en.pinyin} (${state.record.chineseName})` : state.record.chineseName,
     binary: state.binary,
     bits: state.bits,
     flipped: [...state.binary].map((_, position) => Boolean((mutationMask >> (5 - position)) & 1)),
     hexNumber: `HEX ${String(state.record.kingWenNumber).padStart(2, '0')}`,
-    palace: [state.palace, state.palaceRank, state.attribute].filter(Boolean).join(' · '),
-    trigrams: `上${upper.name}${upper.symbol} 下${lower.name}${lower.symbol}`,
+    palace: isEn
+      ? hexStateMetaEn(state)
+      : [state.palace, state.palaceRank, state.attribute].filter(Boolean).join(' · '),
+    trigrams: isEn
+      ? `Up ${TRIGRAM_EN[state.record.upperKey].name} / Low ${TRIGRAM_EN[state.record.lowerKey].name}`
+      : `上${upper.name}${upper.symbol} 下${lower.name}${lower.symbol}`,
   }
 }
 
-function lineModel(chart: ChartData, line: ChartLine): ShareLineModel {
+function lineModel(chart: ChartData, line: ChartLine, locale: Locale): ShareLineModel {
+  const isEn = locale === 'en'
   const fuShen = chart.fuShen.find((entry) => entry.index === line.index)
+  const transform = lineTransformOf(line)
   return {
-    name: LINE_NAMES[line.index] ?? `第${line.index + 1}爻`,
-    spirit: line.primary.spirit ?? '—',
+    name: isEn ? (LINE_SHORT_EN[line.index] ?? `L${line.index + 1}`) : (LINE_NAMES[line.index] ?? `第${line.index + 1}爻`),
+    spirit: line.primary.spirit
+      ? (isEn ? SIX_SPIRIT_EN[line.primary.spirit] : line.primary.spirit)
+      : '—',
     shiYing: line.primary.shiYing,
     yang: line.yang,
     resultYang: Boolean((chart.result.bits >> line.index) & 1),
     mutating: line.mutating,
-    moving: line.mutating ? (line.yang ? '老阳 · 动' : '老阴 · 动') : null,
-    primary: najiaModel(chart, line.primary.relation, line.primary.najia),
-    fuShen: fuShen ? najiaModel(chart, fuShen.relation, fuShen.najia) : null,
+    moving: line.mutating
+      ? (isEn ? (line.yang ? 'Old Yang · Moving' : 'Old Yin · Moving') : (line.yang ? '老阳 · 动' : '老阴 · 动'))
+      : null,
+    primary: najiaModel(chart, isEn ? SIX_RELATION_EN[line.primary.relation] : line.primary.relation, line.primary.najia),
+    fuShen: fuShen
+      ? najiaModel(chart, isEn ? SIX_RELATION_EN[fuShen.relation] : fuShen.relation, fuShen.najia)
+      : null,
     // 旬空只标在动爻化出的变爻上，静爻的变卦一侧只作对照
     result: {
-      ...najiaModel(chart, line.result.relation, line.result.najia),
+      ...najiaModel(chart, isEn ? SIX_RELATION_EN[line.result.relation] : line.result.relation, line.result.najia),
       kong: line.mutating && isXunKong(chart, line.result.najia.branch),
     },
-    transform: lineTransformOf(line),
+    transform: transform ? (isEn ? LINE_TRANSFORM_EN[transform] : transform) : null,
   }
 }
 
@@ -280,11 +319,13 @@ function classicModel(
   state: HexStateInfo,
   mutationMask: number,
   primary: boolean,
+  locale: Locale,
 ): ShareClassicHexagramModel {
   const classic = zhouyiTextByKingWen(state.record.kingWenNumber)
+  const en = hexagramEn(state.record.kingWenNumber)
   return {
     label,
-    name: state.record.chineseName,
+    name: locale === 'en' ? `${en.pinyin} (${state.record.chineseName})` : state.record.chineseName,
     statement: classic.statement,
     lines: classic.lines
       .map((line, index) => ({
@@ -412,7 +453,7 @@ function drawSummary(ctx: CanvasRenderingContext2D, model: ShareImageModel, y: n
   const cardWidth = (CONTENT_WIDTH - XOR_WIDTH) / 2
   drawStateCard(ctx, model.primary, PAD, y, cardWidth, model.hasMutation)
   if (model.hasMutation) {
-    drawXor(ctx, model.mutationMask, PAD + cardWidth, y)
+    drawXor(ctx, model.mutationMask, PAD + cardWidth, y, model.locale)
     drawStateCard(ctx, model.result, PAD + cardWidth + XOR_WIDTH, y, cardWidth, false)
     return
   }
@@ -427,10 +468,10 @@ function drawSummary(ctx: CanvasRenderingContext2D, model: ShareImageModel, y: n
   ctx.textAlign = 'center'
   setFont(ctx, 30)
   ctx.fillStyle = COLORS.ink
-  ctx.fillText('六爻安静', quietX + quietWidth / 2, y + SUMMARY_HEIGHT / 2 - 36)
+  ctx.fillText(model.locale === 'en' ? 'Static Hexagram' : '六爻安静', quietX + quietWidth / 2, y + SUMMARY_HEIGHT / 2 - 36)
   setFont(ctx, 22)
   ctx.fillStyle = COLORS.fog
-  ctx.fillText('无动爻，不生变卦', quietX + quietWidth / 2, y + SUMMARY_HEIGHT / 2 + 10)
+  ctx.fillText(model.locale === 'en' ? 'No moving lines' : '无动爻，不生变卦', quietX + quietWidth / 2, y + SUMMARY_HEIGHT / 2 + 10)
   ctx.textAlign = 'left'
 }
 
@@ -449,9 +490,9 @@ function drawStateCard(
   drawHexagram(ctx, state, markLines, x + 28, y + (SUMMARY_HEIGHT - glyphHeight) / 2 + 4, glyphWidth)
 
   const textX = x + 28 + glyphWidth + 28
-  setFont(ctx, 40, true)
+  const metaWidth = x + width - 24 - textX
   ctx.fillStyle = COLORS.ink
-  ctx.fillText(state.name, textX, y + 34)
+  drawFittedText(ctx, state.name, textX, y + 34, metaWidth, 40, 22)
 
   setFont(ctx, 28, true)
   let digitX = textX
@@ -461,7 +502,6 @@ function drawStateCard(
     digitX += ctx.measureText(digit).width + 6
   })
 
-  const metaWidth = x + width - 24 - textX
   ctx.fillStyle = COLORS.fog
   drawFittedText(ctx, state.hexNumber, textX, y + 138, metaWidth, 20, 16)
   drawFittedText(ctx, state.palace, textX, y + 166, metaWidth, 20, 16)
@@ -503,12 +543,12 @@ function drawLineGlyph(
   ctx.fillRect(x + width - segment, y, segment, height)
 }
 
-function drawXor(ctx: CanvasRenderingContext2D, mask: string, x: number, y: number): void {
+function drawXor(ctx: CanvasRenderingContext2D, mask: string, x: number, y: number, locale: Locale): void {
   const center = x + XOR_WIDTH / 2
   ctx.textAlign = 'center'
   setFont(ctx, 20)
   ctx.fillStyle = COLORS.fog
-  ctx.fillText('动爻', center, y + 66)
+  ctx.fillText(locale === 'en' ? 'Moving' : '动爻', center, y + 66)
   setFont(ctx, 22, true)
   ctx.fillStyle = COLORS.flux
   ctx.fillText(mask, center, y + 102)
@@ -527,23 +567,23 @@ const PILLAR_STRIP_HEIGHT = 104
 
 function measureCalendar(ctx: CanvasRenderingContext2D, model: ShareImageModel) {
   setFont(ctx, 24)
-  const timezone = model.dates.find((item) => item.label === '时区')?.value ?? ''
+  const timezone = model.dates[2]?.value ?? ''
   const lines = wrapText(ctx, timezone, CONTENT_WIDTH - 56 - CALENDAR_LABEL_WIDTH)
   return { lines, height: 34 + 44 + lines.length * 34 + 22 + PILLAR_STRIP_HEIGHT }
 }
 
 function drawCalendar(ctx: CanvasRenderingContext2D, model: ShareImageModel, layout: ShareLayout): void {
   const y = layout.calendarY
-  drawPanel(ctx, PAD, y, CONTENT_WIDTH, layout.calendarHeight, '历法')
-  const byLabel = new Map(model.dates.map((item) => [item.label, item.value]))
+  const isEn = model.locale === 'en'
+  drawPanel(ctx, PAD, y, CONTENT_WIDTH, layout.calendarHeight, isEn ? 'Calendar' : '历法')
   const x = PAD + 28
   const half = CONTENT_WIDTH / 2
 
-  drawDatum(ctx, '公历', byLabel.get('公历') ?? '', x, y + 34, half - 56)
-  drawDatum(ctx, '农历', byLabel.get('农历') ?? '', PAD + half, y + 34, half - 28)
+  drawDatum(ctx, model.dates[0]?.label ?? '公历', model.dates[0]?.value ?? '', x, y + 34, half - 56)
+  drawDatum(ctx, model.dates[1]?.label ?? '农历', model.dates[1]?.value ?? '', PAD + half, y + 34, half - 28)
   setFont(ctx, 20)
   ctx.fillStyle = COLORS.fog
-  ctx.fillText('时区', x, y + 80)
+  ctx.fillText(model.dates[2]?.label ?? '时区', x, y + 80)
   setFont(ctx, 24)
   ctx.fillStyle = COLORS.ink
   layout.timezoneLines.forEach((line, index) => {
@@ -628,22 +668,31 @@ function drawMatrix(ctx: CanvasRenderingContext2D, model: ShareImageModel, layou
   const xChange = xPrimary + sideWidth
   const xResult = xChange + CHANGE_WIDTH
 
-  drawPanel(ctx, PAD, y, CONTENT_WIDTH, height, '逐爻排盘')
+  const isEn = model.locale === 'en'
+  const matrixTag = isEn ? 'Line Matrix' : '逐爻排盘'
+  drawPanel(ctx, PAD, y, CONTENT_WIDTH, height, matrixTag)
   ctx.fillStyle = COLORS.surface
   ctx.fillRect(PAD + 1, y + 1, CONTENT_WIDTH - 2, MATRIX_HEAD_HEIGHT - 1)
-  drawPanelTag(ctx, PAD, y, '逐爻排盘')
+  drawPanelTag(ctx, PAD, y, matrixTag)
   const separators = model.hasMutation ? [xPrimary, xChange, xResult] : [xPrimary]
   separators.forEach((x) => strokeLine(ctx, x, y, x, y + height, COLORS.edge))
 
   const headY = y + 28
   ctx.textAlign = 'center'
-  setFont(ctx, 20)
+  setFont(ctx, isEn ? 16 : 20)
   ctx.fillStyle = COLORS.fog
-  ctx.fillText('爻位 / 六神', PAD + RAIL_WIDTH / 2, headY + 2)
-  if (model.hasMutation) ctx.fillText('变化', xChange + CHANGE_WIDTH / 2, headY + 2)
+  ctx.fillText(isEn ? 'Line / Spirit' : '爻位 / 六神', PAD + RAIL_WIDTH / 2, headY + 2)
+  if (model.hasMutation) ctx.fillText(isEn ? 'Chg' : '变化', xChange + CHANGE_WIDTH / 2, headY + 2)
   ctx.textAlign = 'left'
-  drawMatrixHead(ctx, '本卦', model.primary.name, model.hasMutation ? null : '六爻安静 · 无变卦', xPrimary + 22, headY)
-  if (model.hasMutation) drawMatrixHead(ctx, '变卦', model.result.name, null, xResult + 22, headY)
+  drawMatrixHead(
+    ctx,
+    isEn ? 'Primary' : '本卦',
+    model.primary.name,
+    model.hasMutation ? null : (isEn ? 'Static · No Change' : '六爻安静 · 无变卦'),
+    xPrimary + 22,
+    headY,
+  )
+  if (model.hasMutation) drawMatrixHead(ctx, isEn ? 'Changed' : '变卦', model.result.name, null, xResult + 22, headY)
 
   let rowY = y + MATRIX_HEAD_HEIGHT
   model.lines.forEach((line, row) => {
@@ -653,14 +702,14 @@ function drawMatrix(ctx: CanvasRenderingContext2D, model: ShareImageModel, layou
       ctx.fillStyle = 'rgba(255, 77, 106, 0.05)'
       ctx.fillRect(PAD + 1, rowY + 1, CONTENT_WIDTH - 2, rowHeight - 1)
     }
-    drawRail(ctx, line, PAD, rowY, rowHeight)
-    drawPrimaryCell(ctx, line, xPrimary, rowY, rowHeight)
+    drawRail(ctx, line, PAD, rowY, rowHeight, model.locale)
+    drawPrimaryCell(ctx, line, xPrimary, rowY, rowHeight, model.locale)
     if (model.hasMutation) {
       if (line.mutating) {
         ctx.textAlign = 'center'
         setFont(ctx, 28, true)
         ctx.fillStyle = COLORS.flux
-        ctx.fillText('变', xChange + CHANGE_WIDTH / 2, rowY + rowHeight / 2 - 15)
+        ctx.fillText(isEn ? '→' : '变', xChange + CHANGE_WIDTH / 2, rowY + rowHeight / 2 - 15)
         ctx.textAlign = 'left'
       }
       drawResultCell(ctx, line, xResult, rowY, rowHeight)
@@ -692,7 +741,14 @@ function drawMatrixHead(
   }
 }
 
-function drawRail(ctx: CanvasRenderingContext2D, line: ShareLineModel, x: number, y: number, height: number): void {
+function drawRail(
+  ctx: CanvasRenderingContext2D,
+  line: ShareLineModel,
+  x: number,
+  y: number,
+  height: number,
+  locale: Locale,
+): void {
   const center = x + RAIL_WIDTH / 2
   ctx.textAlign = 'center'
   setFont(ctx, 20)
@@ -700,18 +756,18 @@ function drawRail(ctx: CanvasRenderingContext2D, line: ShareLineModel, x: number
   ctx.fillText(line.name, center, y + height / 2 - 30)
   ctx.textAlign = 'left'
 
-  setFont(ctx, 24)
-  const spiritWidth = ctx.measureText(line.spirit).width
+  setFont(ctx, locale === 'en' ? 14 : 24)
+  const spiritWidth = Math.min(ctx.measureText(line.spirit).width, RAIL_WIDTH - (line.shiYing ? 46 : 12))
   const badgeSize = 32
-  const groupWidth = spiritWidth + (line.shiYing ? 10 + badgeSize : 0)
+  const groupWidth = spiritWidth + (line.shiYing ? 8 + badgeSize : 0)
   const startX = center - groupWidth / 2
-  const rowY = y + height / 2 + 2
+  const rowY = y + height / 2 + (locale === 'en' ? 6 : 2)
   ctx.fillStyle = COLORS.ink
-  ctx.fillText(line.spirit, startX, rowY)
+  ctx.fillText(line.spirit, startX, rowY, spiritWidth)
   if (line.shiYing) {
     // 世应是读卦的锚点：两者同一外观，只标位置
-    const badgeX = startX + spiritWidth + 10
-    const badgeY = rowY - 4
+    const badgeX = startX + spiritWidth + 8
+    const badgeY = y + height / 2 - 2
     ctx.fillStyle = 'rgba(61, 245, 198, 0.12)'
     ctx.fillRect(badgeX, badgeY, badgeSize, badgeSize)
     ctx.strokeStyle = COLORS.signal
@@ -733,6 +789,7 @@ function drawPrimaryCell(
   x: number,
   y: number,
   height: number,
+  locale: Locale,
 ): void {
   drawLineGlyph(ctx, line.yang, line.mutating, x + 22, y + height / 2 - 6, CELL_GLYPH_WIDTH, 12)
   const textX = x + CELL_TEXT_OFFSET
@@ -745,14 +802,15 @@ function drawPrimaryCell(
     cursorY += BADGE_HEIGHT
   }
   if (line.fuShen) {
+    const fuLabel = locale === 'en' ? 'Fu' : '伏神'
     cursorY += STACK_GAP
     ctx.fillStyle = COLORS.signal
     ctx.fillRect(textX, cursorY + 3, 2, 20)
     setFont(ctx, 19)
-    ctx.fillText('伏神', textX + 10, cursorY + 2)
-    let cursor = textX + 10 + ctx.measureText('伏神').width + 10
+    ctx.fillText(fuLabel, textX + 10, cursorY + 2)
+    let cursor = textX + 10 + ctx.measureText(fuLabel).width + 10
     ctx.fillStyle = COLORS.fog
-    const text = `${line.fuShen.relation}${line.fuShen.najia}`
+    const text = `${line.fuShen.relation} ${line.fuShen.najia}`.trim()
     ctx.fillText(text, cursor, cursorY + 2)
     cursor += ctx.measureText(text).width + 8
     if (line.fuShen.kong) drawKong(ctx, cursor, cursorY)
@@ -891,20 +949,22 @@ function measureClassicRows(ctx: CanvasRenderingContext2D, classics: ShareClassi
 
 function drawClassics(ctx: CanvasRenderingContext2D, model: ShareImageModel, layout: ShareLayout): void {
   const y = layout.classicsY
+  const isEn = model.locale === 'en'
+  const classicsTag = isEn ? 'Zhouyi Text' : '周易原文'
   const columns = classicColumns(model.classics)
   const { columnWidth, labelWidth } = classicLayout(columns.length)
-  drawPanel(ctx, PAD, y, CONTENT_WIDTH, layout.classicsHeight, '周易原文')
+  drawPanel(ctx, PAD, y, CONTENT_WIDTH, layout.classicsHeight, classicsTag)
 
   let rowY = y
   layout.classicRows.forEach((row) => {
     if (row.kind === 'head') {
       ctx.fillStyle = COLORS.surface
       ctx.fillRect(PAD + 1, rowY + 1, CONTENT_WIDTH - 2, row.height - 1)
-      drawPanelTag(ctx, PAD, y, '周易原文')
+      drawPanelTag(ctx, PAD, y, classicsTag)
       columns.forEach((column, index) => {
         const x = PAD + index * columnWidth + 24
         const hexNumber = index === 0 ? model.primary.hexNumber : model.result.hexNumber
-        const label = model.hasMutation ? column.label : `${column.label} · 无变爻`
+        const label = model.hasMutation ? column.label : `${column.label} · ${isEn ? 'Static' : '无变爻'}`
         setFont(ctx, 18)
         ctx.fillStyle = COLORS.fog
         ctx.fillText(`${label} / ${hexNumber}`, x, rowY + 30)
@@ -927,7 +987,7 @@ function drawClassics(ctx: CanvasRenderingContext2D, model: ShareImageModel, lay
         ctx.fillText(item.label, x + 24, rowY + 18)
         if (item.mutating) {
           setFont(ctx, 16)
-          ctx.fillText('动爻', x + 24, rowY + 44)
+          ctx.fillText(isEn ? 'Moving' : '动爻', x + 24, rowY + 44)
         }
         setFont(ctx, CLASSIC_TEXT_SIZE)
         ctx.fillStyle = COLORS.ink
@@ -945,7 +1005,13 @@ function drawClassics(ctx: CanvasRenderingContext2D, model: ShareImageModel, lay
   }
   setFont(ctx, 18)
   ctx.fillStyle = COLORS.fog
-  ctx.fillText('仅录《周易》卦辞与爻辞，不含彖传、象传。', PAD + 24, rowY + 16)
+  ctx.fillText(
+    isEn
+      ? 'Original classical Zhouyi hexagram & line texts (excluding commentary wings).'
+      : '仅录《周易》卦辞与爻辞，不含彖传、象传。',
+    PAD + 24,
+    rowY + 16,
+  )
 }
 
 /* ---------------------------------- */
@@ -995,11 +1061,19 @@ function shenshaChipWidth(ctx: CanvasRenderingContext2D, item: ShareShenshaModel
 
 function drawShensha(ctx: CanvasRenderingContext2D, model: ShareImageModel, layout: ShareLayout): void {
   const y = layout.shenshaY
-  drawPanel(ctx, PAD, y, CONTENT_WIDTH, layout.shenshaHeight, `神煞 · ${model.shensha.length} 项`)
+  const isEn = model.locale === 'en'
+  drawPanel(
+    ctx,
+    PAD,
+    y,
+    CONTENT_WIDTH,
+    layout.shenshaHeight,
+    isEn ? `Shen Sha · ${model.shensha.length}` : `神煞 · ${model.shensha.length} 项`,
+  )
   if (layout.shenshaChips.length === 0) {
     setFont(ctx, 22)
     ctx.fillStyle = COLORS.fog
-    ctx.fillText('本次无神煞命中', PAD + 24, y + 38)
+    ctx.fillText(isEn ? 'No Spirit Stars matched' : '本次无神煞命中', PAD + 24, y + 38)
     return
   }
 
@@ -1028,12 +1102,13 @@ function drawShensha(ctx: CanvasRenderingContext2D, model: ShareImageModel, layo
 }
 
 function drawFooter(ctx: CanvasRenderingContext2D, model: ShareImageModel, y: number): void {
+  const isEn = model.locale === 'en'
   strokeLine(ctx, PAD, y, WIDTH - PAD, y, COLORS.edgeBright)
   setFont(ctx, 24)
   ctx.fillStyle = COLORS.fog
-  ctx.fillText('完整排盘由 HEX//64 在本地生成', PAD, y + 34)
+  ctx.fillText(isEn ? 'Generated locally by HEX//64' : '完整排盘由 HEX//64 在本地生成', PAD, y + 34)
   ctx.fillStyle = COLORS.signal
-  const websiteLabel = `官方网站 · ${model.footer}`
+  const websiteLabel = isEn ? `Website · ${model.footer}` : `官方网站 · ${model.footer}`
   const websiteX = WIDTH - PAD - ctx.measureText(websiteLabel).width
   drawGlobeIcon(ctx, websiteX - 21, y + 46, 10)
   ctx.fillText(websiteLabel, websiteX, y + 34)

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
+import { useLocale } from '@/lib/i18n'
 
 interface CopyButtonProps {
   label: string
@@ -23,6 +24,8 @@ export function CopyButton({
   onCopied,
   children,
 }: CopyButtonProps) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const [state, setState] = useState<CopyState>('idle')
   const [fallbackText, setFallbackText] = useState<string | null>(null)
   const resetTimerRef = useRef<number | null>(null)
@@ -59,15 +62,19 @@ export function CopyButton({
         className={cn('btn', variant === 'primary' && 'btn-primary', className)}
         aria-live="polite"
       >
-        {state === 'ok' ? '[ 已复制 ✓ ]' : state === 'fail' ? '[ 复制失败 ]' : (children ?? label)}
+        {state === 'ok'
+          ? (isEn ? '[ Copied ✓ ]' : '[ 已复制 ✓ ]')
+          : state === 'fail'
+            ? (isEn ? '[ Copy failed ]' : '[ 复制失败 ]')
+            : (children ?? label)}
       </button>
       {state === 'fail' && fallbackText !== null && (
         <div className="panel p-3" role="alert">
           <p className="mb-2 text-[0.9375rem] tracking-widest text-flux">
-            复制失败 // 请手动选择文本
+            {isEn ? 'Copy failed // Select text manually' : '复制失败 // 请手动选择文本'}
           </p>
           <textarea
-            aria-label="可手动复制的文本"
+            aria-label={isEn ? 'Text to copy manually' : '可手动复制的文本'}
             readOnly
             value={fallbackText}
             onFocus={(e) => e.currentTarget.select()}

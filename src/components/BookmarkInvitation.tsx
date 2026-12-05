@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { BookmarkSimple } from '@phosphor-icons/react'
 import { useLocation } from 'react-router-dom'
 import { IS_DEV_SERVER } from '@/lib/dev-server'
+import { useLocale, type Locale } from '@/lib/i18n'
 import {
   BOOKMARK_PROMPT_STATE_CHANGED_EVENT,
   BOOKMARK_PROMPT_STORAGE_KEY,
@@ -21,6 +22,8 @@ export function BookmarkInvitation({
   onVisibilityChange,
 }: BookmarkInvitationProps) {
   const location = useLocation()
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const platform = detectPlatform()
   const isLocalPreview = import.meta.env.DEV &&
     new URLSearchParams(location.search).get('bookmark-preview') === '1'
@@ -98,23 +101,25 @@ export function BookmarkInvitation({
       <button
         type="button"
         className="feedback-invitation-close"
-        aria-label="关闭快捷访问提示，以后不再提示"
-        title="以后不再提示"
+        aria-label={isEn ? 'Dismiss quick-access tip permanently' : '关闭快捷访问提示，以后不再提示'}
+        title={isEn ? 'Do not show again' : '以后不再提示'}
         onClick={closeInvitation}
       >
         ×
       </button>
       <p className="bookmark-invitation-kicker">
         <BookmarkSimple size={15} weight="regular" aria-hidden="true" />
-        快速返回
+        {isEn ? 'Quick Access' : '快速返回'}
       </p>
       <h2 id="bookmark-invitation-title">
-        {platform.mobile ? '把 HEX//64 留在手边' : '把 HEX//64 加入书签'}
+        {isEn
+          ? (platform.mobile ? 'Keep HEX//64 handy' : 'Bookmark HEX//64')
+          : (platform.mobile ? '把 HEX//64 留在手边' : '把 HEX//64 加入书签')}
       </h2>
-      <p>{bookmarkInstructions(platform)}</p>
+      <p>{bookmarkInstructions(platform, locale)}</p>
       <div className="feedback-invitation-actions">
         <button type="button" className="btn btn-primary" onClick={closeInvitation}>
-          知道了
+          {isEn ? 'Got it' : '知道了'}
         </button>
       </div>
     </aside>
@@ -130,7 +135,16 @@ function detectPlatform(): { mobile: boolean; ios: boolean } {
   return { mobile, ios }
 }
 
-function bookmarkInstructions(platform: { mobile: boolean; ios: boolean }): string {
+function bookmarkInstructions(platform: { mobile: boolean; ios: boolean }, locale: Locale): string {
+  if (locale === 'en') {
+    if (!platform.mobile) {
+      return 'Press ⌘ D (macOS) or Ctrl D (Windows / Linux) to bookmark this site.'
+    }
+    if (platform.ios) {
+      return 'Open the browser Share or menu button and choose "Add to Home Screen" or "Add Bookmark".'
+    }
+    return 'Open your browser menu and select "Add to Home Screen" or "Bookmark".'
+  }
   if (!platform.mobile) {
     return '按 ⌘ D（macOS）或 Ctrl D（Windows / Linux）将本站加入书签。'
   }

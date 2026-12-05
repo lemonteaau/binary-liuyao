@@ -1,311 +1,1081 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://liuyao.lemontea.xyz/</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/ai-guide</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/ai-guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/ai-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/ai-guide" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/about</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/about" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/guide</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/guide/coin-divination-rules</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/coin-divination-rules" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/coin-divination-rules" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/coin-divination-rules" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/guide/number-time-hanzi-casting</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/number-time-hanzi-casting" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/number-time-hanzi-casting" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/number-time-hanzi-casting" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/guide/jingfang-eight-palaces-shiying</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/jingfang-eight-palaces-shiying" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/jingfang-eight-palaces-shiying" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/jingfang-eight-palaces-shiying" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/guide/najia-charting-table</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/najia-charting-table" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/najia-charting-table" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/najia-charting-table" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/guide/six-relations-fushen</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/six-relations-fushen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/six-relations-fushen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/six-relations-fushen" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/guide/six-spirits-xunkong</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/six-spirits-xunkong" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/six-spirits-xunkong" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/six-spirits-xunkong" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/guide/how-to-read-liuyao-chart</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/how-to-read-liuyao-chart" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/how-to-read-liuyao-chart" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/how-to-read-liuyao-chart" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/guide/ai-liuyao-prompt-guide</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/ai-liuyao-prompt-guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/ai-liuyao-prompt-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/ai-liuyao-prompt-guide" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/1</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/1" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/1" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/1" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/2</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/2" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/2" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/2" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/3</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/3" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/3" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/3" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/4</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/4" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/4" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/4" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/5</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/5" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/5" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/5" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/6</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/6" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/6" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/6" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/7</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/7" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/7" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/7" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/8</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/8" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/8" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/8" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/9</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/9" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/9" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/9" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/10</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/10" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/10" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/10" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/11</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/11" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/11" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/11" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/12</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/12" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/12" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/12" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/13</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/13" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/13" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/13" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/14</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/14" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/14" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/14" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/15</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/15" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/15" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/15" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/16</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/16" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/16" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/16" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/17</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/17" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/17" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/17" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/18</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/18" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/18" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/18" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/19</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/19" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/19" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/19" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/20</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/20" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/20" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/20" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/21</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/21" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/21" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/21" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/22</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/22" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/22" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/22" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/23</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/23" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/23" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/23" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/24</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/24" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/24" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/24" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/25</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/25" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/25" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/25" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/26</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/26" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/26" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/26" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/27</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/27" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/27" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/27" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/28</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/28" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/28" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/28" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/29</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/29" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/29" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/29" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/30</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/30" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/30" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/30" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/31</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/31" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/31" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/31" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/32</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/32" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/32" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/32" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/33</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/33" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/33" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/33" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/34</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/34" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/34" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/34" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/35</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/35" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/35" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/35" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/36</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/36" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/36" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/36" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/37</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/37" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/37" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/37" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/38</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/38" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/38" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/38" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/39</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/39" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/39" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/39" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/40</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/40" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/40" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/40" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/41</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/41" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/41" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/41" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/42</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/42" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/42" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/42" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/43</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/43" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/43" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/43" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/44</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/44" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/44" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/44" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/45</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/45" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/45" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/45" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/46</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/46" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/46" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/46" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/47</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/47" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/47" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/47" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/48</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/48" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/48" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/48" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/49</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/49" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/49" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/49" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/50</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/50" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/50" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/50" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/51</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/51" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/51" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/51" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/52</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/52" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/52" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/52" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/53</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/53" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/53" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/53" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/54</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/54" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/54" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/54" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/55</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/55" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/55" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/55" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/56</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/56" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/56" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/56" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/57</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/57" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/57" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/57" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/58</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/58" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/58" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/58" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/59</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/59" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/59" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/59" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/60</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/60" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/60" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/60" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/61</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/61" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/61" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/61" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/62</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/62" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/62" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/62" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/63</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/63" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/63" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/63" />
   </url>
   <url>
     <loc>https://liuyao.lemontea.xyz/gua/64</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/64" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/64" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/64" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/ai-guide</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/ai-guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/ai-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/ai-guide" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/about</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/about" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/guide</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/guide/coin-divination-rules</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/coin-divination-rules" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/coin-divination-rules" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/coin-divination-rules" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/guide/number-time-hanzi-casting</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/number-time-hanzi-casting" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/number-time-hanzi-casting" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/number-time-hanzi-casting" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/guide/jingfang-eight-palaces-shiying</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/jingfang-eight-palaces-shiying" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/jingfang-eight-palaces-shiying" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/jingfang-eight-palaces-shiying" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/guide/najia-charting-table</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/najia-charting-table" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/najia-charting-table" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/najia-charting-table" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/guide/six-relations-fushen</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/six-relations-fushen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/six-relations-fushen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/six-relations-fushen" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/guide/six-spirits-xunkong</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/six-spirits-xunkong" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/six-spirits-xunkong" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/six-spirits-xunkong" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/guide/how-to-read-liuyao-chart</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/how-to-read-liuyao-chart" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/how-to-read-liuyao-chart" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/how-to-read-liuyao-chart" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/guide/ai-liuyao-prompt-guide</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/guide/ai-liuyao-prompt-guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/guide/ai-liuyao-prompt-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/guide/ai-liuyao-prompt-guide" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/1</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/1" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/1" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/1" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/2</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/2" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/2" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/2" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/3</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/3" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/3" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/3" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/4</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/4" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/4" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/4" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/5</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/5" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/5" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/5" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/6</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/6" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/6" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/6" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/7</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/7" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/7" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/7" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/8</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/8" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/8" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/8" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/9</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/9" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/9" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/9" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/10</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/10" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/10" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/10" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/11</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/11" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/11" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/11" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/12</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/12" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/12" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/12" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/13</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/13" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/13" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/13" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/14</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/14" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/14" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/14" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/15</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/15" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/15" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/15" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/16</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/16" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/16" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/16" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/17</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/17" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/17" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/17" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/18</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/18" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/18" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/18" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/19</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/19" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/19" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/19" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/20</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/20" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/20" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/20" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/21</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/21" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/21" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/21" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/22</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/22" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/22" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/22" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/23</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/23" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/23" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/23" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/24</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/24" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/24" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/24" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/25</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/25" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/25" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/25" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/26</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/26" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/26" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/26" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/27</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/27" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/27" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/27" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/28</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/28" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/28" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/28" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/29</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/29" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/29" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/29" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/30</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/30" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/30" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/30" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/31</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/31" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/31" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/31" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/32</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/32" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/32" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/32" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/33</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/33" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/33" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/33" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/34</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/34" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/34" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/34" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/35</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/35" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/35" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/35" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/36</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/36" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/36" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/36" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/37</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/37" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/37" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/37" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/38</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/38" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/38" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/38" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/39</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/39" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/39" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/39" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/40</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/40" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/40" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/40" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/41</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/41" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/41" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/41" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/42</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/42" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/42" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/42" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/43</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/43" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/43" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/43" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/44</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/44" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/44" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/44" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/45</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/45" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/45" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/45" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/46</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/46" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/46" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/46" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/47</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/47" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/47" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/47" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/48</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/48" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/48" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/48" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/49</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/49" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/49" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/49" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/50</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/50" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/50" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/50" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/51</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/51" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/51" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/51" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/52</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/52" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/52" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/52" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/53</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/53" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/53" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/53" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/54</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/54" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/54" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/54" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/55</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/55" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/55" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/55" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/56</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/56" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/56" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/56" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/57</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/57" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/57" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/57" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/58</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/58" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/58" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/58" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/59</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/59" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/59" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/59" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/60</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/60" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/60" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/60" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/61</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/61" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/61" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/61" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/62</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/62" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/62" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/62" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/63</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/63" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/63" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/63" />
+  </url>
+  <url>
+    <loc>https://liuyao.lemontea.xyz/en/gua/64</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuyao.lemontea.xyz/gua/64" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuyao.lemontea.xyz/en/gua/64" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liuyao.lemontea.xyz/gua/64" />
   </url>
 </urlset>

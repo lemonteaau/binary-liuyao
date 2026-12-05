@@ -1,4 +1,5 @@
 import { cn } from '@/lib/cn'
+import { LINE_SHORT_EN, useLocale, type Locale } from '@/lib/i18n'
 import { LINE_NAMES } from '@/lib/reading-marks'
 
 interface HexLinesProps {
@@ -20,13 +21,15 @@ export function HexLines({
   showMutationLabels = true,
   compact = false,
 }: HexLinesProps) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const rows = [5, 4, 3, 2, 1, 0]
 
   return (
     <div
       className={cn('flex flex-col', compact ? 'gap-[6px]' : 'gap-[10px]')}
       role="img"
-      aria-label={ariaLabel(bits, mask)}
+      aria-label={ariaLabel(bits, mask, locale)}
     >
       {rows.map((i) => {
         const yang = (bits >> i) & 1
@@ -42,7 +45,9 @@ export function HexLines({
             )}
           >
             {showLabels && (
-              <span className="w-10 shrink-0 text-right text-[0.875rem] text-fog sm:w-16">{LINE_NAMES[i]}</span>
+              <span className="w-10 shrink-0 text-right text-[0.875rem] text-fog sm:w-16">
+                {isEn ? LINE_SHORT_EN[i] : LINE_NAMES[i]}
+              </span>
             )}
             <div className={cn('flex flex-1 gap-[14%]', mutating ? 'flux-pulse' : null)}>
               {yang ? (
@@ -56,8 +61,8 @@ export function HexLines({
             </div>
             {mutating && showMutationLabels ? (
               <span className="w-10 shrink-0 text-[0.875rem] font-bold text-flux sm:w-16">
-                <span className="sm:hidden">◉ 动</span>
-                <span className="hidden tracking-widest sm:inline">◉ 动爻</span>
+                <span className="sm:hidden">{isEn ? '◉ M' : '◉ 动'}</span>
+                <span className="hidden tracking-widest sm:inline">{isEn ? '◉ Move' : '◉ 动爻'}</span>
               </span>
             ) : showLabels ? (
               <span className="w-10 shrink-0 sm:w-16" />
@@ -69,12 +74,16 @@ export function HexLines({
   )
 }
 
-function ariaLabel(bits: number, mask: number): string {
+function ariaLabel(bits: number, mask: number, locale: Locale): string {
   const parts: string[] = []
   for (let i = 5; i >= 0; i--) {
     const yang = (bits >> i) & 1
     const mutating = (mask >> i) & 1
-    parts.push(`第 ${i + 1} 爻：${yang ? '阳' : '阴'}${mutating ? '，动爻' : ''}`)
+    if (locale === 'en') {
+      parts.push(`Line ${i + 1}: ${yang ? 'Yang' : 'Yin'}${mutating ? ', moving' : ''}`)
+    } else {
+      parts.push(`第 ${i + 1} 爻：${yang ? '阳' : '阴'}${mutating ? '，动爻' : ''}`)
+    }
   }
   return parts.join('; ')
 }

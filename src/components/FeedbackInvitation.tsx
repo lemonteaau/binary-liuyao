@@ -9,11 +9,14 @@ import {
   snoozeFeedbackPrompt,
 } from '@/lib/feedback'
 import { IS_DEV_SERVER } from '@/lib/dev-server'
+import { localizePath, stripLocalePrefix, useLocale } from '@/lib/i18n'
 
 const TRACK_INTERVAL_MS = 15_000
 
 export function FeedbackInvitation({ suppressed = false }: { suppressed?: boolean }) {
   const location = useLocation()
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const isLocalPreview = import.meta.env.DEV &&
     new URLSearchParams(location.search).get('feedback-preview') === '1'
   const [previewDismissed, setPreviewDismissed] = useState(false)
@@ -82,7 +85,7 @@ export function FeedbackInvitation({ suppressed = false }: { suppressed?: boolea
 
   // 本地开发时不自动弹出，需要调试样式时用 ?feedback-preview=1
   const shouldShow = (visible && !IS_DEV_SERVER) || (isLocalPreview && !previewDismissed)
-  if (suppressed || !shouldShow || location.pathname === '/about') return null
+  if (suppressed || !shouldShow || stripLocalePrefix(location.pathname) === '/about') return null
 
   return (
     <aside className="feedback-invitation" aria-labelledby="feedback-invitation-title">
@@ -90,22 +93,30 @@ export function FeedbackInvitation({ suppressed = false }: { suppressed?: boolea
       <button
         type="button"
         className="feedback-invitation-close"
-        aria-label="关闭反馈邀请，30 天内不再提示"
-        title="30 天内不再提示"
+        aria-label={isEn ? 'Close feedback prompt for 30 days' : '关闭反馈邀请，30 天内不再提示'}
+        title={isEn ? 'Hide for 30 days' : '30 天内不再提示'}
         onClick={closeInvitation}
       >
         ×
       </button>
-      <h2 id="feedback-invitation-title">用了一阵子，还顺手吗？</h2>
+      <h2 id="feedback-invitation-title">
+        {isEn ? 'How is HEX//64 working for you?' : '用了一阵子，还顺手吗？'}
+      </h2>
       <p>
-        如果有哪里让你困惑，或者有很想要的功能，欢迎留下你的建议。
+        {isEn
+          ? 'If anything feels unclear or you have a feature idea, your feedback is always welcome.'
+          : '如果有哪里让你困惑，或者有很想要的功能，欢迎留下你的建议。'}
       </p>
       <div className="feedback-invitation-actions">
         <button type="button" className="feedback-invitation-later" onClick={closeInvitation}>
-          以后再说
+          {isEn ? 'Later' : '以后再说'}
         </button>
-        <Link to="/about?feedback=1" className="btn btn-primary" onClick={closeInvitation}>
-          写两句
+        <Link
+          to={localizePath('/about?feedback=1', locale)}
+          className="btn btn-primary"
+          onClick={closeInvitation}
+        >
+          {isEn ? 'Send Note' : '写两句'}
         </Link>
       </div>
     </aside>

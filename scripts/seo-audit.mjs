@@ -4,8 +4,8 @@ import { JSDOM } from 'jsdom'
 import { createServer } from 'vite'
 
 // Post-build SEO audit gate: verifies every prerendered page in dist/, metadata
-// lengths (preventing Bing short-description warnings), structured data,
-// internal links, sitemap parity and llms.txt coverage.
+// lengths (preventing Bing short-description warnings), hreflang & lang parity,
+// structured data, internal links, sitemap parity and llms.txt coverage.
 const server = await createServer({
   server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   optimizeDeps: { noDiscovery: true, include: [] },
@@ -16,8 +16,10 @@ const errors = []
 const warnings = []
 
 try {
-  const { APP_ROUTES, PUBLIC_ROUTES, canonicalUrl, robotsContent } = await server.ssrLoadModule('/src/lib/seo.ts')
+  const { APP_ROUTES, PUBLIC_ROUTES, alternateUrls, canonicalUrl, robotsContent } =
+    await server.ssrLoadModule('/src/lib/seo.ts')
   const { GUIDE_ARTICLES, guidePath } = await server.ssrLoadModule('/src/data/guides.ts')
+  const { localeFromPath, stripLocalePrefix } = await server.ssrLoadModule('/src/lib/i18n.ts')
   const distDir = resolve('dist')
   const validRoutes = new Set(APP_ROUTES)
   const seenTitles = new Map()
@@ -35,6 +37,20 @@ try {
     const dom = new JSDOM(html)
     const { document } = dom.window
     const isPublic = PUBLIC_ROUTES.includes(route)
+    const locale = localeFromPath(route)
+    const basePath = stripLocalePrefix(route)
+    const expectedLang = locale === 'en' ? 'en' : 'zh-CN'
+    const expectedOgLocale = locale === 'en' ? 'en_US' : 'zh_CN'
+
+    const docLang = document.documentElement.getAttribute('lang')
+    if (docLang !== expectedLang) {
+      errors.push(`${route}: <html lang="${docLang}"> !== "${expectedLang}"`)
+    }
+
+    const ogLocale = document.querySelector('meta[property="og:locale"]')?.getAttribute('content')
+    if (ogLocale !== expectedOgLocale) {
+      errors.push(`${route}: og:locale "${ogLocale}" !== "${expectedOgLocale}"`)
+    }
 
     const title = document.title.trim()
     if (!title) {
@@ -50,13 +66,27 @@ try {
     const description = document.querySelector('meta[name="description"]')?.getAttribute('content')?.trim() ?? ''
     if (description.length < 55) {
       errors.push(`${route}: meta description too short (${description.length} chars < 55)`)
-    } else if (description.length > 170) {
+    } else if (description.length > 260) {
       warnings.push(`${route}: meta description long (${description.length} chars)`)
     }
 
     const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href')
     if (canonical !== canonicalUrl(route)) {
       errors.push(`${route}: canonical "${canonical}" !== "${canonicalUrl(route)}"`)
+    }
+
+    const alts = alternateUrls(route)
+    for (const [hreflang, expectedHref] of [
+      ['zh-CN', alts.zh],
+      ['en', alts.en],
+      ['x-default', alts.xDefault],
+    ]) {
+      const actualHref = document
+        .querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`)
+        ?.getAttribute('href')
+      if (actualHref !== expectedHref) {
+        errors.push(`${route}: hreflang="${hreflang}" "${actualHref}" !== "${expectedHref}"`)
+      }
     }
 
     const robots = document.querySelector('meta[name="robots"]')?.getAttribute('content')
@@ -73,14 +103,19 @@ try {
       const types = new Set(graph.map((node) => node['@type']))
       const ids = new Set(graph.map((node) => node['@id']))
       if (ids.size !== graph.length) errors.push(`${route}: duplicate @id in JSON-LD @graph`)
-      if (route === '/' && !types.has('FAQPage')) errors.push('/: missing FAQPage JSON-LD')
-      if (route === '/ai-guide' && (!types.has('HowTo') || !types.has('BreadcrumbList'))) {
-        errors.push('/ai-guide: missing HowTo or BreadcrumbList JSON-LD')
+      for (const node of graph) {
+        if (typeof node.inLanguage === 'string' && node.inLanguage !== expectedLang) {
+          errors.push(`${route}: JSON-LD node ${node['@id']} inLanguage "${node.inLanguage}" !== "${expectedLang}"`)
+        }
       }
-      if (route.startsWith('/guide/') && (!types.has('Article') || !types.has('BreadcrumbList'))) {
+      if (basePath === '/' && !types.has('FAQPage')) errors.push(`${route}: missing FAQPage JSON-LD`)
+      if (basePath === '/ai-guide' && (!types.has('HowTo') || !types.has('BreadcrumbList'))) {
+        errors.push(`${route}: missing HowTo or BreadcrumbList JSON-LD`)
+      }
+      if (basePath.startsWith('/guide/') && (!types.has('Article') || !types.has('BreadcrumbList'))) {
         errors.push(`${route}: missing Article or BreadcrumbList JSON-LD`)
       }
-      if (route.startsWith('/gua/') && (!types.has('Article') || !types.has('BreadcrumbList') || !types.has('FAQPage'))) {
+      if (basePath.startsWith('/gua/') && (!types.has('Article') || !types.has('BreadcrumbList') || !types.has('FAQPage'))) {
         errors.push(`${route}: missing Article, BreadcrumbList, or FAQPage JSON-LD`)
       }
     }
@@ -119,9 +154,11 @@ try {
 
   const llms = await readFile(resolve(distDir, 'llms.txt'), 'utf8')
   for (const article of GUIDE_ARTICLES) {
-    const url = canonicalUrl(guidePath(article.slug))
-    if (!llms.includes(url)) {
-      errors.push(`dist/llms.txt missing guide URL ${url}`)
+    for (const locale of ['zh', 'en']) {
+      const url = canonicalUrl(guidePath(article.slug, locale))
+      if (!llms.includes(url)) {
+        errors.push(`dist/llms.txt missing ${locale} guide URL ${url}`)
+      }
     }
   }
 

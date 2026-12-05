@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useLocale } from '@/lib/i18n'
 
-const BOOT_LINES = [
+const BOOT_LINES_ZH = [
   '系统初始化…',
   '历法同步…',
   '随机源就绪',
@@ -8,17 +9,27 @@ const BOOT_LINES = [
   '排盘引擎就绪',
 ]
 
+const BOOT_LINES_EN = [
+  'INITIALIZING SYSTEM…',
+  'SYNCING SOLAR-LUNAR CALENDAR…',
+  'CRYPTO ENTROPY READY',
+  '64-HEXAGRAM MATRIX LOADED',
+  'NAJIA ENGINE READY',
+]
+
 export function BootSequence({ onDone }: { onDone: () => void }) {
+  const locale = useLocale()
+  const lines = locale === 'en' ? BOOT_LINES_EN : BOOT_LINES_ZH
   const [lineCount, setLineCount] = useState(0)
 
   useEffect(() => {
-    if (lineCount >= BOOT_LINES.length) {
+    if (lineCount >= lines.length) {
       const t = setTimeout(onDone, 220)
       return () => clearTimeout(t)
     }
     const t = setTimeout(() => setLineCount((c) => c + 1), lineCount === 0 ? 90 : 150)
     return () => clearTimeout(t)
-  }, [lineCount, onDone])
+  }, [lineCount, lines.length, onDone])
 
   return (
     <div
@@ -32,11 +43,11 @@ export function BootSequence({ onDone }: { onDone: () => void }) {
       }}
       tabIndex={0}
       role="button"
-      aria-label="系统正在启动，跳过启动动画"
+      aria-label={locale === 'en' ? 'System booting, skip startup animation' : '系统正在启动，跳过启动动画'}
     >
       <div className="text-base leading-6 text-fog">
-        {BOOT_LINES.slice(0, lineCount).map((line, i) => (
-          <p key={i} className={i === BOOT_LINES.length - 1 ? 'caret text-signal' : ''}>
+        {lines.slice(0, lineCount).map((line, i) => (
+          <p key={i} className={i === lines.length - 1 ? 'caret text-signal' : ''}>
             {line}
           </p>
         ))}

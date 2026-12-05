@@ -1,4 +1,5 @@
 import { bitsToString, stringToBits } from '@/engine/binary'
+import type { Locale } from '@/lib/i18n'
 import { READING_QUESTION_MAX_LENGTH } from '@/lib/reading-storage'
 import type { ChartData, InputMethod } from '@/types'
 
@@ -29,6 +30,8 @@ export interface ShareLinkMetadata {
   ordinal?: number | null
   /** 所问之事；只放在链接的 # 之后，不会发给服务器 */
   question?: string
+  /** Optional locale so English readings share `/en/result#...`. */
+  locale?: Locale
 }
 
 /** Build a path-route URL with private data in the fragment that can reproduce the original chart exactly. */
@@ -55,7 +58,8 @@ export function buildShareUrl(
   const question = normalizeQuestion(metadata.question)
   if (question) params.set('q', question)
 
-  const url = new URL('result', baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`)
+  const routePath = metadata.locale === 'en' ? 'en/result' : 'result'
+  const url = new URL(routePath, baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`)
   url.hash = params.toString()
   return url.toString()
 }

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import type { ReactNode } from 'react'
 import { SupportNudge } from '@/components/SupportNudge'
 import { trackEvent } from '@/lib/analytics'
+import { useLocale, type Locale } from '@/lib/i18n'
 import { READING_INTERPRETATION_MAX_LENGTH, READING_OUTCOME_MAX_LENGTH } from '@/lib/reading-storage'
 import { useReading } from '@/store/reading'
 import type { ReadingNotes, ReadingRecord } from '@/store/reading'
@@ -77,12 +78,13 @@ export function useNoteDraft(
 }
 
 /** 保存状态的文字；什么都没填时不显示「已保存」。 */
-export function noteStatusText(draft: NoteDraft): string {
-  if (!draft.saved) return '正在保存…'
-  return draft.value.trim() ? '已保存' : ''
+export function noteStatusText(draft: NoteDraft, locale: Locale = 'zh'): string {
+  if (!draft.saved) return locale === 'en' ? 'Saving…' : '正在保存…'
+  return draft.value.trim() ? (locale === 'en' ? 'Saved' : '已保存') : ''
 }
 
 function NoteFieldHead({ inputId, label, draft }: { inputId: string; label: string; draft: NoteDraft }) {
+  const locale = useLocale()
   return (
     <div className="flex items-baseline justify-between gap-3">
       <label
@@ -93,14 +95,13 @@ function NoteFieldHead({ inputId, label, draft }: { inputId: string; label: stri
         {label}
       </label>
       <span role="status" aria-live="polite" className="shrink-0 text-[0.8125rem] tracking-[0.08em] text-signal">
-        {noteStatusText(draft)}
+        {noteStatusText(draft, locale)}
       </span>
     </div>
   )
 }
 
 const NOTE_TEXTAREA_CLASS = 'mt-2 w-full resize-y border border-edge bg-void px-3 py-2 text-base leading-relaxed text-ink placeholder:text-fog/60 focus:border-signal focus:outline-none'
-const NOTE_PRIVACY_HINT = '只保存在当前浏览器，不会写入分享链接、分享图或复制的排盘文本。'
 
 /**
  * 应验记录的输入框，结果页与历史页共用；调用方以记录 ID 作为 key 挂载。
@@ -121,6 +122,8 @@ export function ReadingOutcomeField({
   autoFocus?: boolean
   children?: ReactNode
 }) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   // 仅在本次新写下应验记录时出现，打开已有记录不会触发
   const [outcomeJustWritten, setOutcomeJustWritten] = useState(false)
   const hadOutcomeRef = useRef(Boolean(record.outcome?.trim()))
@@ -137,7 +140,7 @@ export function ReadingOutcomeField({
 
   return (
     <>
-      <NoteFieldHead inputId={inputId} label="应验记录" draft={outcome} />
+      <NoteFieldHead inputId={inputId} label={isEn ? 'Outcome Log' : '应验记录'} draft={outcome} />
       <textarea
         ref={inputRef}
         id={inputId}
@@ -152,7 +155,9 @@ export function ReadingOutcomeField({
       {children}
       {outcomeJustWritten && (
         <SupportNudge kind="outcome" occurrence={record.id} className="mt-2">
-          卦有应验？如果 HEX//64 帮上了忙，可以请作者喝杯茶。
+          {isEn
+            ? 'Did the reading resonate? If HEX//64 helped, consider buying the author a coffee. '
+            : '卦有应验？如果 HEX//64 帮上了忙，可以请作者喝杯茶。'}
         </SupportNudge>
       )}
     </>
@@ -164,18 +169,28 @@ export function ReadingOutcomeField({
  * 父组件以记录 ID 作为 key。
  */
 export function ReadingOutcomePanel({ record, review = false }: { record: ReadingRecord; review?: boolean }) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
+  const privacyHint = isEn
+    ? 'Saved only in this browser. Never included in share links, share images, or copied text.'
+    : '只保存在当前浏览器，不会写入分享链接、分享图或复制的排盘文本。'
+
   return (
     <section className="panel reading-notes mt-4 p-4 sm:p-5" aria-labelledby="reading-outcome-label">
-      <span className="panel-tag">占事记录</span>
+      <span className="panel-tag">{isEn ? 'Outcome' : '占事记录'}</span>
       <ReadingOutcomeField
         record={record}
         inputId="reading-outcome"
         place="结果页"
-        placeholder={review
-          ? '这件事后来怎么样了？记一笔，日后复盘对照卦象。'
-          : '事情有了结果后回来记一笔，日后复盘对照卦象。'}
+        placeholder={isEn
+          ? (review
+              ? 'How did it turn out? Log the outcome to review against the chart later.'
+              : 'Come back to log the real-world outcome later for future review.')
+          : (review
+              ? '这件事后来怎么样了？记一笔，日后复盘对照卦象。'
+              : '事情有了结果后回来记一笔，日后复盘对照卦象。')}
       >
-        <p className="mt-2 text-[0.8125rem] leading-relaxed text-fog">{NOTE_PRIVACY_HINT}</p>
+        <p className="mt-2 text-[0.8125rem] leading-relaxed text-fog">{privacyHint}</p>
       </ReadingOutcomeField>
     </section>
   )
@@ -183,12 +198,17 @@ export function ReadingOutcomePanel({ record, review = false }: { record: Readin
 
 /** 看完盘写下自己的判断，排在完整排盘之后；父组件以记录 ID 作为 key。 */
 export function ReadingInterpretationPanel({ record }: { record: ReadingRecord }) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const interpretation = useNoteDraft(record, 'interpretation')
+  const privacyHint = isEn
+    ? 'Saved only in this browser. Never included in share links, share images, or copied text.'
+    : '只保存在当前浏览器，不会写入分享链接、分享图或复制的排盘文本。'
 
   return (
     <section className="panel reading-notes mt-4 p-4 sm:p-5" aria-labelledby="reading-interpretation-label">
-      <span className="panel-tag">解读备忘</span>
-      <NoteFieldHead inputId="reading-interpretation" label="我的解读" draft={interpretation} />
+      <span className="panel-tag">{isEn ? 'Notes' : '解读备忘'}</span>
+      <NoteFieldHead inputId="reading-interpretation" label={isEn ? 'My Interpretation' : '我的解读'} draft={interpretation} />
       <textarea
         id="reading-interpretation"
         value={interpretation.value}
@@ -196,10 +216,12 @@ export function ReadingInterpretationPanel({ record }: { record: ReadingRecord }
         onChange={(event) => interpretation.change(event.target.value)}
         onBlur={interpretation.flush}
         rows={4}
-        placeholder="看完卦象后的判断和思路记在这里，日后对照应验复盘。"
+        placeholder={isEn
+          ? 'Jot down your interpretation and reasoning here to compare with the outcome later.'
+          : '看完卦象后的判断和思路记在这里，日后对照应验复盘。'}
         className={NOTE_TEXTAREA_CLASS}
       />
-      <p className="mt-2 text-[0.8125rem] leading-relaxed text-fog">{NOTE_PRIVACY_HINT}</p>
+      <p className="mt-2 text-[0.8125rem] leading-relaxed text-fog">{privacyHint}</p>
     </section>
   )
 }

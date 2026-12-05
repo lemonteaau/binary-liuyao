@@ -1,4 +1,6 @@
 import type { InputMethod } from '@/types'
+import { localizePath, type Locale } from '@/lib/i18n'
+import { GUIDE_ARTICLES_EN, GUIDE_CLUSTERS_EN } from './guides-en'
 
 export type GuideClusterId = 'casting' | 'najia' | 'reading' | 'ai'
 
@@ -720,24 +722,32 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
 
 export const GUIDE_SLUGS: readonly string[] = GUIDE_ARTICLES.map((article) => article.slug)
 
-export function guidePath(slug: string): string {
-  return `${GUIDE_INDEX_PATH}/${slug}`
+export function guidePath(slug: string, locale: Locale = 'zh'): string {
+  return localizePath(`${GUIDE_INDEX_PATH}/${slug}`, locale)
 }
 
 export function guideSlugFromPath(pathname: string): string | null {
-  const match = /^\/guide\/([a-z0-9-]+)$/.exec(pathname)
+  const match = /^(?:\/en)?\/guide\/([a-z0-9-]+)$/.exec(pathname)
   if (!match) return null
   return GUIDE_SLUGS.includes(match[1]!) ? match[1]! : null
 }
 
-export function guideBySlug(slug: string): GuideArticle | undefined {
-  return GUIDE_ARTICLES.find((article) => article.slug === slug)
+export function guideClustersFor(locale: Locale): readonly GuideCluster[] {
+  return locale === 'en' ? GUIDE_CLUSTERS_EN : GUIDE_CLUSTERS
 }
 
-export function guidesByCluster(clusterId: GuideClusterId): GuideArticle[] {
-  return GUIDE_ARTICLES.filter((article) => article.cluster === clusterId)
+export function guideArticlesFor(locale: Locale): readonly GuideArticle[] {
+  return locale === 'en' ? GUIDE_ARTICLES_EN : GUIDE_ARTICLES
 }
 
-export function clusterById(clusterId: GuideClusterId): GuideCluster {
-  return GUIDE_CLUSTERS.find((cluster) => cluster.id === clusterId)!
+export function guideBySlug(slug: string, locale: Locale = 'zh'): GuideArticle | undefined {
+  return guideArticlesFor(locale).find((article) => article.slug === slug)
+}
+
+export function guidesByCluster(clusterId: GuideClusterId, locale: Locale = 'zh'): GuideArticle[] {
+  return guideArticlesFor(locale).filter((article) => article.cluster === clusterId)
+}
+
+export function clusterById(clusterId: GuideClusterId, locale: Locale = 'zh'): GuideCluster {
+  return guideClustersFor(locale).find((cluster) => cluster.id === clusterId)!
 }

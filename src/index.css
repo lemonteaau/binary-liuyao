@@ -387,11 +387,25 @@ html[data-motion="off"] .homepage-counter-number[data-loading="true"] {
   .app-nav-link {
     padding-inline: 0.25rem;
   }
+
+  html[lang="en"] .app-nav {
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
+    gap: 0;
+  }
+
+  html[lang="en"] .app-nav-link {
+    padding-inline: 0.125rem;
+  }
 }
 
 @media (max-width: 359px) {
   .app-nav {
     letter-spacing: 0;
+  }
+
+  html[lang="en"] .app-nav {
+    font-size: 0.75rem;
   }
 }
 

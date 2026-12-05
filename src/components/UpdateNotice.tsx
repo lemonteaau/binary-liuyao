@@ -3,6 +3,7 @@ import { ArrowsClockwise } from '@phosphor-icons/react'
 import { trackEvent } from '@/lib/analytics'
 import { APP_BUILD, APP_VERSION, fetchLatestVersion, releaseOf } from '@/lib/app-version'
 import { IS_DEV_SERVER } from '@/lib/dev-server'
+import { useLocale } from '@/lib/i18n'
 
 /** 页面可见期间的例行检查间隔 */
 export const UPDATE_CHECK_INTERVAL_MS = 15 * 60_000
@@ -78,6 +79,9 @@ export function useAppUpdate(): { available: boolean; notes: string | null; dism
 }
 
 export function UpdateNotice({ notes, onDismiss }: { notes?: string | null; onDismiss: () => void }) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
+
   function reload() {
     trackEvent('点击刷新新版本')
     window.location.reload()
@@ -93,24 +97,28 @@ export function UpdateNotice({ notes, onDismiss }: { notes?: string | null; onDi
       <button
         type="button"
         className="feedback-invitation-close"
-        aria-label="关闭新版本提示"
+        aria-label={isEn ? 'Dismiss update notice' : '关闭新版本提示'}
         onClick={onDismiss}
       >
         ×
       </button>
       <p className="bookmark-invitation-kicker">
         <ArrowsClockwise size={15} weight="regular" aria-hidden="true" />
-        系统更新
+        {isEn ? 'System Update' : '系统更新'}
       </p>
-      <h2 id="update-notice-title">HEX//64 有新版本</h2>
+      <h2 id="update-notice-title">{isEn ? 'New HEX//64 version available' : 'HEX//64 有新版本'}</h2>
       {notes && <p className="update-notice-notes">{notes}</p>}
-      <p>刷新页面即可使用最新版本；已生成的排盘和记录保存在本机，不受影响。</p>
+      <p>
+        {isEn
+          ? 'Refresh to load the latest version; your saved charts and notes remain stored locally.'
+          : '刷新页面即可使用最新版本；已生成的排盘和记录保存在本机，不受影响。'}
+      </p>
       <div className="feedback-invitation-actions">
         <button type="button" className="feedback-invitation-later" onClick={onDismiss}>
-          稍后
+          {isEn ? 'Later' : '稍后'}
         </button>
         <button type="button" className="btn btn-primary" onClick={reload}>
-          立即刷新
+          {isEn ? 'Refresh Now' : '立即刷新'}
         </button>
       </div>
     </aside>

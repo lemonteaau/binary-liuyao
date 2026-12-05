@@ -1,5 +1,6 @@
 import { DEFAULT_TIMEZONE, canonicalTimezone, utcOffsetString } from '@/calendar/solar-lunar'
-import { getTimezoneZhName } from '@/lib/timezone-display'
+import type { Locale } from './i18n'
+import { getTimezoneLocaleName } from '@/lib/timezone-display'
 
 export interface TimezoneEntry {
   /** 'auto' 或 IANA 时区名 */
@@ -22,8 +23,10 @@ export interface TimezoneCatalog {
 interface PinnedTimezone {
   timezone: string
   city: string
+  cityEn: string
   /** 替代默认的“中文时区名 · 偏移” */
   note?: string
+  noteEn?: string
   /** 额外的搜索词 */
   aliases?: string[]
 }
@@ -33,16 +36,18 @@ export const PINNED_TIMEZONES: ReadonlyArray<PinnedTimezone> = [
   {
     timezone: 'Asia/Shanghai',
     city: '北京',
+    cityEn: 'Beijing / Shanghai',
     note: '中国大陆及港澳台通用 · UTC+08:00',
-    aliases: ['中国', '上海', '香港', '澳门', '台北', '台湾', 'hongkong', 'macau', 'taipei'],
+    noteEn: 'China Standard Time (Mainland, HK, Macau, Taiwan) · UTC+08:00',
+    aliases: ['中国', '上海', '香港', '澳门', '台北', '台湾', 'beijing', 'china', 'hongkong', 'macau', 'taipei'],
   },
-  { timezone: 'Asia/Singapore', city: '新加坡' },
-  { timezone: 'Asia/Tokyo', city: '东京' },
-  { timezone: 'Australia/Sydney', city: '悉尼' },
-  { timezone: 'Europe/London', city: '伦敦' },
-  { timezone: 'America/New_York', city: '纽约' },
-  { timezone: 'America/Los_Angeles', city: '洛杉矶' },
-  { timezone: 'America/Vancouver', city: '温哥华' },
+  { timezone: 'Asia/Singapore', city: '新加坡', cityEn: 'Singapore' },
+  { timezone: 'Asia/Tokyo', city: '东京', cityEn: 'Tokyo' },
+  { timezone: 'Australia/Sydney', city: '悉尼', cityEn: 'Sydney' },
+  { timezone: 'Europe/London', city: '伦敦', cityEn: 'London' },
+  { timezone: 'America/New_York', city: '纽约', cityEn: 'New York' },
+  { timezone: 'America/Los_Angeles', city: '洛杉矶', cityEn: 'Los Angeles' },
+  { timezone: 'America/Vancouver', city: '温哥华', cityEn: 'Vancouver' },
 ]
 
 const offsetFormatters = new Map<string, Intl.DateTimeFormat | null>()
@@ -90,33 +95,49 @@ export function matchesTimezoneQuery(entry: TimezoneEntry, query: string): boole
   return !needle || entry.search.includes(needle)
 }
 
-function zoneEntry(timezone: string, date: Date, pinned?: PinnedTimezone): TimezoneEntry {
-  const zh = getTimezoneZhName(timezone, date)
+function zoneEntry(
+  timezone: string,
+  date: Date,
+  pinned?: PinnedTimezone,
+  locale: Locale = 'zh',
+): TimezoneEntry {
+  const localName = getTimezoneLocaleName(timezone, locale, date)
+  const zhName = locale === 'zh' ? localName : getTimezoneLocaleName(timezone, 'zh', date)
+  const enName = locale === 'en' ? localName : getTimezoneLocaleName(timezone, 'en', date)
   const offset = timezoneOffset(timezone, date)
-  // 全部时区里同一个中文名会出现很多次（格林尼治标准时间等），按 IANA 名列出更好找
-  const title = pinned ? `${pinned.city}时间` : timezone.replaceAll('_', ' ')
-  const detail = pinned?.note ?? (zh && zh !== timezone ? `${zh} · ${offset}` : offset)
+  const title = pinned
+    ? (locale === 'en' ? pinned.cityEn : `${pinned.city}时间`)
+    : timezone.replaceAll('_', ' ')
+  const pinnedNote = locale === 'en' ? pinned?.noteEn : pinned?.note
+  const detail = pinnedNote ?? (localName && localName !== timezone ? `${localName} · ${offset}` : offset)
   return {
     value: timezone,
     title,
     detail,
     search: normalizeTimezoneQuery(
-      [pinned?.city, ...(pinned?.aliases ?? []), zh, timezone, offset].filter(Boolean).join(' '),
+      [pinned?.city, pinned?.cityEn, ...(pinned?.aliases ?? []), zhName, enName, timezone, offset]
+        .filter(Boolean)
+        .join(' '),
     ),
     offsetMinutes: offsetMinutesOf(offset),
   }
 }
 
-export function autoEntry(detected: string, fellBack: boolean, date = new Date()): TimezoneEntry {
-  const zh = getTimezoneZhName(detected, date) ?? detected
+export function autoEntry(
+  detected: string,
+  fellBack: boolean,
+  date = new Date(),
+  locale: Locale = 'zh',
+): TimezoneEntry {
+  const localName = getTimezoneLocaleName(detected, locale, date) ?? detected
   const offset = timezoneOffset(detected, date)
   return {
     value: 'auto',
-    title: '自动',
+    title: locale === 'en' ? 'Auto' : '自动',
     detail: fellBack
-      ? '浏览器未提供时区，按北京时间'
-      : `${zh} · ${offset}`,
-    search: normalizeTimezoneQuery(`自动 auto ${zh} ${detected}`),
+      ? (locale === 'en' ? 'Browser timezone unavailable — using Beijing time' : '浏览器未提供时区，按北京时间')
+      : `${localName} · ${offset}`,
+    search: normalizeTimezoneQuery(`自动 auto ${localName} ${detected}`),
     offsetMinutes: offsetMinutesOf(offset),
   }
 }
@@ -129,9 +150,10 @@ export function timezoneEntry(
   detected: string,
   fellBack: boolean,
   date = new Date(),
+  locale: Locale = 'zh',
 ): TimezoneEntry {
-  if (value === 'auto') return autoEntry(detected, fellBack, date)
-  return zoneEntry(value, date, pinnedByTimezone.get(value))
+  if (value === 'auto') return autoEntry(detected, fellBack, date, locale)
+  return zoneEntry(value, date, pinnedByTimezone.get(value), locale)
 }
 
 function supportedTimezones(): string[] {
@@ -151,11 +173,12 @@ export function buildTimezoneCatalog(
   fellBack: boolean,
   current: string,
   date = new Date(),
+  locale: Locale = 'zh',
 ): TimezoneCatalog {
-  const key = `${detected}|${fellBack}|${current}`
+  const key = `${locale}|${detected}|${fellBack}|${current}`
   if (cached?.key === key) return cached.catalog
 
-  const pinned = PINNED_TIMEZONES.map((entry) => zoneEntry(entry.timezone, date, entry))
+  const pinned = PINNED_TIMEZONES.map((entry) => zoneEntry(entry.timezone, date, entry, locale))
   const restZones = new Set([
     'UTC',
     DEFAULT_TIMEZONE,
@@ -168,9 +191,9 @@ export function buildTimezoneCatalog(
   const rest = [...restZones]
     .filter((timezone) => canonicalTimezone(timezone) === timezone)
     .sort()
-    .map((timezone) => zoneEntry(timezone, date))
+    .map((timezone) => zoneEntry(timezone, date, undefined, locale))
 
-  const catalog = { auto: autoEntry(detected, fellBack, date), pinned, rest }
+  const catalog = { auto: autoEntry(detected, fellBack, date, locale), pinned, rest }
   cached = { key, catalog }
   return catalog
 }

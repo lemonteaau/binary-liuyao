@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { buildCalendar } from '@/calendar/solar-lunar'
 import { BRANCHES } from '@/data/trigrams'
+import { BRANCH_PINYIN, useLocale } from '@/lib/i18n'
 import type { Branch, CalendarData } from '@/types'
 
 /** 时柱两小时才变一次，前台每半分钟核对一次即可 */
@@ -39,18 +40,24 @@ function useCurrentCalendar(timezone: string): CalendarData {
 
 /** 首页常驻的此刻四柱，当老黄历看；与排盘同一套历法 */
 export function CurrentGanzhi({ timezone }: { timezone: string }) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const { ganzhi, hourZhi } = useCurrentCalendar(timezone)
 
   return (
     <p className="current-ganzhi" data-nosnippet="">
-      <span className="current-ganzhi-label">此刻</span>
+      <span className="current-ganzhi-label">{isEn ? 'NOW' : '此刻'}</span>
       <span className="current-ganzhi-pillars">
-        <span>{ganzhi.year}年</span>
-        <span>{ganzhi.month}月</span>
-        <span>{ganzhi.day}日</span>
-        <span className="text-signal">{ganzhi.hour}时</span>
+        <span>{isEn ? `${ganzhi.year} Yr` : `${ganzhi.year}年`}</span>
+        <span>{isEn ? `${ganzhi.month} Mo` : `${ganzhi.month}月`}</span>
+        <span>{isEn ? `${ganzhi.day} Day` : `${ganzhi.day}日`}</span>
+        <span className="text-signal">{isEn ? `${ganzhi.hour} Hr` : `${ganzhi.hour}时`}</span>
       </span>
-      <span className="current-ganzhi-range">{hourZhi}时 {shichenRange(hourZhi)}</span>
+      <span className="current-ganzhi-range">
+        {isEn
+          ? `${BRANCH_PINYIN[hourZhi]} (${hourZhi}) ${shichenRange(hourZhi)}`
+          : `${hourZhi}时 ${shichenRange(hourZhi)}`}
+      </span>
     </p>
   )
 }

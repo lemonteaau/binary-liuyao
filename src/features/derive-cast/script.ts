@@ -8,9 +8,11 @@ import { rawLinesFromTrigrams, trigramKeyByRemainder } from '@/features/number/d
 import type { NumberSeedPart, ParsedNumberSeed } from '@/features/number/derive'
 import type { HanziSeed } from '@/features/hanzi/derive'
 import type { TimeSeedInfo } from '@/features/time/derive'
+import { LINE_SHORT_EN, TRIGRAM_EN, type Locale } from '@/lib/i18n'
 import type { LineValue } from '@/types'
 
 export const DERIVE_STEP_LABELS = ['上卦', '下卦', '动爻'] as const
+export const DERIVE_STEP_LABELS_EN = ['Upper', 'Lower', 'Moving'] as const
 export const DERIVE_LINE_NAMES = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'] as const
 
 export interface DeriveStep {
@@ -60,14 +62,17 @@ function build(
   lowerOrdinal: number,
   movingLine: number,
   seedGlyph: string,
+  locale: Locale = 'zh',
 ): DeriveScript {
   const upperKey = trigramKeyByRemainder(upperOrdinal) as TrigramKey
   const lowerKey = trigramKeyByRemainder(lowerOrdinal) as TrigramKey
+  const trigramName = (key: TrigramKey) => (locale === 'en' ? TRIGRAM_EN[key].name : TRIGRAMS[key].name)
+  const lineName = locale === 'en' ? LINE_SHORT_EN[movingLine]! : DERIVE_LINE_NAMES[movingLine]!
   return {
     steps: [
-      { ...sources[0], divisor: 8, ordinal: upperOrdinal, result: TRIGRAMS[upperKey].name },
-      { ...sources[1], divisor: 8, ordinal: lowerOrdinal, result: TRIGRAMS[lowerKey].name },
-      { ...sources[2], divisor: 6, ordinal: movingLine + 1, result: DERIVE_LINE_NAMES[movingLine]! },
+      { ...sources[0], divisor: 8, ordinal: upperOrdinal, result: trigramName(upperKey) },
+      { ...sources[1], divisor: 8, ordinal: lowerOrdinal, result: trigramName(lowerKey) },
+      { ...sources[2], divisor: 6, ordinal: movingLine + 1, result: lineName },
     ],
     upperKey,
     lowerKey,
@@ -80,28 +85,35 @@ function build(
 const numberPart = (part: NumberSeedPart): StepSource =>
   summed(part.formula, part.value.toString())
 
-export function numberScript(seed: ParsedNumberSeed): DeriveScript {
+export function numberScript(seed: ParsedNumberSeed, locale: Locale = 'zh'): DeriveScript {
   return build(
     [numberPart(seed.upper), numberPart(seed.lower), numberPart(seed.moving)],
     seed.upperRemainder,
     seed.lowerRemainder,
     seed.movingLine,
     '数',
+    locale,
   )
 }
 
 const ordinalOf = (total: number, base: number) => ((total - 1) % base) + 1
 
-export function timeScript(seed: TimeSeedInfo): DeriveScript {
+export function timeScript(seed: TimeSeedInfo, locale: Locale = 'zh'): DeriveScript {
   const { yearBranchNumber, lunarMonth, lunarDay, hourBranchNumber, upperSum, totalSum } = seed
+  const upperFormula = locale === 'en'
+    ? `Yr${yearBranchNumber}+Mo${lunarMonth}+Day${lunarDay}`
+    : `年支${yearBranchNumber}+月${lunarMonth}+日${lunarDay}`
+  const lowerFormula = locale === 'en'
+    ? `${upperSum}+Hr${hourBranchNumber}`
+    : `${upperSum}+时支${hourBranchNumber}`
   return build(
     [
       {
-        ...summed(`年支${yearBranchNumber}+月${lunarMonth}+日${lunarDay}`, upperSum),
+        ...summed(upperFormula, upperSum),
         branch: yearBranchNumber - 1,
       },
       {
-        ...summed(`${upperSum}+时支${hourBranchNumber}`, totalSum),
+        ...summed(lowerFormula, totalSum),
         branch: hourBranchNumber - 1,
       },
       summed(String(totalSum), totalSum),
@@ -110,23 +122,34 @@ export function timeScript(seed: TimeSeedInfo): DeriveScript {
     ordinalOf(totalSum, 8),
     ordinalOf(totalSum, 6) - 1,
     BRANCHES[hourBranchNumber - 1] ?? '时',
+    locale,
   )
 }
 
-export function hanziScript(seed: HanziSeed): DeriveScript {
+export function hanziScript(seed: HanziSeed, locale: Locale = 'zh'): DeriveScript {
   const { upperValue, lowerValue, movingValue } = seed
+  const isEn = locale === 'en'
   let upper: StepSource
   let lower: StepSource
   let moving: StepSource
   if (seed.strategy === 'single-character') {
-    upper = { dividend: `「${seed.upperText}」${upperValue} 画`, total: String(upperValue) }
-    lower = { dividend: `「${seed.lowerText}」${lowerValue} 画`, total: String(lowerValue) }
+    upper = {
+      dividend: isEn ? `"${seed.upperText}" ${upperValue} str` : `「${seed.upperText}」${upperValue} 画`,
+      total: String(upperValue),
+    }
+    lower = {
+      dividend: isEn ? `"${seed.lowerText}" ${lowerValue} str` : `「${seed.lowerText}」${lowerValue} 画`,
+      total: String(lowerValue),
+    }
     moving = summed(`${upperValue}+${lowerValue}`, movingValue)
   } else if (seed.strategy === 'stroke-count') {
     const split = Math.floor(seed.characters.length / 2)
     const strokes = (from: number, to: number, total: number): StepSource =>
       to - from === 1
-        ? { dividend: `${seed.characters[from]} ${total} 画`, total: String(total) }
+        ? {
+            dividend: isEn ? `${seed.characters[from]} ${total} str` : `${seed.characters[from]} ${total} 画`,
+            total: String(total),
+          }
         : summed(
           seed.characters.slice(from, to).map((character, index) =>
             `${character}${seed.characterStrokes[from + index]}`,
@@ -137,9 +160,9 @@ export function hanziScript(seed: HanziSeed): DeriveScript {
     lower = strokes(split, seed.characters.length, lowerValue)
     moving = summed(`${upperValue}+${lowerValue}`, movingValue)
   } else {
-    upper = { dividend: `前半 ${upperValue} 字`, total: String(upperValue) }
-    lower = { dividend: `后半 ${lowerValue} 字`, total: String(lowerValue) }
-    moving = { dividend: `共 ${movingValue} 字`, total: String(movingValue) }
+    upper = { dividend: isEn ? `First ${upperValue} chars` : `前半 ${upperValue} 字`, total: String(upperValue) }
+    lower = { dividend: isEn ? `Second ${lowerValue} chars` : `后半 ${lowerValue} 字`, total: String(lowerValue) }
+    moving = { dividend: isEn ? `Total ${movingValue} chars` : `共 ${movingValue} 字`, total: String(movingValue) }
   }
   return build(
     [upper, lower, moving],
@@ -147,5 +170,6 @@ export function hanziScript(seed: HanziSeed): DeriveScript {
     seed.lowerRemainder,
     seed.movingLine,
     seed.characters[0] ?? '字',
+    locale,
   )
 }

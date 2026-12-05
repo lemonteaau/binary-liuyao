@@ -4,6 +4,7 @@ import { CaretDown } from '@phosphor-icons/react/dist/icons/CaretDown'
 import { Check } from '@phosphor-icons/react/dist/icons/Check'
 import { MagnifyingGlass } from '@phosphor-icons/react/dist/icons/MagnifyingGlass'
 import { cn } from '@/lib/cn'
+import { useLocale } from '@/lib/i18n'
 import { buildTimezoneCatalog, matchesTimezoneQuery, timezoneEntry } from '@/lib/timezone-catalog'
 import type { TimezoneEntry } from '@/lib/timezone-catalog'
 
@@ -32,6 +33,8 @@ function prefersSearchFocus(): boolean {
 }
 
 export function TimezonePicker({ value, detected, fellBack, onChange }: TimezonePickerProps) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
@@ -44,22 +47,25 @@ export function TimezonePicker({ value, detected, fellBack, onChange }: Timezone
   const listId = `${baseId}-list`
   const optionId = (index: number) => `${baseId}-option-${index}`
 
-  const current = useMemo(() => timezoneEntry(value, detected, fellBack), [value, detected, fellBack])
+  const current = useMemo(
+    () => timezoneEntry(value, detected, fellBack, undefined, locale),
+    [value, detected, fellBack, locale],
+  )
 
   const sections = useMemo<Section[]>(() => {
     if (!open) return []
-    const catalog = buildTimezoneCatalog(detected, fellBack, value)
+    const catalog = buildTimezoneCatalog(detected, fellBack, value, undefined, locale)
     if (!query.trim()) {
       const common = [catalog.auto, ...catalog.pinned]
       return [
-        { label: '常用', entries: common, start: 0 },
-        { label: '全部时区', entries: catalog.rest, start: common.length },
+        { label: isEn ? 'Common' : '常用', entries: common, start: 0 },
+        { label: isEn ? 'All Timezones' : '全部时区', entries: catalog.rest, start: common.length },
       ]
     }
     const matches = [catalog.auto, ...catalog.pinned, ...catalog.rest]
       .filter((entry) => matchesTimezoneQuery(entry, query))
-    return [{ label: '搜索结果', entries: matches, start: 0 }]
-  }, [open, query, detected, fellBack, value])
+    return [{ label: isEn ? 'Search Results' : '搜索结果', entries: matches, start: 0 }]
+  }, [open, query, detected, fellBack, value, locale, isEn])
 
   const options = useMemo(() => sections.flatMap((section) => section.entries), [sections])
 
@@ -85,7 +91,7 @@ export function TimezonePicker({ value, detected, fellBack, onChange }: Timezone
 
   // 打开时停在当前选中项：常用里的直接定位，其余要等目录建好，按排序位置算
   const openPicker = () => {
-    const catalog = buildTimezoneCatalog(detected, fellBack, value)
+    const catalog = buildTimezoneCatalog(detected, fellBack, value, undefined, locale)
     const ordered = [catalog.auto, ...catalog.pinned, ...catalog.rest]
     setActiveIndex(Math.max(ordered.findIndex((entry) => entry.value === value), 0))
     setOpen(true)
@@ -146,7 +152,7 @@ export function TimezonePicker({ value, detected, fellBack, onChange }: Timezone
         className="tz-picker-trigger"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`时区：${current.title}`}
+        aria-label={isEn ? `Timezone: ${current.title}` : `时区：${current.title}`}
         onClick={() => (open ? close(false) : openPicker())}
       >
         <span className="tz-picker-trigger-text">
@@ -168,9 +174,9 @@ export function TimezonePicker({ value, detected, fellBack, onChange }: Timezone
                 setQuery(event.target.value)
                 setActiveIndex(0)
               }}
-              placeholder="搜索城市、时区或 +8"
+              placeholder={isEn ? 'Search city, timezone, or +8' : '搜索城市、时区或 +8'}
               role="combobox"
-              aria-label="搜索时区"
+              aria-label={isEn ? 'Search timezone' : '搜索时区'}
               aria-expanded="true"
               aria-controls={listId}
               aria-autocomplete="list"
@@ -183,12 +189,14 @@ export function TimezonePicker({ value, detected, fellBack, onChange }: Timezone
             ref={listRef}
             id={listId}
             role="listbox"
-            aria-label="时区"
+            aria-label={isEn ? 'Timezone' : '时区'}
             tabIndex={-1}
             className="tz-picker-list"
             aria-activedescendant={options[activeIndex] ? optionId(activeIndex) : undefined}
           >
-            {options.length === 0 && <p className="tz-picker-empty">没有匹配的时区</p>}
+            {options.length === 0 && (
+              <p className="tz-picker-empty">{isEn ? 'No matching timezone' : '没有匹配的时区'}</p>
+            )}
             {sections.map((section, sectionIndex) => section.entries.length > 0 && (
               <Fragment key={section.label}>
                 {sectionIndex > 0 && <div role="separator" className="tz-picker-divider" />}

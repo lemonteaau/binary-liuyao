@@ -7,24 +7,40 @@ import { hexStateInfoOf, placementOf, shiYingOf } from '@/engine/hexagrams'
 import { najiaForHexagram } from '@/engine/najia'
 import { relationOf } from '@/engine/six-relations'
 import type { Branch, Element, FuShenEntry, HexStateInfo, HexagramRecord, NajiaLine, SixRelation } from '@/types'
+import {
+  BRANCH_PINYIN,
+  ELEMENT_EN,
+  LINE_NAMES_EN,
+  PALACE_RANK_EN,
+  SIX_RELATION_EN,
+  STEM_PINYIN,
+  TRIGRAM_EN,
+  localizePath,
+  palaceLabelEn,
+  type Locale,
+} from './i18n'
+import { hexagramEnFullName } from './gua-en'
 
 /** 六十四卦静态页：只含与起卦时间无关的内容（不含六神、旬空、神煞）。 */
 export const GUA_INDEX_PATH = '/gua'
 export const GUA_NUMBERS = Array.from({ length: 64 }, (_, index) => index + 1)
 
-export function guaPath(kingWenNumber: number): string {
-  return `${GUA_INDEX_PATH}/${kingWenNumber}`
+export function guaPath(kingWenNumber: number, locale: Locale = 'zh'): string {
+  return localizePath(`${GUA_INDEX_PATH}/${kingWenNumber}`, locale)
 }
 
-/** `/gua/13` → 13；其他路径返回 null。 */
+/** `/gua/13` 或 `/en/gua/13` → 13；其他路径返回 null。 */
 export function guaNumberFromPath(pathname: string): number | null {
-  const match = /^\/gua\/([1-9]\d?)$/.exec(pathname)
+  const match = /^(?:\/en)?\/gua\/([1-9]\d?)$/.exec(pathname)
   const number = match ? Number(match[1]) : NaN
   return number >= 1 && number <= 64 ? number : null
 }
 
 /** 「离宫归魂卦」「坤宫首卦」：首卦本身带「卦」字 */
-export function palaceRankLabel(state: HexStateInfo): string {
+export function palaceRankLabel(state: HexStateInfo, locale: Locale = 'zh'): string {
+  if (locale === 'en') {
+    return `${palaceLabelEn(state.palace)} · ${PALACE_RANK_EN[state.palaceRank]}`
+  }
   return `${state.palace}${state.palaceRank}${state.palaceRank === '首卦' ? '' : '卦'}`
 }
 
@@ -101,7 +117,7 @@ export interface GuaFaqItem {
 const GUA_LINE_NAMES = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'] as const
 
 /** 由引擎确定性推导每卦的结构问答（仅客观装卦事实，不作吉凶论断）；页面展示与 FAQPage JSON-LD 共用。 */
-export function guaFaqItems(kingWenNumber: number): GuaFaqItem[] {
+export function guaFaqItems(kingWenNumber: number, locale: Locale = 'zh'): GuaFaqItem[] {
   const gua = guaProfile(kingWenNumber)
   const { record, state } = gua
   const shiLine = gua.lines.find((line) => line.shiYing === '世')!
@@ -109,6 +125,43 @@ export function guaFaqItems(kingWenNumber: number): GuaFaqItem[] {
   const palaceKey = placementOf(record.bits).palaceKey
   const headRecord = hexagramByBits(PURE_BITS[palaceKey])!
   const guaShenOnChart = gua.lines.some((line) => line.najia.branch === gua.guaShen)
+
+  if (locale === 'en') {
+    const enName = hexagramEnFullName(kingWenNumber)
+    const upperEn = TRIGRAM_EN[gua.upper]
+    const lowerEn = TRIGRAM_EN[gua.lower]
+    const headName = `${hexagramEnFullName(headRecord.kingWenNumber)} (${headRecord.chineseName})`
+    const cuoName = `${hexagramEnFullName(gua.cuo.kingWenNumber)} (${gua.cuo.chineseName})`
+    const zongName = `${hexagramEnFullName(gua.zong.kingWenNumber)} (${gua.zong.chineseName})`
+    const huName = `${hexagramEnFullName(gua.hu.kingWenNumber)} (${gua.hu.chineseName})`
+    const najiaEn = (n: NajiaLine) => `${STEM_PINYIN[n.stem]}-${BRANCH_PINYIN[n.branch]} ${ELEMENT_EN[n.element]} (${n.stem}${n.branch}${n.element})`
+    const guaShenLabel = `${BRANCH_PINYIN[gua.guaShen]} (${gua.guaShen}, ${guaShenOnChart ? 'present in chart' : 'not present in chart'})`
+
+    const fuShenAnswer = gua.fuShen.length > 0
+      ? `${enName} (${record.chineseName}) is missing ${gua.fuShen.map((e) => `${SIX_RELATION_EN[e.relation]} (${e.relation})`).join(', ')}. The Hidden Spirit (Fu Shen) is drawn from the palace head hexagram ${headName}: ${gua.fuShen.map((e) => `${SIX_RELATION_EN[e.relation]} ${najiaEn(e.najia)} hidden under ${LINE_NAMES_EN[e.index]}`).join('; ')}.`
+      : `All five Six Relations (Parents, Siblings, Offspring, Wealth, Officer) appear directly in the six lines of ${enName} (${record.chineseName}), so there is no Hidden Spirit (Fu Shen).`
+
+    const traitAnswer = state.attribute === '六冲'
+      ? `${enName} (${record.chineseName}) is a Six-Clash (六冲) hexagram: all three inner/outer line pairs (L1–L4, L2–L5, L3–L6) clash by Earthly Branch. Its Hexagram Body (Gua Shen) is ${guaShenLabel}; Opposite (Cuo) is ${cuoName}, and Nuclear (Hu) is ${huName}.`
+      : state.attribute === '六合'
+        ? `${enName} (${record.chineseName}) is a Six-Harmony (六合) hexagram: all three inner/outer line pairs (L1–L4, L2–L5, L3–L6) combine in harmony. Its Hexagram Body (Gua Shen) is ${guaShenLabel}; Opposite (Cuo) is ${cuoName}, and Nuclear (Hu) is ${huName}.`
+        : `${enName} (${record.chineseName}) is a ${palaceRankLabel(state, 'en')} (neither Six-Clash nor Six-Harmony). Its Hexagram Body (Gua Shen) is ${guaShenLabel}; Opposite (Cuo) is ${cuoName}, Inverted (Zong) is ${zongName}, and Nuclear (Hu) is ${huName}.`
+
+    return [
+      {
+        question: `Which Jing Fang palace does Hexagram ${kingWenNumber} (${enName}) belong to, and where are Shi (世) and Ying (应)?`,
+        answer: `Hexagram ${kingWenNumber} ${enName} (${record.chineseName}) has upper trigram ${upperEn.name} (${upperEn.symbol}) and lower trigram ${lowerEn.name} (${lowerEn.symbol}). In Jing Fang's Eight Palaces it is ${palaceRankLabel(state, 'en')} with palace element ${ELEMENT_EN[gua.palaceElement]} (${gua.palaceElement}). Shi (世) sits on ${LINE_NAMES_EN[shiLine.index]} (${SIX_RELATION_EN[shiLine.relation]} ${najiaEn(shiLine.najia)}), and Ying (应) sits on ${LINE_NAMES_EN[yingLine.index]} (${SIX_RELATION_EN[yingLine.relation]} ${najiaEn(yingLine.najia)}).`,
+      },
+      {
+        question: `Does ${enName} (${record.chineseName}) have any Hidden Spirits (Fu Shen / 伏神)?`,
+        answer: fuShenAnswer,
+      },
+      {
+        question: `What are the Hexagram Body (Gua Shen) and related hexagrams (Cuo, Zong, Hu) of ${enName}?`,
+        answer: traitAnswer,
+      },
+    ]
+  }
 
   const fuShenAnswer = gua.fuShen.length > 0
     ? `${record.chineseName}六亲不全，缺少${gua.fuShen.map((entry) => entry.relation).join('、')}，需从本宫首卦${headRecord.chineseName}取伏神：${gua.fuShen.map((entry) => `${entry.relation}${entry.najia.stem}${entry.najia.branch}${entry.najia.element}伏于${GUA_LINE_NAMES[entry.index]}`).join('；')}。`

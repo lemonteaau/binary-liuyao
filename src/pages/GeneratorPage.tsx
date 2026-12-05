@@ -37,6 +37,7 @@ import type { NumberSeedIssue } from '@/features/number/derive'
 import {
   DERIVE_LINE_NAMES,
   DERIVE_STEP_LABELS,
+  DERIVE_STEP_LABELS_EN,
   hanziScript,
   numberScript,
   shownRemainder,
@@ -57,7 +58,16 @@ import type { LineFlight } from '@/features/coin-shake/line-flight'
 import type { HanziDerivation } from '@/features/hanzi/derive'
 import { trackDivinationEvent, trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/cn'
+import { hexagramDisplayName, hexagramEn } from '@/lib/gua-en'
 import { getCurrentHexagramOrdinal } from '@/lib/hexagram-counter'
+import {
+  LINE_NAMES_EN,
+  LINE_SHORT_EN,
+  TRIGRAM_EN,
+  localizePath,
+  useLocale,
+  type Locale,
+} from '@/lib/i18n'
 import { scrollIntoViewIfNeeded } from '@/lib/interaction-scroll'
 import { motionEnabled } from '@/lib/motion'
 import { formatTimezone } from '@/lib/timezone-display'
@@ -69,7 +79,7 @@ import type { HexagramRecord, InputMethod, LineValue } from '@/types'
 
 type RawLines = [LineValue, LineValue, LineValue, LineValue, LineValue, LineValue]
 
-const MODES: Array<{ id: InputMethod; title: string; sub: string }> = [
+const MODES_ZH: Array<{ id: InputMethod; title: string; sub: string }> = [
   { id: 'coin', title: '摇币起卦', sub: '逐爻摇币 · 三枚铜钱' },
   { id: 'entropy', title: '电脑起卦', sub: '加密随机 · 一键完成' },
   { id: 'manual', title: '手动排卦', sub: '逐爻设置 · 阴阳动静' },
@@ -77,6 +87,16 @@ const MODES: Array<{ id: InputMethod; title: string; sub: string }> = [
   { id: 'number', title: '数字起卦', sub: '输入数字 · 自动推演' },
   { id: 'time', title: '时间起卦', sub: '当前时间 · 自动推演' },
   { id: 'hanzi', title: '汉字起卦', sub: '取字计画 · 自动推演' },
+]
+
+const MODES_EN: Array<{ id: InputMethod; title: string; sub: string }> = [
+  { id: 'coin', title: 'Coin Toss', sub: '3 Coins · Line by Line' },
+  { id: 'entropy', title: 'Random Cast', sub: 'Web Crypto · One Click' },
+  { id: 'manual', title: 'Manual Lines', sub: 'Set All 6 Lines Directly' },
+  { id: 'hexagram', title: 'By Hexagram', sub: 'Pick Hexagram & Moving' },
+  { id: 'number', title: 'By Numbers', sub: 'Meihua · 1–3 Numbers' },
+  { id: 'time', title: 'By Time', sub: 'Meihua · Current Moment' },
+  { id: 'hanzi', title: 'By Characters', sub: 'Chinese Stroke Count' },
 ]
 
 const COIN_LINE_NAMES = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'] as const
@@ -88,6 +108,9 @@ const COIN_ACTION_INTRO_DELAY_MS = 950
 
 export function GeneratorPage() {
   const location = useLocation()
+  const locale = useLocale()
+  const isEn = locale === 'en'
+  const modes = isEn ? MODES_EN : MODES_ZH
   const navState = location.state as {
     editRawLines?: RawLines
     initialMode?: InputMethod
@@ -191,12 +214,14 @@ export function GeneratorPage() {
       className={cn('generator-page pt-6', !mode && 'generator-page-idle')}
     >
       <div ref={generatorHeadingRef} className="generator-heading">
-        <h1 className="text-2xl font-bold tracking-[0.2em]">六爻排盘</h1>
+        <h1 className="text-2xl font-bold tracking-[0.2em]">
+          {isEn ? 'Liu Yao Charting' : '六爻排盘'}
+        </h1>
         <CurrentGanzhi timezone={resolvedTimezone} />
       </div>
 
-      <div className="mode-grid" role="group" aria-label="起卦方式">
-        {MODES.map((m, index) => (
+      <div className="mode-grid" role="group" aria-label={isEn ? 'Casting methods' : '起卦方式'}>
+        {modes.map((m, index) => (
           <button
             key={m.id}
             type="button"
@@ -289,6 +314,8 @@ function TrigramIcon() {
 }
 
 function HomepageCounter() {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const [ordinal, setOrdinal] = useState<number | null>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'unavailable'>('loading')
 
@@ -315,6 +342,12 @@ function HomepageCounter() {
     }
   }, [])
 
+  const formattedOrdinal = status === 'ready' && ordinal !== null
+    ? ordinal.toLocaleString(isEn ? 'en-US' : 'zh-CN')
+    : status === 'loading'
+      ? '···'
+      : '—'
+
   return (
     <p
       className="homepage-counter flex flex-wrap items-center justify-center gap-x-2 border border-edge bg-panel px-3 py-2 text-center text-[0.875rem] tracking-[0.14em] text-fog md:justify-end md:text-right"
@@ -322,20 +355,31 @@ function HomepageCounter() {
       aria-busy={status === 'loading'}
     >
       <span data-nosnippet="" className="inline-flex flex-wrap items-center justify-center align-middle whitespace-nowrap">
-        <span>自上线以来共完成</span>
-        <span className="inline-flex items-center">
-          <strong
-            className="homepage-counter-number text-lg font-bold tabular-nums text-signal"
-            data-loading={status === 'loading'}
-            title={status === 'unavailable' ? '暂时无法获取起卦总数' : undefined}
-          >
-            {status === 'ready' && ordinal !== null
-              ? ordinal.toLocaleString('zh-CN')
-              : status === 'loading'
-                ? '···'
-                : '—'}
-          </strong>次起卦
-        </span>
+        {isEn ? (
+          <>
+            <strong
+              className="homepage-counter-number text-lg font-bold tabular-nums text-signal"
+              data-loading={status === 'loading'}
+              title={status === 'unavailable' ? 'Unable to fetch total cast count' : undefined}
+            >
+              {formattedOrdinal}
+            </strong>
+            <span>charts cast since launch</span>
+          </>
+        ) : (
+          <>
+            <span>自上线以来共完成</span>
+            <span className="inline-flex items-center">
+              <strong
+                className="homepage-counter-number text-lg font-bold tabular-nums text-signal"
+                data-loading={status === 'loading'}
+                title={status === 'unavailable' ? '暂时无法获取起卦总数' : undefined}
+              >
+                {formattedOrdinal}
+              </strong>次起卦
+            </span>
+          </>
+        )}
       </span>
     </p>
   )
@@ -355,8 +399,9 @@ function Panel({ tag, children }: { tag: string; children: React.ReactNode }) {
 }
 
 function RitualGuide({ children }: { children: React.ReactNode }) {
+  const locale = useLocale()
   return (
-    <div className="ritual-guide" aria-label="起卦提示">
+    <div className="ritual-guide" aria-label={locale === 'en' ? 'Casting guidance' : '起卦提示'}>
       <span className="ritual-guide-mark" aria-hidden="true">念</span>
       <p>{children}</p>
     </div>
@@ -382,6 +427,8 @@ interface EntropyCast {
 
 function EntropyPanel() {
   const navigate = useNavigate()
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const { commitReading } = useReading()
   const { resolvedTimezone, settings } = useSettings()
   const stageRef = useRef<EntropyStageHandle>(null)
@@ -434,25 +481,27 @@ function EntropyPanel() {
     })
     commitReading(chart, lines)
     sound.transition()
-    navigate('/result')
+    navigate(localizePath('/result', locale))
   }
 
   const casting = cast !== null && !complete
   const actionLabel = complete
-    ? '卦已成，生成排盘'
+    ? (isEn ? 'Hexagram formed — view chart' : '卦已成，生成排盘')
     : casting
-      ? '正在采样随机数，点击跳过'
-      : '点击起卦'
+      ? (isEn ? 'Sampling entropy — click to skip' : '正在采样随机数，点击跳过')
+      : (isEn ? 'Click to Cast' : '点击起卦')
   const statusText = complete
-    ? '卦已成。再次点击生成排盘。'
+    ? (isEn ? 'Hexagram formed. Click again to open the full chart.' : '卦已成。再次点击生成排盘。')
     : casting
-      ? `正在采样随机数，已得 ${revealed}/6 爻。`
+      ? (isEn ? `Sampling cryptographic randomness: ${revealed}/6 lines.` : `正在采样随机数，已得 ${revealed}/6 爻。`)
       : ''
 
   return (
-    <Panel tag="电脑起卦 // 加密随机">
+    <Panel tag={isEn ? 'Random Cast // Web Crypto' : '电脑起卦 // 加密随机'}>
       <RitualGuide>
-        一事一问。先静心片刻，在心中默念所问之事；念定，再点击起卦。
+        {isEn
+          ? 'One question at a time. Pause, hold your question clearly in mind, then click to cast.'
+          : '一事一问。先静心片刻，在心中默念所问之事；念定，再点击起卦。'}
       </RitualGuide>
       <button
         type="button"
@@ -479,8 +528,8 @@ function EntropyPanel() {
         <span className={cn('coin-console-action', complete && 'coin-console-action-ready')}>
           {complete ? (
             <>
-              <span>卦已成</span>
-              <span>生成排盘 →</span>
+              <span>{isEn ? 'Hexagram Formed' : '卦已成'}</span>
+              <span>{isEn ? 'View Chart →' : '生成排盘 →'}</span>
             </>
           ) : (
             <span ref={actionRef} className="coin-console-cta">{actionLabel}</span>
@@ -510,6 +559,8 @@ function CoinShakePanel({
   setError: Dispatch<SetStateAction<string | null>>
 }) {
   const navigate = useNavigate()
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const { commitReading } = useReading()
   const { resolvedTimezone } = useSettings()
   const stageRef = useRef<CoinStageHandle>(null)
@@ -540,7 +591,7 @@ function CoinShakePanel({
   const shaking = state.phase === 'shaking'
   const complete = state.phase === 'complete'
   const finale = complete && revealed === 6
-  const nextLineName = COIN_LINE_NAMES[Math.min(state.lines.length, 5)]
+  const nextLineName = (isEn ? LINE_NAMES_EN : COIN_LINE_NAMES)[Math.min(state.lines.length, 5)]!
   const settledValue = state.coins ? scoreCoinToss(state.coins) : null
 
   const cancelTransfer = useCallback(() => {
@@ -612,7 +663,7 @@ function CoinShakePanel({
         timezone: resolvedTimezone,
       })
       commitReading(chart, completeLines)
-      navigate('/result')
+      navigate(localizePath('/result', locale))
       return
     }
     if (shaking) {
@@ -620,7 +671,9 @@ function CoinShakePanel({
       try {
         coins = tossCoins()
       } catch {
-        setError('随机数生成器不可用，未记录本轮结果。')
+        setError(isEn
+          ? 'Random number generator unavailable — this throw was not recorded.'
+          : '随机数生成器不可用，未记录本轮结果。')
         return
       }
       const lineIndex = state.lines.length
@@ -662,30 +715,36 @@ function CoinShakePanel({
   }
 
   const actionLabel = landing
-    ? '铜钱落定中，点击跳过'
+    ? (isEn ? 'Coins settling — click to skip' : '铜钱落定中，点击跳过')
     : complete
-      ? '六爻已完成，生成排盘'
+      ? (isEn ? 'All 6 lines complete — view chart' : '六爻已完成，生成排盘')
       : shaking
-        ? `点击停止并记录${nextLineName}`
-        : `点击开始摇动${nextLineName}`
+        ? (isEn ? `Click to stop & record ${nextLineName}` : `点击停止并记录${nextLineName}`)
+        : (isEn ? `Click to toss ${nextLineName}` : `点击开始摇动${nextLineName}`)
 
   const statusText = landing
-    ? `${COIN_LINE_NAMES[state.lines.length - 1]}的三枚铜钱正在落定。`
+    ? (isEn
+        ? `Three coins for ${LINE_NAMES_EN[state.lines.length - 1]} are settling.`
+        : `${COIN_LINE_NAMES[state.lines.length - 1]}的三枚铜钱正在落定。`)
     : complete
-      ? '六爻已完成，再次点击铜钱生成排盘。'
+      ? (isEn ? 'All six lines complete. Click again to open the full chart.' : '六爻已完成，再次点击铜钱生成排盘。')
       : shaking
-        ? `${nextLineName}摇动中，停止时采样三枚铜钱。`
+        ? (isEn ? `Shaking coins for ${nextLineName}; stopping samples three coins.` : `${nextLineName}摇动中，停止时采样三枚铜钱。`)
         : settledValue
-          ? `本轮为${lineValueText(settledValue)}。已完成 ${state.lines.length}/6。`
-          : '点击铜钱开始，第一轮从初爻起。'
+          ? (isEn
+              ? `Result: ${lineValueText(settledValue, locale)}. Completed ${state.lines.length}/6.`
+              : `本轮为${lineValueText(settledValue, locale)}。已完成 ${state.lines.length}/6。`)
+          : (isEn ? 'Click the coins to begin at Line 1 (bottom).' : '点击铜钱开始，第一轮从初爻起。')
 
   const consolePhase = landing ? 'landing' : shaking ? 'shaking' : complete ? 'complete' : 'standby'
 
   return (
     <>
-      <Panel tag="摇币起卦 // 三枚铜钱">
+      <Panel tag={isEn ? 'Coin Toss // Three Coins' : '摇币起卦 // 三枚铜钱'}>
         <RitualGuide>
-          一事一问。静心默念后，从初爻开始摇动三枚铜钱。
+          {isEn
+            ? 'One question at a time. Focus quietly on your question, then toss three coins starting from Line 1.'
+            : '一事一问。静心默念后，从初爻开始摇动三枚铜钱。'}
         </RitualGuide>
         <div className="coin-layout relative grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]">
           <div className="coin-operation">
@@ -728,8 +787,8 @@ function CoinShakePanel({
               >
                 {complete && !landing ? (
                   <>
-                    <span>六爻已完成</span>
-                    <span>生成排盘 →</span>
+                    <span>{isEn ? '6 Lines Ready' : '六爻已完成'}</span>
+                    <span>{isEn ? 'View Chart →' : '生成排盘 →'}</span>
                   </>
                 ) : (
                   <span ref={actionRef} className="coin-console-cta">{actionLabel}</span>
@@ -773,7 +832,7 @@ function CoinShakePanel({
               <path d="M20 11a8 8 0 1 1-2.34-5.66L20 7.68" />
               <path d="M20 3v4.68h-4.68" />
             </svg>
-            <span>重置本次摇卦</span>
+            <span>{isEn ? 'Reset Tosses' : '重置本次摇卦'}</span>
           </button>
         </div>
       </Panel>
@@ -828,6 +887,8 @@ function CoinReadouts({
   readout: CoinReadout | null
   glyphRef: RefObject<HTMLSpanElement | null>
 }) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const value = readout ? scoreCoinToss(readout.coins) : null
   return (
     <>
@@ -841,7 +902,7 @@ function CoinReadouts({
             data-on={Boolean(readout?.settled[index])}
             data-face={score === 3 ? 'heads' : 'tails'}
           >
-            {score === 3 ? '正' : '反'}
+            {isEn ? (score === 3 ? 'H' : 'T') : (score === 3 ? '正' : '反')}
           </span>
         )
       })}
@@ -857,7 +918,7 @@ function CoinReadouts({
         >
           {value && <LineGlyph value={value} className="coin-tally-bar" />}
         </span>
-        <span className="coin-tally-name">{value ? lineValueText(value) : ''}</span>
+        <span className="coin-tally-name">{value ? lineValueText(value, locale) : ''}</span>
       </span>
     </>
   )
@@ -888,6 +949,8 @@ function CoinFinale({ lines }: { lines: CompleteRawLines }) {
 
 /** 本卦与之卦的卦名，逐字解码显现 */
 function HexagramNames({ lines }: { lines: CompleteRawLines }) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const primaryBits = rawLinesToPrimaryBits(lines)
   const mask = rawLinesToMutationMask(lines)
   const primary = hexagramByBits(primaryBits)
@@ -895,14 +958,18 @@ function HexagramNames({ lines }: { lines: CompleteRawLines }) {
 
   return (
     <span className="coin-finale-names">
-      <span className="coin-finale-label">本卦</span>
-      <ScrambleText className="coin-finale-name" text={primary?.chineseName ?? ''} delay={380} />
+      <span className="coin-finale-label">{isEn ? 'Primary' : '本卦'}</span>
+      <ScrambleText
+        className="coin-finale-name"
+        text={primary ? hexagramDisplayName(primary, locale, true) : ''}
+        delay={380}
+      />
       {changed && (
         <>
-          <span className="coin-finale-label">之卦</span>
+          <span className="coin-finale-label">{isEn ? 'Changed' : '之卦'}</span>
           <ScrambleText
             className="coin-finale-name coin-finale-name-changed"
-            text={changed.chineseName}
+            text={hexagramDisplayName(changed, locale, true)}
             delay={560}
           />
         </>
@@ -924,15 +991,17 @@ function CoinLineRecord({
   arrived: number | null
   glyphRefs: RefObject<Array<HTMLSpanElement | null>>
 }) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   return (
     <section
       className="coin-record"
-      aria-label="六次摇币记录"
+      aria-label={isEn ? 'Six coin throws record' : '六次摇币记录'}
       data-celebrate={revealed === 6 && arrived === 5}
     >
       <div className="coin-record-head flex items-center justify-between border-b border-edge px-3 py-2 text-[0.875rem] tracking-[0.16em] text-fog">
-        <span>爻序记录</span>
-        <span>自下而上</span>
+        <span>{isEn ? 'Line Record' : '爻序记录'}</span>
+        <span>{isEn ? 'Bottom → Top' : '自下而上'}</span>
       </div>
       <div className="coin-record-list flex flex-col gap-1 p-3">
         {[5, 4, 3, 2, 1, 0].map((index) => {
@@ -942,10 +1011,14 @@ function CoinLineRecord({
           const mutating = value ? lineIsMutating(value) : false
           const fresh = value !== undefined && index === arrived
           const slotText = value
-            ? lineValueText(value)
+            ? lineValueText(value, locale)
             : current
-              ? shaking ? '摇动中' : index < lines.length ? '落定中' : '下一爻'
-              : '未记录'
+              ? shaking
+                ? (isEn ? 'Tossing' : '摇动中')
+                : index < lines.length
+                  ? (isEn ? 'Settling' : '落定中')
+                  : (isEn ? 'Next' : '下一爻')
+              : (isEn ? 'Pending' : '未记录')
 
           return (
             <div
@@ -956,7 +1029,9 @@ function CoinLineRecord({
               data-fresh={fresh}
               style={{ '--row': index } as CSSProperties}
             >
-              <span className="w-8 shrink-0 text-[0.875rem] text-fog">{COIN_LINE_NAMES[index]}</span>
+              <span className="w-8 shrink-0 text-[0.875rem] text-fog">
+                {isEn ? LINE_SHORT_EN[index] : COIN_LINE_NAMES[index]}
+              </span>
               <span
                 ref={(element) => {
                   glyphRefs.current[index] = element
@@ -990,7 +1065,15 @@ function CoinLineRecord({
   )
 }
 
-function lineValueText(value: LineValue): string {
+function lineValueText(value: LineValue, locale: Locale = 'zh'): string {
+  if (locale === 'en') {
+    switch (value) {
+      case 6: return 'Old Yin · Move'
+      case 7: return 'Young Yang'
+      case 8: return 'Young Yin'
+      case 9: return 'Old Yang · Move'
+    }
+  }
   switch (value) {
     case 6: return '老阴 · 动爻'
     case 7: return '少阳 · 静爻'
@@ -1005,11 +1088,18 @@ interface LineEditorProps {
 }
 
 /** 手动排卦每爻的四种取值：静爻在前，动爻在后 */
-const LINE_CHOICES: ReadonlyArray<{ value: LineValue; label: string }> = [
+const LINE_CHOICES_ZH: ReadonlyArray<{ value: LineValue; label: string }> = [
   { value: 7, label: '少阳' },
   { value: 8, label: '少阴' },
   { value: 9, label: '老阳' },
   { value: 6, label: '老阴' },
+]
+
+const LINE_CHOICES_EN: ReadonlyArray<{ value: LineValue; label: string }> = [
+  { value: 7, label: 'Yang' },
+  { value: 8, label: 'Yin' },
+  { value: 9, label: 'Old Yang' },
+  { value: 6, label: 'Old Yin' },
 ]
 
 function EditorGlyph({ value }: { value: LineValue }) {
@@ -1022,6 +1112,9 @@ function EditorGlyph({ value }: { value: LineValue }) {
 
 /** 逐爻四选一：阴阳与动静一次点定 */
 function ManualLineEditor({ draft, setDraft }: LineEditorProps) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
+  const lineChoices = isEn ? LINE_CHOICES_EN : LINE_CHOICES_ZH
   function setLine(index: number, value: LineValue) {
     const next = [...draft] as RawLines
     next[index] = value
@@ -1032,12 +1125,13 @@ function ManualLineEditor({ draft, setDraft }: LineEditorProps) {
     <div className="flex flex-col gap-2">
       {[5, 4, 3, 2, 1, 0].map((i) => {
         const value = draft[i]!
+        const lineName = isEn ? LINE_SHORT_EN[i]! : COIN_LINE_NAMES[i]
         return (
           <div key={i} className="editor-line" data-mutating={lineIsMutating(value)}>
-            <span className="editor-line-name">{COIN_LINE_NAMES[i]}</span>
+            <span className="editor-line-name">{lineName}</span>
             <EditorGlyph value={value} />
-            <span className="editor-choices" role="radiogroup" aria-label={COIN_LINE_NAMES[i]}>
-              {LINE_CHOICES.map((choice) => (
+            <span className="editor-choices" role="radiogroup" aria-label={isEn ? LINE_NAMES_EN[i] : COIN_LINE_NAMES[i]}>
+              {lineChoices.map((choice) => (
                 <button
                   key={choice.value}
                   type="button"
@@ -1060,6 +1154,8 @@ function ManualLineEditor({ draft, setDraft }: LineEditorProps) {
 
 /** 卦已选定，只标动爻：点一下爻线设为动爻，再点取消 */
 function MovingLineEditor({ draft, setDraft }: LineEditorProps) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   function toggleMoving(index: number) {
     const next = [...draft] as RawLines
     const value = draft[index]!
@@ -1072,6 +1168,7 @@ function MovingLineEditor({ draft, setDraft }: LineEditorProps) {
       {[5, 4, 3, 2, 1, 0].map((i) => {
         const value = draft[i]!
         const moving = lineIsMutating(value)
+        const lineName = isEn ? LINE_SHORT_EN[i]! : COIN_LINE_NAMES[i]
         return (
           <button
             key={i}
@@ -1079,12 +1176,16 @@ function MovingLineEditor({ draft, setDraft }: LineEditorProps) {
             className="editor-line editor-line-toggle"
             data-mutating={moving}
             aria-pressed={moving}
-            aria-label={`${COIN_LINE_NAMES[i]}：${moving ? '动爻' : '静爻'}，点击切换`}
+            aria-label={isEn
+              ? `${LINE_NAMES_EN[i]}: ${moving ? 'moving' : 'static'}, click to toggle`
+              : `${COIN_LINE_NAMES[i]}：${moving ? '动爻' : '静爻'}，点击切换`}
             onClick={() => toggleMoving(i)}
           >
-            <span className="editor-line-name">{COIN_LINE_NAMES[i]}</span>
+            <span className="editor-line-name">{lineName}</span>
             <EditorGlyph value={value} />
-            <span className="editor-line-state">{moving ? '动爻' : '静爻'}</span>
+            <span className="editor-line-state">
+              {isEn ? (moving ? 'Moving' : 'Static') : (moving ? '动爻' : '静爻')}
+            </span>
           </button>
         )
       })}
@@ -1094,6 +1195,8 @@ function MovingLineEditor({ draft, setDraft }: LineEditorProps) {
 
 /** 当前排出的本卦与之卦，随编辑即时更新 */
 function HexagramReadout({ lines }: { lines: RawLines }) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const primaryBits = rawLinesToPrimaryBits(lines)
   const mask = rawLinesToMutationMask(lines)
   const primary = hexagramByBits(primaryBits)
@@ -1102,13 +1205,13 @@ function HexagramReadout({ lines }: { lines: RawLines }) {
   return (
     <p className="editor-readout" aria-live="polite">
       <span>
-        <span className="editor-readout-label">本卦</span>
-        <span className="text-signal">{primary?.chineseName}</span>
+        <span className="editor-readout-label">{isEn ? 'Primary' : '本卦'}</span>
+        <span className="text-signal">{primary ? hexagramDisplayName(primary, locale, true) : ''}</span>
       </span>
       {changed && (
         <span>
-          <span className="editor-readout-label">之卦</span>
-          <span className="text-ink">{changed.chineseName}</span>
+          <span className="editor-readout-label">{isEn ? 'Changed' : '之卦'}</span>
+          <span className="text-ink">{hexagramDisplayName(changed, locale, true)}</span>
         </span>
       )}
     </p>
@@ -1125,16 +1228,18 @@ function EditorFooter({ lines, method }: { lines: RawLines; method: InputMethod 
 }
 
 function ManualPanel({ draft, setDraft }: LineEditorProps) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   return (
-    <Panel tag="手动排卦">
+    <Panel tag={isEn ? 'Manual Lines' : '手动排卦'}>
       <div className="mx-auto w-full md:max-w-xl">
         <ManualLineEditor draft={draft} setDraft={setDraft} />
         <div className="mt-4 flex gap-2">
           <button type="button" className="btn" onClick={() => setDraft(tossRawLines())}>
-            随机填充
+            {isEn ? 'Randomize' : '随机填充'}
           </button>
           <button type="button" className="btn" onClick={() => setDraft(defaultDraft())}>
-            重置
+            {isEn ? 'Reset' : '重置'}
           </button>
         </div>
         <EditorFooter lines={draft} method="manual" />
@@ -1145,6 +1250,8 @@ function ManualPanel({ draft, setDraft }: LineEditorProps) {
 
 function GenerateButton({ rawLines, method }: { rawLines: RawLines; method: InputMethod }) {
   const navigate = useNavigate()
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const { commitReading } = useReading()
   const { resolvedTimezone } = useSettings()
 
@@ -1157,17 +1264,19 @@ function GenerateButton({ rawLines, method }: { rawLines: RawLines; method: Inpu
     })
     commitReading(chart, rawLines)
     sound.transition()
-    navigate('/result')
+    navigate(localizePath('/result', locale))
   }
 
   return (
     <button type="button" className="btn btn-primary w-full" onClick={generate}>
-      生成排盘 →
+      {isEn ? 'Generate Chart →' : '生成排盘 →'}
     </button>
   )
 }
 
 function HexNamePanel({ draft, setDraft }: LineEditorProps) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const [query, setQuery] = useState('')
   const matches = useMemo(
     () => (query.trim() === '' ? null : searchHexagrams(query)),
@@ -1193,7 +1302,7 @@ function HexNamePanel({ draft, setDraft }: LineEditorProps) {
 
   return (
     <>
-      <Panel tag="选择本卦">
+      <Panel tag={isEn ? 'Select Primary Hexagram' : '选择本卦'}>
         <div className="mx-auto w-full md:max-w-3xl">
           <input
             value={query}
@@ -1201,18 +1310,20 @@ function HexNamePanel({ draft, setDraft }: LineEditorProps) {
             onKeyDown={(event) => {
               if (isSubmitKey(event) && matches?.[0]) selectHexagram(matches[0])
             }}
-            placeholder="输入卦名或文王序号，例如：坎 / 29 / 中孚"
-            aria-label="按卦名或文王序号检索"
+            placeholder={isEn
+              ? 'Search by English name, Pinyin, Chinese, or #1–64 (e.g. Fellowship / Kan / 29)'
+              : '输入卦名或文王序号，例如：坎 / 29 / 中孚'}
+            aria-label={isEn ? 'Search hexagrams by name or King Wen number' : '按卦名或文王序号检索'}
             enterKeyHint="search"
             className="w-full border border-edge bg-void px-3 py-2 text-lg text-ink placeholder:text-fog/60 focus:border-signal focus:outline-none"
           />
           {matches?.length === 0 && (
             <p className="mt-2 text-[0.9375rem] tracking-widest text-flux" role="alert">
-              未找到匹配卦象
+              {isEn ? 'No matching hexagrams found' : '未找到匹配卦象'}
             </p>
           )}
           {matches && matches.length > 0 && (
-            <ul className="hex-results" aria-label="检索结果">
+            <ul className="hex-results" aria-label={isEn ? 'Search results' : '检索结果'}>
               {[...matches].sort((x, y) => x.kingWenNumber - y.kingWenNumber).map((record) => (
                 <li key={record.kingWenNumber}>
                   <button
@@ -1222,8 +1333,10 @@ function HexNamePanel({ draft, setDraft }: LineEditorProps) {
                     aria-pressed={selected?.bits === record.bits}
                     onClick={() => selectHexagram(record)}
                   >
-                    <span>{record.chineseName}</span>
-                    <span className="hex-result-number">第 {record.kingWenNumber} 卦</span>
+                    <span>{hexagramDisplayName(record, locale, false)}</span>
+                    <span className="hex-result-number">
+                      {isEn ? `#${record.kingWenNumber}` : `第 ${record.kingWenNumber} 卦`}
+                    </span>
                   </button>
                 </li>
               ))}
@@ -1235,9 +1348,11 @@ function HexNamePanel({ draft, setDraft }: LineEditorProps) {
       </Panel>
       {selected && (
         <div ref={followupRef} className="generator-scroll-target">
-          <Panel tag="设置动爻 // 可选">
+          <Panel tag={isEn ? 'Moving Lines // Optional' : '设置动爻 // 可选'}>
             <div className="mx-auto w-full md:max-w-xl">
-              <p className="mb-3 text-[0.875rem] text-fog">点击爻线，标为动爻</p>
+              <p className="mb-3 text-[0.875rem] text-fog">
+                {isEn ? 'Click any line to toggle it as moving' : '点击爻线，标为动爻'}
+              </p>
               <MovingLineEditor draft={draft} setDraft={setDraft} />
               <EditorFooter lines={draft} method="hexagram" />
             </div>
@@ -1256,10 +1371,12 @@ function TrigramPicker({
   selected: HexagramRecord | undefined
   onSelect: (record: HexagramRecord) => void
 }) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   if (!selected) return null
   const rows = [
-    { label: '上卦', current: selected.upperKey, pick: (key: TrigramKey) => [key, selected.lowerKey] as const },
-    { label: '下卦', current: selected.lowerKey, pick: (key: TrigramKey) => [selected.upperKey, key] as const },
+    { label: isEn ? 'Upper Trigram' : '上卦', current: selected.upperKey, pick: (key: TrigramKey) => [key, selected.lowerKey] as const },
+    { label: isEn ? 'Lower Trigram' : '下卦', current: selected.lowerKey, pick: (key: TrigramKey) => [selected.upperKey, key] as const },
   ]
 
   return (
@@ -1270,13 +1387,14 @@ function TrigramPicker({
           <div className="trigram-options">
             {TRIGRAM_KEYS.map((key) => {
               const trigram = TRIGRAMS[key]
+              const en = TRIGRAM_EN[key]
               return (
                 <button
                   key={key}
                   type="button"
                   className="trigram-option"
                   aria-pressed={row.current === key}
-                  aria-label={`${row.label}：${trigram.name}（${trigram.symbol}）`}
+                  aria-label={isEn ? `${row.label}: ${en.name} (${en.symbol})` : `${row.label}：${trigram.name}（${trigram.symbol}）`}
                   onClick={() => {
                     const [upper, lower] = row.pick(key)
                     const record = hexagramByBits((TRIGRAMS[upper].bits << 3) | TRIGRAMS[lower].bits)
@@ -1288,8 +1406,8 @@ function TrigramPicker({
                       <span key={line} data-yang={Boolean((trigram.bits >> line) & 1)} />
                     ))}
                   </span>
-                  <span>{trigram.name}</span>
-                  <span className="trigram-option-symbol">{trigram.symbol}</span>
+                  <span>{isEn ? en.name : trigram.name}</span>
+                  <span className="trigram-option-symbol">{isEn ? en.symbol : trigram.symbol}</span>
                 </button>
               )
             })}
@@ -1297,8 +1415,8 @@ function TrigramPicker({
         </div>
       ))}
       <p className="trigram-picker-result" aria-live="polite">
-        <span className="editor-readout-label">本卦</span>
-        <span className="text-signal">{selected.chineseName}</span>
+        <span className="editor-readout-label">{isEn ? 'Primary' : '本卦'}</span>
+        <span className="text-signal">{hexagramDisplayName(selected, locale, true)}</span>
       </p>
     </div>
   )
@@ -1315,18 +1433,20 @@ function HexagramTable({
   matched: Set<number> | null
   onSelect: (record: HexagramRecord) => void
 }) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   return (
-    <table className="hex-table mt-3 hidden md:table" aria-label="六十四卦">
+    <table className="hex-table mt-3 hidden md:table" aria-label={isEn ? '64 Hexagrams' : '六十四卦'}>
       <thead>
         <tr>
           <th scope="col" className="hex-table-corner">
-            <span>上卦</span>
-            <span>下卦</span>
+            <span>{isEn ? 'Up' : '上卦'}</span>
+            <span>{isEn ? 'Low' : '下卦'}</span>
           </th>
           {TRIGRAM_KEYS.map((upper) => (
             <th key={upper} scope="col">
-              {TRIGRAMS[upper].name}
-              <span className="hex-table-symbol">{TRIGRAMS[upper].symbol}</span>
+              {isEn ? TRIGRAM_EN[upper].name : TRIGRAMS[upper].name}
+              <span className="hex-table-symbol">{isEn ? TRIGRAM_EN[upper].symbol : TRIGRAMS[upper].symbol}</span>
             </th>
           ))}
         </tr>
@@ -1335,13 +1455,14 @@ function HexagramTable({
         {TRIGRAM_KEYS.map((lower) => (
           <tr key={lower}>
             <th scope="row">
-              {TRIGRAMS[lower].name}
-              <span className="hex-table-symbol">{TRIGRAMS[lower].symbol}</span>
+              {isEn ? TRIGRAM_EN[lower].name : TRIGRAMS[lower].name}
+              <span className="hex-table-symbol">{isEn ? TRIGRAM_EN[lower].symbol : TRIGRAMS[lower].symbol}</span>
             </th>
             {TRIGRAM_KEYS.map((upper) => {
               const record = hexagramByBits((TRIGRAMS[upper].bits << 3) | TRIGRAMS[lower].bits)
               if (!record) return <td key={upper} />
               const active = selected?.bits === record.bits
+              const en = hexagramEn(record.kingWenNumber)
               return (
                 <td key={upper}>
                   <button
@@ -1350,11 +1471,13 @@ function HexagramTable({
                     data-active={active}
                     data-dim={matched ? !matched.has(record.bits) : false}
                     aria-pressed={active}
-                    aria-label={record.chineseName}
-                    title={`${record.chineseName} · 第 ${record.kingWenNumber} 卦`}
+                    aria-label={isEn ? `${en.pinyin} — ${en.title} (${record.chineseName})` : record.chineseName}
+                    title={isEn
+                      ? `#${record.kingWenNumber} ${en.pinyin} — ${en.title} (${record.chineseName})`
+                      : `${record.chineseName} · 第 ${record.kingWenNumber} 卦`}
                     onClick={() => onSelect(record)}
                   >
-                    {record.chineseName}
+                    {isEn ? `${record.kingWenNumber} ${en.pinyin}` : record.chineseName}
                   </button>
                 </td>
               )
@@ -1375,12 +1498,18 @@ function bitsOf(lines: RawLines): number {
   return bits
 }
 
-const NUMBER_FIELD_LABELS = ['第一个数', '第二个数', '第三个数'] as const
+const NUMBER_FIELD_LABELS_ZH = ['第一个数', '第二个数', '第三个数'] as const
+const NUMBER_FIELD_LABELS_EN = ['1st Number', '2nd Number', '3rd Number'] as const
 
-function numberSeedIssueText(issue: NumberSeedIssue): string | null {
+function numberSeedIssueText(issue: NumberSeedIssue, locale: Locale = 'zh'): string | null {
   if (issue.error === 'EMPTY') return null
-  if (issue.error === 'NOT_DIGITS') return `${NUMBER_FIELD_LABELS[issue.field]}只能填数字`
-  return `请先填${NUMBER_FIELD_LABELS[issue.field]}`
+  if (locale === 'en') {
+    const label = NUMBER_FIELD_LABELS_EN[issue.field]
+    if (issue.error === 'NOT_DIGITS') return `${label} must contain digits only`
+    return `Please enter ${label} first`
+  }
+  if (issue.error === 'NOT_DIGITS') return `${NUMBER_FIELD_LABELS_ZH[issue.field]}只能填数字`
+  return `请先填${NUMBER_FIELD_LABELS_ZH[issue.field]}`
 }
 
 type HanziSeedInfo = Extract<HanziDerivation, { ok: true }>['seed']
@@ -1423,6 +1552,9 @@ function DeriveCast({
   onRun?: (run: DeriveRun) => void
 }) {
   const navigate = useNavigate()
+  const locale = useLocale()
+  const isEn = locale === 'en'
+  const stepLabels = isEn ? DERIVE_STEP_LABELS_EN : DERIVE_STEP_LABELS
   const { commitReading } = useReading()
   const { resolvedTimezone, settings } = useSettings()
   const stageRef = useRef<DeriveStageHandle>(null)
@@ -1487,18 +1619,19 @@ function DeriveCast({
     })
     commitReading(chart, script.rawLines, { hanziSeed })
     sound.transition()
-    navigate('/result')
+    navigate(localizePath('/result', locale))
   }
 
   const script = run?.script ?? preview
   const casting = run !== null && !complete
   const actionLabel = complete
-    ? '卦已成，生成排盘'
+    ? (isEn ? 'Hexagram formed — view chart' : '卦已成，生成排盘')
     : casting
-      ? '推演中，点击跳过'
+      ? (isEn ? 'Deriving — click to skip' : '推演中，点击跳过')
       : script ? idleAction : blockedAction
   // 关闭动画时没有演出可看，直接把算式写全
   const shown = animated ? resolved : script ? 3 : 0
+  const primaryRecord = script ? hexagramByBits(bitsOf(script.rawLines)) : undefined
 
   return (
     <>
@@ -1527,7 +1660,7 @@ function DeriveCast({
           {complete && run && <CoinFinale lines={run.script.rawLines} />}
         </DeriveStage>
         <span className="dial-caption">
-          {DERIVE_STEP_LABELS.map((label, index) => (
+          {stepLabels.map((label, index) => (
             <span
               key={label}
               className="dial-slot"
@@ -1545,8 +1678,8 @@ function DeriveCast({
         <span className={cn('coin-console-action', complete && 'coin-console-action-ready')}>
           {complete ? (
             <>
-              <span>卦已成</span>
-              <span>生成排盘 →</span>
+              <span>{isEn ? 'Hexagram Formed' : '卦已成'}</span>
+              <span>{isEn ? 'View Chart →' : '生成排盘 →'}</span>
             </>
           ) : (
             <span ref={actionRef} className="coin-console-cta">{actionLabel}</span>
@@ -1558,18 +1691,22 @@ function DeriveCast({
         <div className="derive-steps mt-3 space-y-1 text-[0.9375rem] text-fog" aria-live="polite">
           {script.steps.slice(0, shown).map((item, index) => (
             <DeriveStepLine
-              key={DERIVE_STEP_LABELS[index]}
-              label={DERIVE_STEP_LABELS[index]!}
+              key={stepLabels[index]}
+              label={stepLabels[index]!}
               step={item}
+              locale={locale}
             />
           ))}
           {shown === 3 && (
             <p>
-              本卦：
+              {isEn ? 'Primary: ' : '本卦：'}
               <span className="text-signal">
-                {hexagramByBits(bitsOf(script.rawLines))?.chineseName}
+                {primaryRecord ? hexagramDisplayName(primaryRecord, locale, true) : ''}
               </span>
-              {' '}· {DERIVE_LINE_NAMES[script.movingLine]}动
+              {' '}·{' '}
+              {isEn
+                ? `${LINE_NAMES_EN[script.movingLine]} moving`
+                : `${DERIVE_LINE_NAMES[script.movingLine]}动`}
             </p>
           )}
         </div>
@@ -1592,13 +1729,15 @@ function InputOrbit() {
   )
 }
 
-function DeriveStepLine({ label, step }: { label: string; step: DeriveStep }) {
+function DeriveStepLine({ label, step, locale }: { label: string; step: DeriveStep; locale: Locale }) {
   return (
-    <p className="grid grid-cols-[2.75rem_1fr] gap-x-2">
+    <p className={locale === 'en' ? 'grid grid-cols-[4rem_1fr] gap-x-2' : 'grid grid-cols-[2.75rem_1fr] gap-x-2'}>
       <span>{label}</span>
       <span className="break-all">
         <span className="text-ink">{step.dividend}</span>
-        {' '}÷ {step.divisor} 余 {shownRemainder(step)} →{' '}
+        {locale === 'en'
+          ? ` ÷ ${step.divisor} rem ${shownRemainder(step)} → `
+          : ` ÷ ${step.divisor} 余 ${shownRemainder(step)} → `}
         <span className="text-signal">{step.result}</span>
       </span>
     </p>
@@ -1606,13 +1745,16 @@ function DeriveStepLine({ label, step }: { label: string; step: DeriveStep }) {
 }
 
 function NumberPanel() {
+  const locale = useLocale()
+  const isEn = locale === 'en'
+  const fieldLabels = isEn ? NUMBER_FIELD_LABELS_EN : NUMBER_FIELD_LABELS_ZH
   const [fields, setFields] = useState<string[]>(['', '', ''])
   const [locked, setLocked] = useState(false)
   const castRef = useRef<DeriveCastHandle>(null)
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
   const parsed = useMemo(() => rawLinesFromNumbers(fields), [fields])
-  const preview = useMemo(() => (parsed.ok ? numberScript(parsed.seed) : null), [parsed])
-  const issueText = parsed.ok ? null : numberSeedIssueText(parsed)
+  const preview = useMemo(() => (parsed.ok ? numberScript(parsed.seed, locale) : null), [parsed, locale])
+  const issueText = parsed.ok ? null : numberSeedIssueText(parsed, locale)
   const empty = !parsed.ok && parsed.error === 'EMPTY'
 
   function updateField(index: number, value: string) {
@@ -1630,12 +1772,14 @@ function NumberPanel() {
   }
 
   return (
-    <Panel tag="数字种子">
+    <Panel tag={isEn ? 'Number Seed // Meihua' : '数字种子'}>
       <RitualGuide>
-        一事一问。静心默念后，输入最先浮现于心的数字。
+        {isEn
+          ? 'One question at a time. Focus quietly on your question, then enter 1 to 3 numbers that come to mind.'
+          : '一事一问。静心默念后，输入最先浮现于心的数字。'}
       </RitualGuide>
       <div className="grid grid-cols-3 gap-2">
-        {NUMBER_FIELD_LABELS.map((label, index) => (
+        {fieldLabels.map((label, index) => (
           <label key={label} className="block min-w-0">
             <span className="mb-1 block text-[0.8125rem] tracking-[0.08em] text-fog">
               {label}
@@ -1656,7 +1800,7 @@ function NumberPanel() {
               inputMode="numeric"
               enterKeyHint={index < NUMBER_SEED_FIELDS - 1 ? 'next' : 'done'}
               autoComplete="off"
-              placeholder={index > 0 ? '可不填' : undefined}
+              placeholder={index > 0 ? (isEn ? 'Optional' : '可不填') : undefined}
               aria-label={label}
               className="w-full min-w-0 border border-edge bg-void px-2 py-2 text-lg tracking-[0.12em] text-ink placeholder:text-base placeholder:tracking-normal placeholder:text-fog/50 focus:border-signal focus:outline-none disabled:opacity-60"
             />
@@ -1676,8 +1820,8 @@ function NumberPanel() {
           method="number"
           preview={preview}
           prepare={() => (preview ? { script: preview } : null)}
-          idleAction="点击推演起卦"
-          blockedAction="先输入数字"
+          idleAction={isEn ? 'Click to Derive & Cast' : '点击推演起卦'}
+          blockedAction={isEn ? 'Enter a number first' : '先输入数字'}
           onRun={() => setLocked(true)}
         />
       </div>
@@ -1688,6 +1832,8 @@ function NumberPanel() {
 type HanziDeriver = (input: string) => HanziDerivation
 
 function HanziPanel() {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const [input, setInput] = useState('')
   const [locked, setLocked] = useState(false)
   const castRef = useRef<DeriveCastHandle>(null)
@@ -1710,17 +1856,19 @@ function HanziPanel() {
 
   const parsed = useMemo(() => derive?.(input) ?? null, [derive, input])
   const seed = parsed?.ok ? parsed.seed : null
-  const preview = useMemo(() => (seed ? hanziScript(seed) : null), [seed])
+  const preview = useMemo(() => (seed ? hanziScript(seed, locale) : null), [seed, locale])
   const hasInput = input.trim() !== ''
 
   return (
-    <Panel tag="汉字取象 // 本地拆字">
+    <Panel tag={isEn ? 'Chinese Characters // Local Stroke Count' : '汉字取象 // 本地拆字'}>
       <RitualGuide>
-        一事一问。静心默念后，写下最先想到或第一眼看到的相关汉字。
+        {isEn
+          ? 'One question at a time. Enter one or more Chinese characters (Hanzi) to derive the hexagram from their strokes and structure.'
+          : '一事一问。静心默念后，写下最先想到或第一眼看到的相关汉字。'}
       </RitualGuide>
       <label className="block">
         <span className="mb-2 block text-[0.875rem] tracking-[0.14em] text-fog">
-          所取汉字
+          {isEn ? 'Chinese Characters (Hanzi)' : '所取汉字'}
         </span>
         <span className="relative block">
         <input
@@ -1732,8 +1880,12 @@ function HanziPanel() {
           disabled={!derive || loadFailed || locked}
           enterKeyHint="go"
           autoComplete="off"
-          placeholder={loadFailed ? '笔画资料加载失败' : derive ? '例如：明 / 工作顺利 / 水到渠成' : '正在加载笔画资料…'}
-          aria-label="用于起卦的汉字"
+          placeholder={loadFailed
+            ? (isEn ? 'Failed to load stroke table' : '笔画资料加载失败')
+            : derive
+              ? (isEn ? 'Enter Chinese characters, e.g. 明 / 平安 / 水到渠成' : '例如：明 / 工作顺利 / 水到渠成')
+              : (isEn ? 'Loading stroke table…' : '正在加载笔画资料…')}
+          aria-label={isEn ? 'Chinese characters for casting' : '用于起卦的汉字'}
           className={cn(
             'w-full border border-edge bg-void px-3 py-2 text-lg tracking-[0.16em] text-ink placeholder:tracking-normal placeholder:text-fog/60 focus:border-signal focus:outline-none disabled:opacity-60',
             !locked && 'disabled:cursor-wait',
@@ -1745,12 +1897,14 @@ function HanziPanel() {
 
       {loadFailed && (
         <p className="mt-2 text-[0.9375rem] tracking-widest text-flux" role="alert">
-          汉字笔画资料未能载入，请刷新后重试。
+          {isEn
+            ? 'Could not load the character stroke table. Please refresh and try again.'
+            : '汉字笔画资料未能载入，请刷新后重试。'}
         </p>
       )}
       {hasInput && parsed && !parsed.ok && (
         <p className="mt-2 text-[0.9375rem] tracking-widest text-flux" role="alert">
-          {hanziErrorText(parsed)}
+          {hanziErrorText(parsed, locale)}
         </p>
       )}
       <div className="mt-3">
@@ -1759,8 +1913,8 @@ function HanziPanel() {
           method="hanzi"
           preview={preview}
           prepare={() => (preview && seed ? { script: preview, hanziSeed: seed } : null)}
-          idleAction="点击推演起卦"
-          blockedAction="先写下汉字"
+          idleAction={isEn ? 'Click to Derive & Cast' : '点击推演起卦'}
+          blockedAction={isEn ? 'Enter Chinese characters first' : '先写下汉字'}
           onRun={() => setLocked(true)}
         />
       </div>
@@ -1768,7 +1922,14 @@ function HanziPanel() {
   )
 }
 
-function hanziErrorText(parsed: Extract<HanziDerivation, { ok: false }>): string {
+function hanziErrorText(parsed: Extract<HanziDerivation, { ok: false }>, locale: Locale = 'zh'): string {
+  if (locale === 'en') {
+    if (parsed.error === 'NON_HANZI') return 'Please enter Chinese characters (Hanzi); spaces are ignored.'
+    if (parsed.error === 'UNSUPPORTED_CHARACTER') {
+      return `Unsupported characters: ${parsed.unsupportedCharacters?.join(', ') ?? ''}`
+    }
+    return 'Please enter at least one Chinese character.'
+  }
   if (parsed.error === 'NON_HANZI') return '请输入汉字；空格会自动忽略。'
   if (parsed.error === 'UNSUPPORTED_CHARACTER') {
     return `暂未收录这些字：${parsed.unsupportedCharacters?.join('、') ?? ''}`
@@ -1780,6 +1941,8 @@ function hanziErrorText(parsed: Extract<HanziDerivation, { ok: false }>): string
 const TIME_PREVIEW_REFRESH_MS = 30_000
 
 function TimePanel() {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const { resolvedTimezone } = useSettings()
   const [now, setNow] = useState(() => new Date())
   const [castAt, setCastAt] = useState<Date | null>(null)
@@ -1791,35 +1954,40 @@ function TimePanel() {
   }, [castAt])
 
   const preview = useMemo(
-    () => timeScript(deriveTimeSeed(now, resolvedTimezone).seed),
-    [now, resolvedTimezone],
+    () => timeScript(deriveTimeSeed(now, resolvedTimezone).seed, locale),
+    [now, resolvedTimezone, locale],
   )
 
   return (
-    <Panel tag="使用当前时间戳">
+    <Panel tag={isEn ? 'Current Timestamp // Meihua' : '使用当前时间戳'}>
       <RitualGuide>
-        一事一问。静心默念所问之事；念定，就以此刻起卦。
+        {isEn
+          ? 'One question at a time. Hold your question clearly in mind, then cast using this moment.'
+          : '一事一问。静心默念所问之事；念定，就以此刻起卦。'}
       </RitualGuide>
       <div className="mb-3 flex flex-wrap gap-x-8 text-[0.9375rem] leading-relaxed text-fog">
         <p>
-          {castAt ? '起卦时刻：' : '时间戳：'}
+          {isEn ? (castAt ? 'Cast Time: ' : 'Timestamp: ') : (castAt ? '起卦时刻：' : '时间戳：')}
           <LiveTimestamp
             timezone={resolvedTimezone}
             frozenAt={castAt ?? undefined}
             className={castAt ? 'text-signal' : 'text-ink'}
           />
         </p>
-        <p>时区：{formatTimezone(resolvedTimezone)}</p>
+        <p>
+          {isEn ? 'Timezone: ' : '时区：'}
+          {formatTimezone(resolvedTimezone, undefined, locale)}
+        </p>
       </div>
       <DeriveCast
         method="time"
         preview={preview}
         prepare={() => {
           const when = new Date()
-          return { script: timeScript(deriveTimeSeed(when, resolvedTimezone).seed), when }
+          return { script: timeScript(deriveTimeSeed(when, resolvedTimezone).seed, locale), when }
         }}
-        idleAction="点击以此刻起卦"
-        blockedAction="点击以此刻起卦"
+        idleAction={isEn ? 'Click to Cast This Moment' : '点击以此刻起卦'}
+        blockedAction={isEn ? 'Click to Cast This Moment' : '点击以此刻起卦'}
         onRun={(run) => setCastAt(run.when ?? null)}
       />
     </Panel>

@@ -1,8 +1,9 @@
-# HEX//64 六爻排盘
+# HEX//64 六爻排盘 · Online Liu Yao (I Ching / Wen Wang Gua) Charting
 
 > 免费开源、无广告的在线六爻排盘与纳甲装卦工具（MIT 许可），支持摇币、电脑、手动、卦名、数字、时间、汉字七种起卦方式。所有计算均在浏览器本地完成，无需注册，提供完整纳甲、六亲、六神、世应、伏神、卦身、旬空、神煞、四柱与《周易》卦辞爻辞，可一键复制纯文本排盘交给 AI 解读。
+> Free, open-source, ad-free online Liu Yao (Wen Wang Gua / I Ching) Najia charting tool (MIT license) with 7 casting modes, local client-side computation, and one-click plain-text export for AI interpretation.
 
-## 核心页面
+## 核心页面（中文 / Chinese）
 
 - [在线六爻排盘首页](https://liuyao.lemontea.xyz/): 七种起卦方式与即时本地纳甲排盘
 - [AI 解卦图文教程](https://liuyao.lemontea.xyz/ai-guide): 下载并安装「八讲六爻解读」Skill，配合 ChatGPT / Claude Code / Codex / OpenCode 解卦
@@ -10,7 +11,15 @@
 - [京房八宫六十四卦表](https://liuyao.lemontea.xyz/gua): 按京房八宫列出全部 64 卦，每卦提供独立静态纳甲表与《周易》原文（/gua/1 至 /gua/64）
 - [关于与排盘算法说明](https://liuyao.lemontea.xyz/about): 公开起卦算法、节气与晚子时历法口径、六神与神煞流派以及 GitHub 开源地址
 
-## 六爻指南文章
+## Core Pages (English)
+
+- [Online Liu Yao Charting Home](https://liuyao.lemontea.xyz/en): 7 casting methods with instant client-side Najia charting
+- [AI Interpretation Guide](https://liuyao.lemontea.xyz/en/ai-guide): Install the open-source Liu Yao Skill for ChatGPT, Claude Code, Codex, and OpenCode
+- [Liu Yao Guides](https://liuyao.lemontea.xyz/en/guide): Three-coin rules, Meihua formulas, Jing Fang Eight Palaces, Najia tables, and AI prompts
+- [64 I Ching Hexagrams](https://liuyao.lemontea.xyz/en/gua): All 64 hexagrams by Jing Fang Eight Palaces with static Najia tables and Zhouyi text (/en/gua/1 to /en/gua/64)
+- [About & Charting Rules](https://liuyao.lemontea.xyz/en/about): Open algorithms, 24 Solar Terms & Late Zi calendar rules, and MIT repository
+
+## 六爻指南文章（中文）
 
 ### 起卦方法
 
@@ -32,8 +41,30 @@
 
 - [怎么用 ChatGPT / Claude / DeepSeek 解六爻排盘？提问模板与排盘导出指南](https://liuyao.lemontea.xyz/guide/ai-liuyao-prompt-guide): 手把手教你把在线六爻排盘结果交给 ChatGPT、Claude、DeepSeek 或豆包解读：为什么不能让 AI 自己起卦排盘、必须提供哪些字段、高准确率提问公式与一键配置方法。
 
-## 源码与规范
+## Liu Yao Guides (English)
 
-- GitHub 仓库：https://github.com/lemonteaau/binary-liuyao
-- AI 解卦 Skill 仓库：https://github.com/lemonteaau/liuyao-eight-lesson-interpreter
-- Sitemap：https://liuyao.lemontea.xyz/sitemap.xml
+### Casting Methods
+
+- [Three-Coin I Ching Toss Rules: Heads/Tails, Moving Lines, and Bottom-Up Order](https://liuyao.lemontea.xyz/en/guide/coin-divination-rules): Complete guide to the traditional three-coin Liu Yao (Wen Wang Gua) casting method: how heads and tails map to 6, 7, 8, and 9, moving vs. static lines, and bottom-up recording.
+- [Meihua Number, Time, and Character Casting: Remainder Formulas Explained](https://liuyao.lemontea.xyz/en/guide/number-time-hanzi-casting): Complete formulas for Meihua Yishu number casting (1, 2, or 3 numbers), lunar time casting, and Chinese character stroke casting, with the Earlier Heaven (Xiantian) trigram table.
+
+### Najia & Eight Palaces
+
+- [Jing Fang Eight Palaces & Shi/Ying Lines: Complete Placement Rules](https://liuyao.lemontea.xyz/en/guide/jingfang-eight-palaces-shiying): Learn how Jing Fang organizes the 64 hexagrams into Eight Palaces, how to find the palace and Shi (Self) / Ying (Other) lines for any hexagram, plus Wandering Soul and Returning Soul rules.
+- [Liu Yao Najia Charting Table: Trigram Stems, Branches & Five Elements](https://liuyao.lemontea.xyz/en/guide/najia-charting-table): Full Jing Fang Najia stem-branch assignment table for all eight trigrams in inner (Lines 1–3) and outer (Lines 4–6) positions, with Yang forward / Yin reverse rules and worked charting steps.
+- [Six Relations (Liu Qin) & Hidden Spirits (Fu Shen / 伏神) Explained](https://liuyao.lemontea.xyz/en/guide/six-relations-fushen): How to derive Parents, Siblings, Offspring, Wealth, and Officer from the Palace Element, and how to locate missing Hidden Spirits (Fu Shen) and Flying Spirits (Fei Shen) from the Palace Head hexagram.
+- [Six Spirits (Liu Shen) & Empty Branches (Xun Kong / 旬空) Lookup Guide](https://liuyao.lemontea.xyz/en/guide/six-spirits-xunkong): Complete Day Stem table for assigning the Six Spirits (Azure Dragon to Black Tortoise) from Line 1 to Line 6, plus the 60 Jiazi Six-Decade table for Xun Kong (Empty Branches).
+
+### Reading a Chart
+
+- [How to Read a Liu Yao Chart: Moving Lines, Back-Generation/Control & Advancing Spirits](https://liuyao.lemontea.xyz/en/guide/how-to-read-liuyao-chart): Beginner-friendly order for reading a Liu Yao (Wen Wang Gua) chart: Four Pillars and Xun Kong, Primary vs. Transformed hexagrams, Shi/Ying, Six Relations, and neutral moving-line transformations.
+
+### AI-Assisted Reading
+
+- [How to Interpret a Liu Yao Chart with ChatGPT, Claude, or DeepSeek](https://liuyao.lemontea.xyz/en/guide/ai-liuyao-prompt-guide): Practical workflow for AI-assisted I Ching / Liu Yao reading: why deterministic software must handle charting, the 4-part question formula, and how to copy clean plain-text charts.
+
+## 源码与规范 / Source & Standards
+
+- GitHub Repository: https://github.com/lemonteaau/binary-liuyao
+- AI Interpreter Skill Repository: https://github.com/lemonteaau/liuyao-eight-lesson-interpreter
+- Sitemap: https://liuyao.lemontea.xyz/sitemap.xml

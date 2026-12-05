@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { localizePath, useLocale } from '@/lib/i18n'
 import { claimSupportNudge, recordSupportClick } from '@/lib/support-nudge'
 import type { SupportNudgeKind } from '@/lib/support-nudge'
 
@@ -24,6 +25,7 @@ export function SupportNudge({
   children: ReactNode
   className?: string
 }) {
+  const locale = useLocale()
   const [visible] = useState(() => claimSupportNudge(kind, occurrence))
   if (!visible) return null
 
@@ -31,11 +33,11 @@ export function SupportNudge({
     <p className={`support-nudge ${className}`}>
       {children}
       <Link
-        to="/about?support=1"
+        to={localizePath('/about?support=1', locale)}
         className="support-nudge-link"
         onClick={() => recordSupportClick(ENTRY_LABELS[kind])}
       >
-        支持作者 →
+        {locale === 'en' ? 'Support the author →' : '支持作者 →'}
       </Link>
     </p>
   )

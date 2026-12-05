@@ -1,14 +1,17 @@
+import type { Locale } from './i18n'
+
 const cachedLongFormatter: Map<string, Intl.DateTimeFormat> = new Map()
 
-function getLongFormatter(timezone: string): Intl.DateTimeFormat | null {
-  const cached = cachedLongFormatter.get(timezone)
+function getLongFormatter(timezone: string, intlLocale: string): Intl.DateTimeFormat | null {
+  const key = `${intlLocale}|${timezone}`
+  const cached = cachedLongFormatter.get(key)
   if (cached) return cached
   try {
-    const formatter = new Intl.DateTimeFormat('zh-CN', {
+    const formatter = new Intl.DateTimeFormat(intlLocale, {
       timeZone: timezone,
       timeZoneName: 'long',
     })
-    cachedLongFormatter.set(timezone, formatter)
+    cachedLongFormatter.set(key, formatter)
     return formatter
   } catch {
     return null
@@ -16,11 +19,15 @@ function getLongFormatter(timezone: string): Intl.DateTimeFormat | null {
 }
 
 /**
- * 获取时区的中文长名称，例如 Asia/Shanghai -> 中国标准时间
+ * 获取时区的本地化长名称，例如 Asia/Shanghai -> 中国标准时间 (zh-CN) / China Standard Time (en-US)
  * 失败或不支持时返回 null
  */
-export function getTimezoneZhName(timezone: string, date: Date = new Date()): string | null {
-  const formatter = getLongFormatter(timezone)
+export function getTimezoneLocaleName(
+  timezone: string,
+  locale: Locale = 'zh',
+  date: Date = new Date(),
+): string | null {
+  const formatter = getLongFormatter(timezone, locale === 'en' ? 'en-US' : 'zh-CN')
   if (!formatter) return null
   try {
     const parts = formatter.formatToParts(date)
@@ -33,32 +40,42 @@ export function getTimezoneZhName(timezone: string, date: Date = new Date()): st
 }
 
 /**
- * 用于下拉/标题等场景：中文名 + IANA
- * 例: Asia/Shanghai -> 中国标准时间 (Asia/Shanghai)
- * 若无法取得中文名则直接返回 IANA
+ * 获取时区的中文长名称，例如 Asia/Shanghai -> 中国标准时间
+ * 失败或不支持时返回 null
  */
-export function formatTimezone(timezone: string, date: Date = new Date()): string {
-  const zh = getTimezoneZhName(timezone, date)
-  if (!zh || zh === timezone) return timezone
-  // 避免重复，例如 zh 已包含 timezone 文本时
-  if (zh.includes(timezone)) return zh
-  return `${zh} (${timezone})`
+export function getTimezoneZhName(timezone: string, date: Date = new Date()): string | null {
+  return getTimezoneLocaleName(timezone, 'zh', date)
 }
 
 /**
- * 用于排盘元数据：中文名 + 偏移 + IANA
+ * 用于下拉/标题等场景：本地化名称 + IANA
+ * 例: Asia/Shanghai -> 中国标准时间 (Asia/Shanghai) 或 China Standard Time (Asia/Shanghai)
+ */
+export function formatTimezone(
+  timezone: string,
+  date: Date = new Date(),
+  locale: Locale = 'zh',
+): string {
+  const name = getTimezoneLocaleName(timezone, locale, date)
+  if (!name || name === timezone) return timezone
+  if (name.includes(timezone)) return name
+  return `${name} (${timezone})`
+}
+
+/**
+ * 用于排盘元数据：本地化名称 + 偏移 + IANA
  * 例: Asia/Shanghai +08:00 -> 中国标准时间 +08:00 (Asia/Shanghai)
- * 保持原有 offset 展示，同时补充中文
  */
 export function formatTimezoneWithOffset(
   timezone: string,
   offset: string,
   date: Date = new Date(),
+  locale: Locale = 'zh',
 ): string {
-  const zh = getTimezoneZhName(timezone, date)
-  if (!zh || zh === timezone) return `${timezone} ${offset}`
-  if (zh.includes(timezone)) return `${zh} ${offset}`
-  return `${zh} ${offset} (${timezone})`
+  const name = getTimezoneLocaleName(timezone, locale, date)
+  if (!name || name === timezone) return `${timezone} ${offset}`
+  if (name.includes(timezone)) return `${name} ${offset}`
+  return `${name} ${offset} (${timezone})`
 }
 
 /**

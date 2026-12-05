@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
+import { hexagramEn } from '@/lib/gua-en'
+import { useLocale, type Locale } from '@/lib/i18n'
 import type { ChartData } from '@/types'
 
 type ExportState = 'idle' | 'rendering' | 'shared' | 'downloaded' | 'failed'
@@ -15,6 +17,8 @@ export function ShareImageButton({
   ordinal?: number | null
   className?: string
 }) {
+  const locale = useLocale()
+  const isEn = locale === 'en'
   const [state, setState] = useState<ExportState>('idle')
   const resetTimerRef = useRef<number | null>(null)
 
@@ -30,8 +34,8 @@ export function ShareImageButton({
         createReadingShareImage,
         shareOrDownloadImage,
       } = await import('@/lib/share-image')
-      const blob = await createReadingShareImage(chart, { sessionId, ordinal })
-      const filename = shareImageFilename(chart)
+      const blob = await createReadingShareImage(chart, { sessionId, ordinal, locale })
+      const filename = shareImageFilename(chart, locale)
       const result = await shareOrDownloadImage(blob, filename)
       setState(result === 'cancelled' ? 'idle' : result)
     } catch {
@@ -45,14 +49,14 @@ export function ShareImageButton({
   }
 
   const label = state === 'rendering'
-    ? '正在生成…'
+    ? (isEn ? 'Rendering…' : '正在生成…')
     : state === 'shared'
-      ? '已分享 ✓'
+      ? (isEn ? 'Shared ✓' : '已分享 ✓')
       : state === 'downloaded'
-        ? '已导出 ✓'
+        ? (isEn ? 'Saved ✓' : '已导出 ✓')
         : state === 'failed'
-          ? '导出失败'
-          : '导出分享图'
+          ? (isEn ? 'Export failed' : '导出失败')
+          : (isEn ? 'Save Image' : '导出分享图')
 
   return (
     <button
@@ -85,7 +89,11 @@ function ShareImageIcon() {
   )
 }
 
-function shareImageFilename(chart: ChartData): string {
+function shareImageFilename(chart: ChartData, locale: Locale): string {
   const date = chart.calendar.gregorian.slice(0, 10).replaceAll('-', '')
+  if (locale === 'en') {
+    const slug = hexagramEn(chart.primary.record.kingWenNumber).pinyin.toLowerCase().replace(/\s+/g, '-')
+    return `liuyao-hex${chart.primary.record.kingWenNumber}-${slug}-${date}.png`
+  }
   return `liuyao-${chart.primary.record.chineseName}-${date}.png`
 }
