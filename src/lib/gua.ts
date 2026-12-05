@@ -93,6 +93,49 @@ export function guaProfile(kingWenNumber: number): GuaProfile {
   }
 }
 
+export interface GuaFaqItem {
+  question: string
+  answer: string
+}
+
+const GUA_LINE_NAMES = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'] as const
+
+/** 由引擎确定性推导每卦的结构问答（仅客观装卦事实，不作吉凶论断）；页面展示与 FAQPage JSON-LD 共用。 */
+export function guaFaqItems(kingWenNumber: number): GuaFaqItem[] {
+  const gua = guaProfile(kingWenNumber)
+  const { record, state } = gua
+  const shiLine = gua.lines.find((line) => line.shiYing === '世')!
+  const yingLine = gua.lines.find((line) => line.shiYing === '应')!
+  const palaceKey = placementOf(record.bits).palaceKey
+  const headRecord = hexagramByBits(PURE_BITS[palaceKey])!
+  const guaShenOnChart = gua.lines.some((line) => line.najia.branch === gua.guaShen)
+
+  const fuShenAnswer = gua.fuShen.length > 0
+    ? `${record.chineseName}六亲不全，缺少${gua.fuShen.map((entry) => entry.relation).join('、')}，需从本宫首卦${headRecord.chineseName}取伏神：${gua.fuShen.map((entry) => `${entry.relation}${entry.najia.stem}${entry.najia.branch}${entry.najia.element}伏于${GUA_LINE_NAMES[entry.index]}`).join('；')}。`
+    : `${record.chineseName}的六爻已包含父母、兄弟、子孙、妻财、官鬼五类六亲，六亲俱全，因此没有伏神。`
+
+  const traitAnswer = state.attribute === '六冲'
+    ? `${record.chineseName}属于六冲卦：其内外卦三对对应爻（初与四、二与五、三与上）地支全部相冲。其卦身为${gua.guaShen}（${guaShenOnChart ? '已上卦' : '未上卦'}），错卦为${gua.cuo.chineseName}，互卦为${gua.hu.chineseName}。`
+    : state.attribute === '六合'
+      ? `${record.chineseName}属于六合卦：其内外卦三对对应爻（初与四、二与五、三与上）地支全部相合。其卦身为${gua.guaShen}（${guaShenOnChart ? '已上卦' : '未上卦'}），错卦为${gua.cuo.chineseName}，互卦为${gua.hu.chineseName}。`
+      : `${record.chineseName}在京房八宫中为${palaceRankLabel(state)}（非六冲、非六合卦），卦身为${gua.guaShen}（${guaShenOnChart ? '已上卦' : '未上卦'}），错卦为${gua.cuo.chineseName}，综卦为${gua.zong.chineseName}，互卦为${gua.hu.chineseName}。`
+
+  return [
+    {
+      question: `${record.chineseName}属于哪一宫，世爻和应爻在哪一爻？`,
+      answer: `${record.chineseName}（《周易》第${kingWenNumber}卦）上卦为${TRIGRAMS[gua.upper].name}（${TRIGRAMS[gua.upper].symbol}），下卦为${TRIGRAMS[gua.lower].name}（${TRIGRAMS[gua.lower].symbol}），在京房八宫中属${palaceRankLabel(state)}，本宫五行属${gua.palaceElement}。世爻在${GUA_LINE_NAMES[shiLine.index]}（${shiLine.relation}${shiLine.najia.stem}${shiLine.najia.branch}${shiLine.najia.element}），应爻在${GUA_LINE_NAMES[yingLine.index]}（${yingLine.relation}${yingLine.najia.stem}${yingLine.najia.branch}${yingLine.najia.element}）。`,
+    },
+    {
+      question: `${record.chineseName}有伏神吗？缺少哪些六亲？`,
+      answer: fuShenAnswer,
+    },
+    {
+      question: `${record.chineseName}的卦身、错综互卦和卦体属性是什么？`,
+      answer: traitAnswer,
+    },
+  ]
+}
+
 /** 京房八宫：每宫自首卦至归魂的八卦。 */
 export function palaceGroups(): { palaceKey: TrigramKey; members: HexagramRecord[] }[] {
   return TRIGRAM_KEYS.map((palaceKey) => ({

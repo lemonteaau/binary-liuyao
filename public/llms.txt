@@ -1,0 +1,39 @@
+# HEX//64 六爻排盘
+
+> 免费开源、无广告的在线六爻排盘与纳甲装卦工具（MIT 许可），支持摇币、电脑、手动、卦名、数字、时间、汉字七种起卦方式。所有计算均在浏览器本地完成，无需注册，提供完整纳甲、六亲、六神、世应、伏神、卦身、旬空、神煞、四柱与《周易》卦辞爻辞，可一键复制纯文本排盘交给 AI 解读。
+
+## 核心页面
+
+- [在线六爻排盘首页](https://liuyao.lemontea.xyz/): 七种起卦方式与即时本地纳甲排盘
+- [AI 解卦图文教程](https://liuyao.lemontea.xyz/ai-guide): 下载并安装「八讲六爻解读」Skill，配合 ChatGPT / Claude Code / Codex / OpenCode 解卦
+- [六爻指南知识库](https://liuyao.lemontea.xyz/guide): 起卦方法、纳甲装卦、排盘入门与 AI 解卦系统教程
+- [京房八宫六十四卦表](https://liuyao.lemontea.xyz/gua): 按京房八宫列出全部 64 卦，每卦提供独立静态纳甲表与《周易》原文（/gua/1 至 /gua/64）
+- [关于与排盘算法说明](https://liuyao.lemontea.xyz/about): 公开起卦算法、节气与晚子时历法口径、六神与神煞流派以及 GitHub 开源地址
+
+## 六爻指南文章
+
+### 起卦方法
+
+- [三枚铜钱摇卦怎么看正反面？老阳、老阴、少阳、少阴口诀与记录顺序](https://liuyao.lemontea.xyz/guide/coin-divination-rules): 详解传统六爻三枚铜钱摇卦的正反面判定方法：字面与背面如何计分、6/7/8/9 与少阳少阴老阳老阴的对应表、从初爻到上爻的记录顺序，以及无铜钱时的线上摇币替代方式。
+- [数字起卦、时间起卦、汉字起卦怎么算？上下卦与动爻取余规则详解](https://liuyao.lemontea.xyz/guide/number-time-hanzi-casting): 系统整理数字起卦（报1/2/3个数）、梅花时间起卦（农历年支月日时支，含闰月与晚子时）和汉字笔画起卦的完整计算公式，附先天八卦数对照表与具体验算步骤。
+
+### 纳甲装卦
+
+- [京房八宫世应怎么找？游魂卦、归魂卦与世应定位完整规则](https://liuyao.lemontea.xyz/guide/jingfang-eight-palaces-shiying): 讲清六爻排盘中京房八宫的演变顺序、如何从六爻快速判定所属卦宫、首卦至五世及游魂卦归魂卦的世爻与应爻位置规律，附天火同人、火地晋实例验算。
+- [六爻纳甲装卦怎么装？八卦纳干纳支口诀与完整对照表](https://liuyao.lemontea.xyz/guide/najia-charting-table): 完整列出京房纳甲法中乾兑离震巽坎艮坤八卦在内卦与外卦对应的天干、地支与五行，拆解阳卦顺行、阴卦逆行规律，附乾为天与天火同人逐爻装卦示范。
+- [六爻六亲怎么定？六亲不全时伏神与飞神怎么找](https://liuyao.lemontea.xyz/guide/six-relations-fushen): 用五行生克表讲透六爻父母、兄弟、子孙、妻财、官鬼五类六亲的排法，以及当本卦六亲不全时，如何从本宫首卦找伏神与飞神，附天风姤完整实例。
+- [六爻六神（青龙朱雀勾陈腾蛇白虎玄武）怎么排？旬空怎么查](https://liuyao.lemontea.xyz/guide/six-spirits-xunkong): 详述六爻六神（六兽）按起卦日干自初爻向上排列的固定口诀、甲乙丙丁戊己庚辛壬癸对应表，以及六十甲子六旬的旬空（空亡）推算方法与查表。
+
+### 排盘入门
+
+- [六爻排盘结果怎么看？动爻、变卦、回头生克、化进神与化退神入门](https://liuyao.lemontea.xyz/guide/how-to-read-liuyao-chart): 面向六爻初学者的排盘阅读顺序指南：先看四柱月建日辰与旬空，再看本卦变卦、世应与六亲，最后读懂动爻与变爻之间的回头生、回头克、化进神、化退神以及六冲六合卦标记。
+
+### AI 辅助解卦
+
+- [怎么用 ChatGPT / Claude / DeepSeek 解六爻排盘？提问模板与排盘导出指南](https://liuyao.lemontea.xyz/guide/ai-liuyao-prompt-guide): 手把手教你把在线六爻排盘结果交给 ChatGPT、Claude、DeepSeek 或豆包解读：为什么不能让 AI 自己起卦排盘、必须提供哪些字段、高准确率提问公式与一键配置方法。
+
+## 源码与规范
+
+- GitHub 仓库：https://github.com/lemonteaau/binary-liuyao
+- AI 解卦 Skill 仓库：https://github.com/lemonteaau/liuyao-eight-lesson-interpreter
+- Sitemap：https://liuyao.lemontea.xyz/sitemap.xml

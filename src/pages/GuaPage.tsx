@@ -1,9 +1,11 @@
 import { Link, useParams } from 'react-router-dom'
 import { HexLines } from '@/components/HexLines'
 import { HexagramClassic } from '@/components/ZhouyiClassics'
+import { GUIDE_INDEX_PATH, guidePath } from '@/data/guides'
 import { TRIGRAMS, type TrigramKey } from '@/data/trigrams'
 import { placementOf } from '@/engine/hexagrams'
-import { GUA_INDEX_PATH, guaNumberFromPath, guaPath, guaProfile, palaceGroups, palaceRankLabel } from '@/lib/gua'
+import { trackEvent } from '@/lib/analytics'
+import { GUA_INDEX_PATH, guaFaqItems, guaNumberFromPath, guaPath, guaProfile, palaceGroups, palaceRankLabel } from '@/lib/gua'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import type { HexagramRecord } from '@/types'
 
@@ -51,7 +53,7 @@ export function GuaIndexPage() {
       ))}
 
       <p className="mt-6 text-fog">
-        想用某一卦排盘，可回到<Link to="/" className="text-signal underline underline-offset-4">起卦页</Link>选择「卦名起卦」。
+        想用某一卦排盘，可回到<Link to="/" className="text-signal underline underline-offset-4">起卦页</Link>选择「卦名起卦」；如需查阅八宫定世应、纳甲装卦与伏神规则，见<Link to={GUIDE_INDEX_PATH} className="text-signal underline underline-offset-4">六爻指南</Link>。
       </p>
     </article>
   )
@@ -215,6 +217,61 @@ function GuaDetail({ kingWenNumber }: { kingWenNumber: number }) {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="panel mt-6 p-4 sm:p-5" aria-labelledby="gua-faq-title">
+        <span className="panel-tag">装卦要点</span>
+        <h2 id="gua-faq-title" className="text-lg font-bold tracking-[0.16em] text-ink">
+          {record.chineseName}常见结构问答
+        </h2>
+        <div className="homepage-guide-faq mt-2">
+          {guaFaqItems(kingWenNumber).map((item) => (
+            <details key={item.question}>
+              <summary>{item.question}</summary>
+              <p className="text-fog">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+        <p className="mt-3 text-[0.875rem] text-fog">
+          延伸规则：
+          <Link to={guidePath('najia-charting-table')} className="text-signal underline underline-offset-4">纳甲装卦口诀</Link>
+          {' · '}
+          <Link to={guidePath('jingfang-eight-palaces-shiying')} className="text-signal underline underline-offset-4">京房八宫与世应</Link>
+          {gua.fuShen.length > 0 && (
+            <>
+              {' · '}
+              <Link to={guidePath('six-relations-fushen')} className="text-signal underline underline-offset-4">六亲与伏神找法</Link>
+            </>
+          )}
+          {' · '}
+          <Link to={guidePath('how-to-read-liuyao-chart')} className="text-signal underline underline-offset-4">排盘结果怎么看</Link>
+        </p>
+      </section>
+
+      <section className="panel guide-cta mt-6 p-4 sm:p-5" aria-labelledby="gua-cast-cta">
+        <span className="panel-tag">立即排盘</span>
+        <h2 id="gua-cast-cta" className="text-lg font-bold tracking-[0.16em] text-ink">
+          用「{record.chineseName}」排出完整六爻盘
+        </h2>
+        <p className="mt-2 text-fog">
+          结合当前时刻的四柱干支、六神、旬空与神煞，并可指定动爻查看变卦、回头生克与进退神；排盘结果可一键复制交给 AI 分析。
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link
+            to="/"
+            state={{ initialMode: 'hexagram', initialHexagramBits: record.bits }}
+            className="btn btn-primary"
+            onClick={() => trackEvent('点击卦页起卦', { 卦号: kingWenNumber, 卦名: record.chineseName })}
+          >
+            用「{record.chineseName}」排盘
+          </Link>
+          <Link to="/" className="btn">
+            重新起一卦
+          </Link>
+          <Link to="/ai-guide" className="btn">
+            AI 解卦教程
+          </Link>
+        </div>
       </section>
 
       <nav aria-label="上一卦与下一卦" className="gua-pager">

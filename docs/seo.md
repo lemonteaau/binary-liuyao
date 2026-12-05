@@ -21,9 +21,10 @@
 
 构建末尾的 `scripts/prerender.mjs` 复用现有 React 页面生成：
 
-- `index.html`：首页现有的七种起卦方式、简短说明和可抓取导航链接。
+- `index.html`：首页现有的七种起卦方式、折叠以下说明和可抓取导航链接。
 - `about.html`、`ai-guide.html`：独立元信息及真实页面正文。
-- `settings.html`、`result.html`：独立元信息与 noindex；用户设置和排盘仍在浏览器初始化，不写入静态 HTML。
+- `guide.html`、`guide/<slug>.html`：六爻指南知识库与长尾专题文章静态页。
+- `settings.html`、`result.html`、`history.html`：独立元信息与 noindex；用户设置、历史和排盘仍在浏览器初始化，不写入静态 HTML。
 - `gua.html`、`gua/1.html` 至 `gua/64.html`：六十四卦列表与各卦静态页，详见下文。
 - `404.html`：「页面不存在」标题、noindex 元信息与预渲染的错误页正文（`src/pages/NotFoundPage.tsx`，链接回起卦页和六十四卦）。Pages 对未知路径返回 404 状态，避免软 404；客户端兜底路由同样渲染该错误页，不改地址栏、不跳转，禁用 JavaScript 也能看到。
 
@@ -45,9 +46,11 @@ Cloudflare Pages 将 `/about` 匹配到 `about.html`，并将 `/about.html` 规�
 
 ## 搜索元信息
 
-- 首页、教程、关于页各有 canonical、Open Graph URL、标题、描述和 JSON-LD；运行时和构建时共用 src/lib/seo.ts。
-- sitemap 列出 `/`、`/ai-guide`、`/about`、`/gua` 与 64 个卦页，顺序与 `PUBLIC_ROUTES` 一致（测试会校验）。设置、结果和未知路径使用 noindex,follow。
-- sitemap 的 `lastmod` 手动维护：公开页正文或元信息有实质改动时更新对应日期。
+- 首页、教程、指南、六十四卦、关于页各有 canonical、Open Graph URL、标题、描述和按页面类型生成的 JSON-LD（首页含 `FAQPage`，AI 教程含 `HowTo` + `BreadcrumbList`，指南与六十四卦详页含 `Article` + `BreadcrumbList` + `FAQPage`，列表页含 `CollectionPage` + `BreadcrumbList`）；运行时和构建时共用 `src/lib/seo.ts`。
+- 所有公开页与辅助页的 meta description 保持完整且不低于 55 字符，避免 Bing 报告描述过短。
+- sitemap 列出 `/`、`/ai-guide`、`/about`、`/guide`、各指南文章页、`/gua` 与 64 个卦页，顺序与 `PUBLIC_ROUTES` 一致（测试会校验）。通过 `pnpm run seo:sync`（`scripts/generate-sitemap.mjs`）自动同步 `public/sitemap.xml` 与 `public/llms.txt`。设置、历史、结果和未知路径使用 `noindex,follow`。
+- 启动动画仅在首页 `/` 以覆盖层播放，且不卸载页面正文；直接进入指南页、六十四卦页、教程页或关于页时跳过启动动画，避免首访延迟与爬虫渲染异常。
+- 生产构建后可运行 `pnpm run seo:audit`（`scripts/seo-audit.mjs`）自动校验所有路由的标题、描述长度、canonical、JSON-LD、内链、sitemap 与 `llms.txt`。长尾内容持续扩展流程见 `docs/seo-content-pipeline.md`。
 - `_headers` 对 `*.pages.dev`（含预览部署）返回 `X-Robots-Tag: noindex`，只让自定义域名进入搜索结果。
 - Bing 使用 IndexNow：密钥文件位于 `public/<密钥>.txt`。生产部署完成后运行 `node scripts/indexnow.mjs`，提交 sitemap 中的全部地址。
 - 首页标题保留“六爻排盘”“在线起卦”“纳甲装卦”等核心词；描述避免重复堆砌同义卖点（Bing 建议约 150 字符以内的完整描述）。

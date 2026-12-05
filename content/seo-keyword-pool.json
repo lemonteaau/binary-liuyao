@@ -1,0 +1,264 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-12-05",
+  "site": "https://liuyao.lemontea.xyz",
+  "strategy": {
+    "goal": "通过非品牌长尾问题内容获取自然搜索与 AI 引用流量，再经由清晰内链与产品入口转化为实际排盘（进入 /result 与复制排盘）。",
+    "cadence": "先以 8 篇核心支柱文章打底覆盖四大集群，后续每周稳定新增 1–2 篇长尾文章，按月结合 GSC / Bing / 百度 / Umami 数据扩写高曝光集群。",
+    "metricPriority": [
+      "实际排盘转化（进入 /result 与复制排盘）",
+      "CTA 点击（点击指南起卦入口 / 点击卦页起卦）",
+      "自然搜索点击",
+      "搜索曝光量与 AI 引用次数",
+      "已收录长尾页数量"
+    ]
+  },
+  "clusters": [
+    {
+      "id": "casting",
+      "name": "起卦方法",
+      "description": "面向搜起卦步骤、口诀、正反面和公式的用户，直接转化为对应起卦模式。"
+    },
+    {
+      "id": "najia",
+      "name": "纳甲装卦",
+      "description": "面向查装卦规则、八宫、世应、六亲、伏神、六神和旬空的用户，联动 64 卦静态页。"
+    },
+    {
+      "id": "reading",
+      "name": "排盘入门",
+      "description": "面向看懂排盘结果、动爻变爻关系、六冲六合与历法分界的用户。"
+    },
+    {
+      "id": "ai",
+      "name": "AI 辅助解卦",
+      "description": "面向想把六爻交给 ChatGPT / Claude / DeepSeek 解读的高意图转化用户。"
+    }
+  ],
+  "topics": [
+    {
+      "slug": "coin-divination-rules",
+      "cluster": "casting",
+      "targetKeyword": "三枚铜钱摇卦怎么看正反面",
+      "secondaryKeywords": ["老阳老阴少阳少阴", "铜钱起卦口诀", "六爻画卦顺序"],
+      "intent": "how-to",
+      "ctaTarget": "/ (coin)",
+      "status": "published",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "slug": "number-time-hanzi-casting",
+      "cluster": "casting",
+      "targetKeyword": "数字起卦怎么算",
+      "secondaryKeywords": ["时间起卦怎么算", "汉字笔画起卦", "先天八卦数取余"],
+      "intent": "how-to",
+      "ctaTarget": "/ (number)",
+      "status": "published",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "slug": "jingfang-eight-palaces-shiying",
+      "cluster": "najia",
+      "targetKeyword": "京房八宫世应怎么找",
+      "secondaryKeywords": ["游魂卦归魂卦", "寻世认宫口诀", "八宫卦序表"],
+      "intent": "reference",
+      "ctaTarget": "/gua",
+      "status": "published",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "slug": "najia-charting-table",
+      "cluster": "najia",
+      "targetKeyword": "六爻纳甲装卦口诀",
+      "secondaryKeywords": ["八卦纳干纳支表", "乾甲壬坤乙癸", "手排六爻步骤"],
+      "intent": "reference",
+      "ctaTarget": "/ (manual)",
+      "status": "published",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "slug": "six-relations-fushen",
+      "cluster": "najia",
+      "targetKeyword": "六爻伏神怎么找",
+      "secondaryKeywords": ["六爻六亲怎么定", "飞神伏神", "六亲不全怎么办"],
+      "intent": "how-to",
+      "ctaTarget": "/gua/44",
+      "status": "published",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "slug": "six-spirits-xunkong",
+      "cluster": "najia",
+      "targetKeyword": "六爻六神怎么排",
+      "secondaryKeywords": ["甲乙起青龙", "六爻旬空怎么查", "六十甲子空亡表"],
+      "intent": "reference",
+      "ctaTarget": "/ (entropy)",
+      "status": "published",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "slug": "how-to-read-liuyao-chart",
+      "cluster": "reading",
+      "targetKeyword": "六爻排盘结果怎么看",
+      "secondaryKeywords": ["回头生回头克", "化进神化退神", "六冲卦六合卦"],
+      "intent": "guide",
+      "ctaTarget": "/ (coin)",
+      "status": "published",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "slug": "ai-liuyao-prompt-guide",
+      "cluster": "ai",
+      "targetKeyword": "AI解六爻怎么提问",
+      "secondaryKeywords": ["ChatGPT解六爻", "DeepSeek六爻排盘", "六爻AI提示词模板"],
+      "intent": "workflow",
+      "ctaTarget": "/ai-guide",
+      "status": "published",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "slug": "liuyao-yongshen-basics",
+      "cluster": "reading",
+      "targetKeyword": "六爻用神怎么取",
+      "secondaryKeywords": ["问工作看什么爻", "问感情看什么爻", "问财运取用神"],
+      "intent": "guide",
+      "ctaTarget": "/",
+      "status": "planned"
+    },
+    {
+      "slug": "liuyao-timezone-late-zishi",
+      "cluster": "casting",
+      "targetKeyword": "六爻起卦晚子时怎么算",
+      "secondaryKeywords": ["23点后起卦算哪天", "海外六爻起卦用什么时区", "节气换月柱"],
+      "intent": "qa",
+      "ctaTarget": "/settings",
+      "status": "planned"
+    },
+    {
+      "slug": "liuyao-guashen-meaning",
+      "cluster": "najia",
+      "targetKeyword": "六爻卦身怎么算",
+      "secondaryKeywords": ["阳世则从子月起", "卦身不上卦", "月卦身查法"],
+      "intent": "reference",
+      "ctaTarget": "/gua",
+      "status": "planned"
+    },
+    {
+      "slug": "liuyao-shensha-table",
+      "cluster": "najia",
+      "targetKeyword": "六爻神煞怎么查",
+      "secondaryKeywords": ["天乙贵人驿马桃花", "文昌天医劫煞", "六爻常用神煞表"],
+      "intent": "reference",
+      "ctaTarget": "/about",
+      "status": "planned"
+    },
+    {
+      "slug": "liuyao-six-clash-hexagrams",
+      "cluster": "reading",
+      "targetKeyword": "六爻十个六冲卦是哪十个",
+      "secondaryKeywords": ["六冲卦一览表", "八纯卦六冲", "天雷无妄雷天大壮"],
+      "intent": "reference",
+      "ctaTarget": "/gua",
+      "status": "planned"
+    },
+    {
+      "slug": "liuyao-six-harmony-hexagrams",
+      "cluster": "reading",
+      "targetKeyword": "六爻八个六合卦是哪八个",
+      "secondaryKeywords": ["六合卦一览表", "地天泰天地否六合", "六合卦结构"],
+      "intent": "reference",
+      "ctaTarget": "/gua/11",
+      "status": "planned"
+    },
+    {
+      "slug": "liuyao-static-hexagram-reading",
+      "cluster": "reading",
+      "targetKeyword": "六爻静卦没有动爻怎么看",
+      "secondaryKeywords": ["六爻全静卦", "无动爻看世应", "静卦怎么断"],
+      "intent": "qa",
+      "ctaTarget": "/",
+      "status": "planned"
+    },
+    {
+      "slug": "liuyao-multiple-moving-lines",
+      "cluster": "reading",
+      "targetKeyword": "六爻多个动爻怎么看",
+      "secondaryKeywords": ["两爻动三爻动", "六爻全动", "多动爻重点看哪爻"],
+      "intent": "qa",
+      "ctaTarget": "/",
+      "status": "planned"
+    },
+    {
+      "slug": "liuyao-cuo-zong-hu-gua",
+      "cluster": "najia",
+      "targetKeyword": "错卦综卦互卦怎么推算",
+      "secondaryKeywords": ["错综互卦区别", "变卦与错卦不同", "互卦二三四三四五"],
+      "intent": "reference",
+      "ctaTarget": "/gua",
+      "status": "planned"
+    },
+    {
+      "slug": "liuyao-vs-meihua-difference",
+      "cluster": "casting",
+      "targetKeyword": "六爻和梅花易数有什么区别",
+      "secondaryKeywords": ["纳甲六爻与梅花易数", "报数起卦能不能用六爻排盘"],
+      "intent": "comparison",
+      "ctaTarget": "/ (number)",
+      "status": "planned"
+    },
+    {
+      "slug": "liuyao-xunkong-chongkong",
+      "cluster": "reading",
+      "targetKeyword": "六爻旬空出空填实冲空什么意思",
+      "secondaryKeywords": ["真空与假空", "动不为空", "出旬应期"],
+      "intent": "guide",
+      "ctaTarget": "/",
+      "status": "planned"
+    },
+    {
+      "slug": "liuyao-yuepo-an-dong",
+      "cluster": "reading",
+      "targetKeyword": "六爻月破和暗动怎么判断",
+      "secondaryKeywords": ["日冲旺相为暗动", "月建冲爻为月破", "日破与暗动区别"],
+      "intent": "guide",
+      "ctaTarget": "/",
+      "status": "planned"
+    },
+    {
+      "slug": "liuyao-sanhe-ju",
+      "cluster": "reading",
+      "targetKeyword": "六爻三合局怎么成局",
+      "secondaryKeywords": ["申子辰水局", "寅午戌火局", "亥卯未木局巳酉丑金局"],
+      "intent": "reference",
+      "ctaTarget": "/",
+      "status": "planned"
+    },
+    {
+      "slug": "liuyao-fuyin-fanyin",
+      "cluster": "reading",
+      "targetKeyword": "六爻伏吟和反吟是什么",
+      "secondaryKeywords": ["卦变伏吟", "爻变反吟", "六冲与反吟区别"],
+      "intent": "guide",
+      "ctaTarget": "/gua",
+      "status": "planned"
+    },
+    {
+      "slug": "liuyao-record-and-verify",
+      "cluster": "reading",
+      "targetKeyword": "六爻卦例怎么记录和复盘应验",
+      "secondaryKeywords": ["六爻学习复盘", "保存起卦记录", "排盘备份"],
+      "intent": "workflow",
+      "ctaTarget": "/history",
+      "status": "planned"
+    },
+    {
+      "slug": "claude-codex-liuyao-skill",
+      "cluster": "ai",
+      "targetKeyword": "Claude Code / Codex 怎么安装六爻解读 Skill",
+      "secondaryKeywords": ["Agent Skill 六爻", "八讲六爻解读安装", "本地AI解卦"],
+      "intent": "workflow",
+      "ctaTarget": "/ai-guide",
+      "status": "planned"
+    }
+  ]
+}

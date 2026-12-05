@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CopyButton } from '@/components/CopyButton'
 import { SupportNudge } from '@/components/SupportNudge'
+import { GUIDE_INDEX_PATH, guidePath } from '@/data/guides'
 import { DEFAULT_AI_INSTRUCTION } from '@/formatters/rawText'
 import { trackEvent } from '@/lib/analytics'
 import { useSettings } from '@/store/settings'
@@ -246,9 +247,17 @@ export function AiGuidePage() {
         <SupportNudge kind="ai-guide" occurrence="finish">
           教程对你有帮助的话，欢迎支持作者，让本站保持免费、无广告。
         </SupportNudge>
-        <Link className="btn btn-primary" to="/">
-          返回起卦
-        </Link>
+        <div className="ai-guide-actions">
+          <Link className="btn btn-primary" to="/">
+            返回起卦
+          </Link>
+          <Link className="btn" to={guidePath('ai-liuyao-prompt-guide')}>
+            AI 提问模板与避坑
+          </Link>
+          <Link className="btn" to={GUIDE_INDEX_PATH}>
+            更多六爻指南
+          </Link>
+        </div>
       </section>
     </article>
   )

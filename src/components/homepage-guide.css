@@ -61,6 +61,51 @@
   font-size: 0.9375rem;
 }
 
+.homepage-guide-links {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0.9rem;
+}
+
+.homepage-guide-link-card {
+  display: block;
+  border: 1px solid var(--color-edge);
+  padding: 0.85rem 1rem;
+  background: var(--color-panel);
+  text-decoration: none;
+  transition: border-color 150ms ease;
+}
+
+.homepage-guide-link-card:hover,
+.homepage-guide-link-card:focus-visible {
+  border-color: var(--color-signal);
+}
+
+.homepage-guide-link-card span {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-signal);
+}
+
+.homepage-guide-link-card p {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  color: var(--color-fog);
+}
+
+.homepage-guide-more {
+  margin-bottom: 2.5rem;
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 768px) {
+  .homepage-guide-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* 只在问答之间分隔，避免最后一条下边框与页脚上边框看起来像一条空问答 */
 .homepage-guide-faq details + details {
   border-top: 1px solid var(--color-edge);

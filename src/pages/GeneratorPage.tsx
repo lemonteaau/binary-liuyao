@@ -88,11 +88,25 @@ const COIN_ACTION_INTRO_DELAY_MS = 950
 
 export function GeneratorPage() {
   const location = useLocation()
-  const editRawLines = (location.state as { editRawLines?: RawLines } | null)?.editRawLines
-  const [mode, setMode] = useState<InputMethod | null>(editRawLines ? 'manual' : null)
-  const [draft, setDraft] = useState<RawLines>(() =>
-    editRawLines ? [...editRawLines] as RawLines : defaultDraft(),
-  )
+  const navState = location.state as {
+    editRawLines?: RawLines
+    initialMode?: InputMethod
+    initialHexagramBits?: number
+  } | null
+  const editRawLines = navState?.editRawLines
+  const initialRecord = typeof navState?.initialHexagramBits === 'number'
+    ? hexagramByBits(navState.initialHexagramBits)
+    : undefined
+  const [mode, setMode] = useState<InputMethod | null>(() => {
+    if (editRawLines) return 'manual'
+    if (initialRecord) return 'hexagram'
+    return navState?.initialMode ?? null
+  })
+  const [draft, setDraft] = useState<RawLines>(() => {
+    if (editRawLines) return [...editRawLines] as RawLines
+    if (initialRecord) return rawLinesFromRecord(initialRecord)
+    return defaultDraft()
+  })
   const [coinState, dispatchCoin] = useReducer(
     coinShakeReducer,
     undefined,
