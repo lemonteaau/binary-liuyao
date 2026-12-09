@@ -12,6 +12,8 @@ import type { DeriveStageHandle } from '@/components/DeriveStage'
 import { EntropyStage } from '@/components/EntropyStage'
 import type { EntropyStageHandle } from '@/components/EntropyStage'
 import { useActionIntro } from '@/components/useActionIntro'
+import { CastTimeControl, CastTimeProvider, useCastTime } from '@/components/CastTimeControl'
+import type { CastTimeChoice } from '@/components/CastTimeControl'
 import { CurrentGanzhi } from '@/components/CurrentGanzhi'
 import { LiveTimestamp } from '@/components/LiveClock'
 import { ScrambleText } from '@/components/ScrambleText'
@@ -85,7 +87,7 @@ const MODES_ZH: Array<{ id: InputMethod; title: string; sub: string }> = [
   { id: 'manual', title: '手动排卦', sub: '逐爻设置 · 阴阳动静' },
   { id: 'hexagram', title: '卦名起卦', sub: '按卦名选择 · 指定动爻' },
   { id: 'number', title: '数字起卦', sub: '输入数字 · 自动推演' },
-  { id: 'time', title: '时间起卦', sub: '当前时间 · 自动推演' },
+  { id: 'time', title: '时间起卦', sub: '此刻或指定时间 · 自动推演' },
   { id: 'hanzi', title: '汉字起卦', sub: '取字计画 · 自动推演' },
 ]
 
@@ -95,7 +97,7 @@ const MODES_EN: Array<{ id: InputMethod; title: string; sub: string }> = [
   { id: 'manual', title: 'Manual Lines', sub: 'Set All 6 Lines Directly' },
   { id: 'hexagram', title: 'By Hexagram', sub: 'Pick Hexagram & Moving' },
   { id: 'number', title: 'By Numbers', sub: 'Meihua · 1–3 Numbers' },
-  { id: 'time', title: 'By Time', sub: 'Meihua · Current Moment' },
+  { id: 'time', title: 'By Time', sub: 'Meihua · Now or Set Time' },
   { id: 'hanzi', title: 'By Characters', sub: 'Chinese Stroke Count' },
 ]
 
@@ -209,6 +211,7 @@ export function GeneratorPage() {
   }
 
   return (
+    <CastTimeProvider>
     <div
       ref={generatorPageRef}
       className={cn('generator-page pt-6', !mode && 'generator-page-idle')}
@@ -270,6 +273,7 @@ export function GeneratorPage() {
         {mode === 'hanzi' && <HanziPanel />}
       </div>
     </div>
+    </CastTimeProvider>
   )
 }
 
@@ -1219,9 +1223,11 @@ function HexagramReadout({ lines }: { lines: RawLines }) {
 }
 
 function EditorFooter({ lines, method }: { lines: RawLines; method: InputMethod }) {
+  const { resolvedTimezone } = useSettings()
   return (
     <div className="editor-footer">
       <HexagramReadout lines={lines} />
+      <CastTimeControl timezone={resolvedTimezone} />
       <GenerateButton rawLines={lines} method={method} />
     </div>
   )
@@ -1254,13 +1260,18 @@ function GenerateButton({ rawLines, method }: { rawLines: RawLines; method: Inpu
   const isEn = locale === 'en'
   const { commitReading } = useReading()
   const { resolvedTimezone } = useSettings()
+  const castTime = useCastTime(resolvedTimezone)
 
   function generate() {
+    const choice = castTime.resolve()
+    if (!choice) return
     trackDivinationEvent('点击生成排盘', method)
     const chart = generateChart({
       inputMethod: method,
       rawLines,
+      when: choice.when,
       timezone: resolvedTimezone,
+      timeSpecified: choice.timeSpecified,
     })
     commitReading(chart, rawLines)
     sound.transition()
@@ -1268,7 +1279,7 @@ function GenerateButton({ rawLines, method }: { rawLines: RawLines; method: Inpu
   }
 
   return (
-    <button type="button" className="btn btn-primary w-full" onClick={generate}>
+    <button type="button" className="btn btn-primary w-full" onClick={generate} disabled={castTime.invalid}>
       {isEn ? 'Generate Chart →' : '生成排盘 →'}
     </button>
   )
@@ -1517,6 +1528,7 @@ type HanziSeedInfo = Extract<HanziDerivation, { ok: true }>['seed']
 interface DeriveRun {
   script: DeriveScript
   when?: Date
+  timeSpecified?: boolean
   hanziSeed?: HanziSeedInfo
 }
 
@@ -1544,8 +1556,8 @@ function DeriveCast({
   method: 'number' | 'time' | 'hanzi'
   /** 当前输入对应的推演；null 表示还不能起卦 */
   preview: DeriveScript | null
-  /** 点击时定格本次起卦；时间起卦在这里取当下时刻 */
-  prepare: () => DeriveRun | null
+  /** 点击时定格本次起卦；时间起卦在这里取起卦时刻（当下或指定时间） */
+  prepare: (choice: CastTimeChoice) => DeriveRun | null
   idleAction: string
   blockedAction: string
   /** 起卦后通知外层锁定输入 */
@@ -1557,6 +1569,7 @@ function DeriveCast({
   const stepLabels = isEn ? DERIVE_STEP_LABELS_EN : DERIVE_STEP_LABELS
   const { commitReading } = useReading()
   const { resolvedTimezone, settings } = useSettings()
+  const castTime = useCastTime(resolvedTimezone)
   const stageRef = useRef<DeriveStageHandle>(null)
   const consoleRef = useRef<HTMLButtonElement>(null)
   const actionRef = useRef<HTMLSpanElement>(null)
@@ -1586,8 +1599,15 @@ function DeriveCast({
       stageRef.current?.skip()
       return
     }
-    const next = prepare()
-    if (!next) return
+    const choice = castTime.resolve()
+    if (!choice) return
+    const prepared = prepare(choice)
+    if (!prepared) return
+    const next: DeriveRun = {
+      ...prepared,
+      when: prepared.when ?? choice.when,
+      timeSpecified: choice.timeSpecified,
+    }
     sound.tap()
     const playing = animated && stageRef.current?.cast(next.script, {
       onStep: (index) => setStep(index),
@@ -1609,13 +1629,14 @@ function DeriveCast({
     onRun?.(next)
   }
 
-  function finish({ script, when, hanziSeed }: DeriveRun) {
+  function finish({ script, when, timeSpecified, hanziSeed }: DeriveRun) {
     trackDivinationEvent('点击生成排盘', method)
     const chart = generateChart({
       inputMethod: method,
       rawLines: script.rawLines,
       when,
       timezone: resolvedTimezone,
+      timeSpecified,
     })
     commitReading(chart, script.rawLines, { hanziSeed })
     sound.transition()
@@ -1635,6 +1656,9 @@ function DeriveCast({
 
   return (
     <>
+      <div className="mb-3">
+        <CastTimeControl timezone={resolvedTimezone} disabled={run !== null} />
+      </div>
       <button
         ref={consoleRef}
         type="button"
@@ -1642,7 +1666,7 @@ function DeriveCast({
         data-kind="dial"
         data-phase={complete ? 'complete' : casting ? 'casting' : 'standby'}
         onClick={activate}
-        disabled={!script}
+        disabled={!script || (run === null && castTime.invalid)}
         aria-label={actionLabel}
         aria-busy={casting}
       >
@@ -1944,50 +1968,79 @@ function TimePanel() {
   const locale = useLocale()
   const isEn = locale === 'en'
   const { resolvedTimezone } = useSettings()
+  const castTime = useCastTime(resolvedTimezone)
   const [now, setNow] = useState(() => new Date())
   const [castAt, setCastAt] = useState<Date | null>(null)
+  const specified = castTime.state.custom
+  const seedTime = castAt ?? (specified ? castTime.customDate : now)
 
   useEffect(() => {
-    if (castAt) return
+    if (castAt || specified) return
+    // 从指定时间切回此刻时，预览要立刻跟上当下
+    const refresh = window.setTimeout(() => setNow(new Date()), 0)
     const timer = window.setInterval(() => setNow(new Date()), TIME_PREVIEW_REFRESH_MS)
-    return () => window.clearInterval(timer)
-  }, [castAt])
+    return () => {
+      window.clearTimeout(refresh)
+      window.clearInterval(timer)
+    }
+  }, [castAt, specified])
 
   const preview = useMemo(
-    () => timeScript(deriveTimeSeed(now, resolvedTimezone).seed, locale),
-    [now, resolvedTimezone, locale],
+    () => (seedTime ? timeScript(deriveTimeSeed(seedTime, resolvedTimezone).seed, locale) : null),
+    [seedTime, resolvedTimezone, locale],
   )
 
+  const timeLabel = castAt
+    ? (isEn ? 'Cast Time: ' : '起卦时刻：')
+    : specified
+      ? (isEn ? 'Set Time: ' : '指定时间：')
+      : (isEn ? 'Timestamp: ' : '时间戳：')
+
   return (
-    <Panel tag={isEn ? 'Current Timestamp // Meihua' : '使用当前时间戳'}>
+    <Panel tag={specified
+      ? (isEn ? 'Set Timestamp // Meihua' : '使用指定时间')
+      : (isEn ? 'Current Timestamp // Meihua' : '使用当前时间戳')}
+    >
       <RitualGuide>
-        {isEn
-          ? 'One question at a time. Hold your question clearly in mind, then cast using this moment.'
-          : '一事一问。静心默念所问之事；念定，就以此刻起卦。'}
+        {specified
+          ? (isEn
+              ? 'One question at a time. Cast using the moment the matter arose or the time you want to review.'
+              : '一事一问。以事发之时或要复盘的时刻起卦。')
+          : (isEn
+              ? 'One question at a time. Hold your question clearly in mind, then cast using this moment.'
+              : '一事一问。静心默念所问之事；念定，就以此刻起卦。')}
       </RitualGuide>
       <div className="mb-3 flex flex-wrap gap-x-8 text-[0.9375rem] leading-relaxed text-fog">
         <p>
-          {isEn ? (castAt ? 'Cast Time: ' : 'Timestamp: ') : (castAt ? '起卦时刻：' : '时间戳：')}
-          <LiveTimestamp
-            timezone={resolvedTimezone}
-            frozenAt={castAt ?? undefined}
-            className={castAt ? 'text-signal' : 'text-ink'}
-          />
+          {timeLabel}
+          {seedTime ? (
+            <LiveTimestamp
+              timezone={resolvedTimezone}
+              frozenAt={castAt ?? (specified ? seedTime : undefined)}
+              className={castAt || specified ? 'text-signal' : 'text-ink'}
+            />
+          ) : (
+            <span className="text-flux">—</span>
+          )}
         </p>
         <p>
           {isEn ? 'Timezone: ' : '时区：'}
-          {formatTimezone(resolvedTimezone, undefined, locale)}
+          {formatTimezone(resolvedTimezone, seedTime ?? undefined, locale)}
         </p>
       </div>
       <DeriveCast
         method="time"
         preview={preview}
-        prepare={() => {
-          const when = new Date()
+        prepare={(choice) => {
+          const when = choice.when ?? new Date()
           return { script: timeScript(deriveTimeSeed(when, resolvedTimezone).seed, locale), when }
         }}
-        idleAction={isEn ? 'Click to Cast This Moment' : '点击以此刻起卦'}
-        blockedAction={isEn ? 'Click to Cast This Moment' : '点击以此刻起卦'}
+        idleAction={specified
+          ? (isEn ? 'Click to Cast at Set Time' : '点击以指定时间起卦')
+          : (isEn ? 'Click to Cast This Moment' : '点击以此刻起卦')}
+        blockedAction={specified
+          ? (isEn ? 'Enter a valid time first' : '先填写有效时间')
+          : (isEn ? 'Click to Cast This Moment' : '点击以此刻起卦')}
         onRun={(run) => setCastAt(run.when ?? null)}
       />
     </Panel>

@@ -113,7 +113,7 @@ function formatRawTextEn(chart: ChartData, options: RawTextOptions): string {
   }
   out.push(`Casting Method: ${method}`)
   out.push('')
-  out.push(`Gregorian Time: ${date} ${hh}:${mi} (${calendar.timezone} ${calendar.utcOffset})`)
+  out.push(`Gregorian Time: ${date} ${hh}:${mi} (${calendar.timezone} ${calendar.utcOffset})${chart.timeSpecified ? ' [set manually]' : ''}`)
   out.push(`Lunar Date: ${calendar.lunarText} · ${BRANCH_PINYIN[calendar.hourZhi]} Hour (${calendar.hourZhi}时)`)
   out.push('')
   out.push(`Four Pillars (Ganzhi): Year ${calendar.ganzhi.year} | Month ${calendar.ganzhi.month} | Day ${calendar.ganzhi.day} | Hour ${calendar.ganzhi.hour}`)
@@ -217,7 +217,7 @@ export function formatRawText(chart: ChartData, options: RawTextOptions): string
   }
   out.push(`起卦方式：${method}`)
   out.push('')
-  out.push(`公历时间：${y}年${mo}月${d}日 ${hh}时${mi}分`)
+  out.push(`公历时间：${y}年${mo}月${d}日 ${hh}时${mi}分${chart.timeSpecified ? '（指定时间）' : ''}`)
   out.push(`农历时间：${calendar.lunarText}日 ${calendar.hourZhi}时`)
   out.push('')
   out.push(`干支：${calendar.ganzhi.year}年 ${calendar.ganzhi.month}月 ${calendar.ganzhi.day}日 ${calendar.ganzhi.hour}时`)

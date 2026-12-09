@@ -5146,3 +5146,94 @@ html[data-motion="off"] *::after {
   color: var(--color-fog);
   font-size: 0.875rem;
 }
+
+/* 起卦时间：此刻 / 指定时间 */
+.cast-time {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.cast-time-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.cast-time-label {
+  color: var(--color-fog);
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+}
+
+.cast-time-options {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.cast-time-option {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  border: 1px solid var(--color-edge);
+  padding: 0.35rem 0.9rem;
+  color: var(--color-fog);
+  font-size: 0.9375rem;
+  letter-spacing: 0.12em;
+  transition: border-color 0.15s, color 0.15s, transform 0.1s;
+}
+
+.cast-time-option:hover:not(:disabled) {
+  border-color: var(--color-edge-bright);
+}
+
+.cast-time-option:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.cast-time-option[aria-pressed="true"] {
+  border-color: var(--color-signal);
+  color: var(--color-signal);
+}
+
+.cast-time-option:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.cast-time-input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--color-edge);
+  background: var(--color-void);
+  padding: 0.5rem 0.75rem;
+  color: var(--color-ink);
+  color-scheme: dark;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cast-time-input:focus {
+  border-color: var(--color-signal);
+  outline: none;
+}
+
+.cast-time-input:disabled {
+  opacity: 0.6;
+}
+
+.cast-time-input-invalid {
+  border-color: var(--color-flux);
+}
+
+.cast-time-note {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-fog);
+}
+
+.cast-time-note-error {
+  color: var(--color-flux);
+}

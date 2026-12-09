@@ -128,4 +128,6 @@ export interface ChartData {
   fuShen: FuShenEntry[]
   guaShen: { branch: Branch; onHexagram: boolean }
   shensha: ShenShaEntry[]
+  /** 起卦时间由用户手动指定（补录、复盘），不是起卦当下 */
+  timeSpecified?: true
 }

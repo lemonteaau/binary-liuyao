@@ -23,6 +23,8 @@ export interface GenerateChartParams {
   when?: Date
   /** IANA 时区，缺省 UTC（UI 层应传入用户时区） */
   timezone?: string
+  /** 起卦时间由用户手动指定，而不是起卦当下 */
+  timeSpecified?: boolean
 }
 
 export const INPUT_METHOD_LABELS: Record<InputMethod, string> = {
@@ -109,6 +111,7 @@ export function generateChart(params: GenerateChartParams): ChartData {
     fuShen,
     guaShen,
     shensha,
+    ...(params.timeSpecified ? { timeSpecified: true as const } : {}),
   }
 }
 

@@ -23,6 +23,8 @@ export interface ShareLinkData {
   readingId?: string
   ordinal?: number
   question?: string
+  /** 原排盘的起卦时间是手动指定的 */
+  timeSpecified?: boolean
 }
 
 export interface ShareLinkMetadata {
@@ -48,6 +50,7 @@ export function buildShareUrl(
     z: chart.calendar.timezone,
     i: chart.inputMethod,
   })
+  if (chart.timeSpecified) params.set('c', '1')
 
   if (metadata.readingId && isReadingId(metadata.readingId)) {
     params.set('r', metadata.readingId)
@@ -75,6 +78,7 @@ export function parseShareLink(params: URLSearchParams): ShareLinkData | null {
   const readingId = parseReadingId(params.get('r'))
   const ordinal = parseOrdinal(params.get('o'))
   const question = normalizeQuestion(params.get('q'))
+  const timeSpecified = when !== undefined && params.get('c') === '1'
 
   return {
     primary,
@@ -85,6 +89,7 @@ export function parseShareLink(params: URLSearchParams): ShareLinkData | null {
     ...(readingId ? { readingId } : {}),
     ...(ordinal ? { ordinal } : {}),
     ...(question ? { question } : {}),
+    ...(timeSpecified ? { timeSpecified } : {}),
   }
 }
 

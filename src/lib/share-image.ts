@@ -143,7 +143,9 @@ export function buildShareImageModel(
   return {
     locale,
     title: isEn ? 'HEX//64 LIU YAO CHART' : 'HEX//64 六爻排盘',
-    subtitle: `${isEn ? INPUT_METHOD_LABELS_EN[chart.inputMethod] : INPUT_METHOD_LABELS[chart.inputMethod]} · ${calendar.gregorian}`,
+    subtitle: `${isEn ? INPUT_METHOD_LABELS_EN[chart.inputMethod] : INPUT_METHOD_LABELS[chart.inputMethod]} · ${calendar.gregorian}${
+      chart.timeSpecified ? (isEn ? ' · Set Time' : ' · 指定时间') : ''
+    }`,
     session: options.sessionId
       ? (isEn ? `Chart ${options.sessionId}` : `排盘 ${options.sessionId}`)
       : (isEn ? 'Local Chart' : '本地排盘'),

@@ -47,6 +47,7 @@ export function ResultPage() {
       rawLines,
       when: linkParams.when,
       timezone: linkParams.timezone ?? resolvedTimezone,
+      timeSpecified: linkParams.timeSpecified,
     })
     return { chart, rawLines }
   }, [linkParams, resolvedTimezone])
@@ -59,6 +60,7 @@ export function ResultPage() {
     current.chart.createdAt === restoredLink.chart.createdAt &&
     current.chart.calendar.timezone === restoredLink.chart.calendar.timezone &&
     current.chart.inputMethod === restoredLink.chart.inputMethod &&
+    Boolean(current.chart.timeSpecified) === Boolean(restoredLink.chart.timeSpecified) &&
     (!linkParams.readingId || current.id === linkParams.readingId) &&
     (!linkParams.ordinal || current.ordinal === linkParams.ordinal)
   )
@@ -186,6 +188,14 @@ function ResultView({
             <span className="shrink-0 whitespace-nowrap">
               {isEn ? INPUT_METHOD_LABELS_EN[chart.inputMethod] : INPUT_METHOD_LABELS_UI[chart.inputMethod]}
             </span>
+            {chart.timeSpecified && (
+              <>
+                <span className="shrink-0" aria-hidden="true">//</span>
+                <span className="shrink-0 whitespace-nowrap">
+                  {isEn ? 'Set Time' : '指定时间'}
+                </span>
+              </>
+            )}
             {isLinkMode && chart.inputMethod !== 'link' && (
               <>
                 <span className="shrink-0" aria-hidden="true">//</span>
