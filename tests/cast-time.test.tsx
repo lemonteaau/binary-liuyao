@@ -73,9 +73,28 @@ describe('指定时间的排盘', () => {
 
 describe('起卦页的起卦时间开关', () => {
   function setup() {
+    // 只冻结日期，计时器照常走；选择器打开时停在 2025 年 6 月
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2025-06-10T04:00:00Z'))
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline in test')))
     localStorage.setItem('hex64.settings.v1', JSON.stringify({ animation: false, timezone: 'Asia/Shanghai' }))
     render(<App />)
+  }
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  /** 用选择器定到 2025-06-15 09:20：点日子、点巳时、分钟直接输入 */
+  function pickJune15At0920() {
+    const dialog = screen.getByRole('dialog', { name: '指定起卦时间' })
+    fireEvent.click(within(dialog).getByRole('button', { name: /^2025年6月15日/ }))
+    fireEvent.click(within(dialog).getByRole('button', { name: '巳时 09:00–11:00' }))
+    const minute = within(dialog).getByRole('textbox', { name: '分' })
+    fireEvent.focus(minute)
+    fireEvent.change(minute, { target: { value: '20' } })
+    fireEvent.keyDown(minute, { key: 'Enter' })
+    fireEvent.click(within(dialog).getByRole('button', { name: '完成' }))
   }
 
   it('手动排卦可按指定时间排盘，结果页标注指定时间', async () => {
@@ -85,28 +104,46 @@ describe('起卦页的起卦时间开关', () => {
     expect(within(group).getByRole('button', { name: '此刻' }).getAttribute('aria-pressed')).toBe('true')
 
     fireEvent.click(within(group).getByRole('button', { name: '指定时间' }))
-    const input = screen.getByLabelText('指定起卦时间') as HTMLInputElement
-    expect(input.value).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/)
+    // 刚切到指定时间就展开选择器，默认停在此刻
+    expect(screen.getByRole('button', { name: '指定起卦时间：2025-06-10 12:00' })).toBeTruthy()
+    pickJune15At0920()
 
-    fireEvent.change(input, { target: { value: '' } })
-    expect(screen.getByRole('button', { name: '生成排盘 →' })).toHaveProperty('disabled', true)
+    const trigger = screen.getByRole('button', { name: '指定起卦时间：2025-06-15 09:20' })
+    expect(trigger.getAttribute('aria-expanded')).toBe('false')
+    expect(trigger.textContent).toContain('乙巳年 壬午月')
+    expect(trigger.textContent).toContain('乙卯日 辛巳时')
 
-    fireEvent.change(input, { target: { value: '2025-06-15T09:20' } })
     fireEvent.click(screen.getByRole('button', { name: '生成排盘 →' }))
     await waitFor(() => expect(window.location.pathname).toBe('/result'))
     expect(screen.getAllByText('2025-06-15 09:20:00').length).toBeGreaterThan(0)
     expect(screen.getAllByText('指定时间').length).toBeGreaterThan(0)
   })
 
+  it('月历：方向键移动、翻月，节气写在格子里', () => {
+    setup()
+    fireEvent.click(screen.getByRole('button', { name: /手动排卦/ }))
+    fireEvent.click(within(screen.getByRole('group', { name: '起卦时间' })).getByRole('button', { name: '指定时间' }))
+    const dialog = screen.getByRole('dialog', { name: '指定起卦时间' })
+    expect(within(dialog).getByRole('button', { name: '2025年6月5日 芒种' })).toBeTruthy()
+
+    const grid = within(dialog).getByRole('group', { name: '2025年06月' })
+    fireEvent.keyDown(grid, { key: 'PageDown' })
+    expect(within(dialog).getByRole('group', { name: '2025年07月' })).toBeTruthy()
+    fireEvent.click(within(dialog).getByRole('button', { name: '上一年' }))
+    expect(within(dialog).getByRole('group', { name: '2024年07月' })).toBeTruthy()
+  })
+
   it('切换起卦方式后保留指定时间，时间起卦按指定时间推演', async () => {
     setup()
     fireEvent.click(screen.getByRole('button', { name: /手动排卦/ }))
     fireEvent.click(within(screen.getByRole('group', { name: '起卦时间' })).getByRole('button', { name: '指定时间' }))
-    fireEvent.change(screen.getByLabelText('指定起卦时间'), { target: { value: '2025-06-15T09:20' } })
+    pickJune15At0920()
 
     fireEvent.click(screen.getByRole('button', { name: /时间起卦/ }))
     expect(screen.getByText('使用指定时间')).toBeTruthy()
     expect(screen.getAllByText('2025-06-15 09:20:00').length).toBeGreaterThan(0)
+    // 换了起卦方式，选择器保持收起
+    expect(screen.queryByRole('dialog', { name: '指定起卦时间' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: '点击以指定时间起卦' }))
     await waitFor(() => expect(window.location.pathname).toBe('/result'))
     expect(screen.getAllByText('2025-06-15 09:20:00').length).toBeGreaterThan(0)

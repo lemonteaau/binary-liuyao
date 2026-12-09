@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, useState } from 'react'
 import type { Dispatch, ReactNode, SetStateAction } from 'react'
-import { CAST_TIME_MAX, CAST_TIME_MIN, wallTimeInZone, zonedWallTimeToDate } from '@/lib/cast-time'
-import { cn } from '@/lib/cn'
+import { DateTimePicker } from '@/components/DateTimePicker'
+import { wallTimeInZone, zonedWallTimeToDate } from '@/lib/cast-time'
 import { useLocale } from '@/lib/i18n'
 import { formatTimezone } from '@/lib/timezone-display'
 
@@ -59,7 +59,11 @@ export function CastTimeControl({ timezone, disabled = false }: { timezone: stri
   // 时区名称按指定的那天取，夏令时与否才对得上
   const zoneName = formatTimezone(timezone, customDate ?? undefined, locale)
 
+  // 刚点“指定时间”时直接展开选择器；切换起卦方式重新挂载时保持收起
+  const [justChose, setJustChose] = useState(false)
+
   function choose(custom: boolean) {
+    setJustChose(custom && !state.custom)
     setState((previous) => ({
       custom,
       // 第一次切到指定时间时先填上此刻，用户只需改动差的部分
@@ -94,20 +98,14 @@ export function CastTimeControl({ timezone, disabled = false }: { timezone: stri
       </div>
       {state.custom && (
         <>
-          <input
-            type="datetime-local"
-            className={cn('cast-time-input', invalid && 'cast-time-input-invalid')}
+          <DateTimePicker
             value={state.value}
-            min={CAST_TIME_MIN}
-            max={CAST_TIME_MAX}
-            step={60}
+            onChange={(value) => setState((previous) => ({ ...previous, value }))}
+            timezone={timezone}
+            label={isEn ? 'Specified casting time' : '指定起卦时间'}
             disabled={disabled}
-            aria-invalid={invalid}
-            aria-label={isEn ? 'Specified casting time' : '指定起卦时间'}
-            onChange={(event) => {
-              const value = event.target.value
-              setState((previous) => ({ ...previous, value }))
-            }}
+            invalid={invalid}
+            defaultOpen={justChose}
           />
           {invalid ? (
             <p className="cast-time-note cast-time-note-error" role="alert">

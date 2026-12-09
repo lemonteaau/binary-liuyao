@@ -5202,32 +5202,6 @@ html[data-motion="off"] *::after {
   opacity: 0.6;
 }
 
-.cast-time-input {
-  width: 100%;
-  min-width: 0;
-  border: 1px solid var(--color-edge);
-  background: var(--color-void);
-  padding: 0.5rem 0.75rem;
-  color: var(--color-ink);
-  color-scheme: dark;
-  font-size: 1rem;
-  letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
-}
-
-.cast-time-input:focus {
-  border-color: var(--color-signal);
-  outline: none;
-}
-
-.cast-time-input:disabled {
-  opacity: 0.6;
-}
-
-.cast-time-input-invalid {
-  border-color: var(--color-flux);
-}
-
 .cast-time-note {
   font-size: 0.875rem;
   line-height: 1.6;
@@ -5236,4 +5210,396 @@ html[data-motion="off"] *::after {
 
 .cast-time-note-error {
   color: var(--color-flux);
+}
+
+/* 起卦日期时间选择器 */
+.dt-picker {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.dt-picker-trigger {
+  display: flex;
+  width: 100%;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-edge);
+  background: var(--color-void);
+  color: var(--color-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+
+.dt-picker-trigger:hover:not(:disabled),
+.dt-picker[data-open="true"] .dt-picker-trigger {
+  border-color: var(--color-signal);
+}
+
+.dt-picker-trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.dt-picker[data-invalid] .dt-picker-trigger {
+  border-color: var(--color-flux);
+}
+
+.dt-picker-trigger-text {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.dt-picker-value {
+  color: var(--color-signal);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+
+.dt-picker-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.9rem;
+  color: var(--color-fog);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+}
+
+.dt-picker-caret {
+  flex: 0 0 auto;
+  color: var(--color-fog);
+  transition: transform 120ms ease;
+}
+
+.dt-picker[data-open="true"] .dt-picker-caret {
+  transform: rotate(180deg);
+}
+
+.dt-picker-panel {
+  margin-top: 4px;
+  border: 1px solid var(--color-edge-bright);
+  background: var(--color-surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.dt-picker-body {
+  display: grid;
+  gap: 0;
+}
+
+.dt-picker-calendar,
+.dt-picker-time {
+  padding: 0.75rem;
+}
+
+.dt-picker-time {
+  border-top: 1px solid var(--color-edge);
+}
+
+@container (min-width: 34rem) {
+  .dt-picker-body {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+
+  .dt-picker-time {
+    border-top: 0;
+    border-left: 1px solid var(--color-edge);
+  }
+}
+
+.dt-picker-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.dt-picker-month {
+  flex: 1 1 auto;
+  text-align: center;
+  color: var(--color-ink);
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-picker-nav-btn {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-edge);
+  color: var(--color-fog);
+  font-size: 1rem;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.dt-picker-nav-btn:hover:not(:disabled) {
+  border-color: var(--color-signal);
+  color: var(--color-signal);
+}
+
+.dt-picker-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.dt-picker-weekdays,
+.dt-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.dt-picker-weekdays {
+  margin-bottom: 2px;
+  color: var(--color-fog);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+.dt-picker-weekdays span {
+  padding: 0.2rem 0;
+}
+
+.dt-picker-day {
+  position: relative;
+  display: flex;
+  min-height: 2.75rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.05rem;
+  border: 1px solid transparent;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  transition: border-color 100ms ease, background-color 100ms ease;
+}
+
+.dt-picker-day:hover:not(:disabled) {
+  border-color: var(--color-edge-bright);
+  background: color-mix(in srgb, var(--color-signal) 5%, transparent);
+}
+
+.dt-picker-day:focus-visible {
+  outline: 1px dashed var(--color-signal);
+  outline-offset: -3px;
+}
+
+.dt-picker-day-num {
+  font-size: 0.9375rem;
+  line-height: 1.1;
+}
+
+.dt-picker-day-lunar {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-fog);
+  font-size: 0.625rem;
+  line-height: 1.1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.dt-picker-day.is-term .dt-picker-day-lunar {
+  color: var(--color-signal);
+}
+
+.dt-picker-day.is-outside {
+  opacity: 0.35;
+}
+
+.dt-picker-day.is-today .dt-picker-day-num {
+  text-decoration: underline;
+  text-decoration-color: var(--color-signal);
+  text-underline-offset: 3px;
+}
+
+.dt-picker-day[aria-pressed="true"] {
+  border-color: var(--color-signal);
+  background: color-mix(in srgb, var(--color-signal) 14%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-signal) 25%, transparent);
+}
+
+.dt-picker-day[aria-pressed="true"] .dt-picker-day-num,
+.dt-picker-day[aria-pressed="true"] .dt-picker-day-lunar {
+  color: var(--color-signal);
+}
+
+.dt-picker-day:disabled {
+  opacity: 0.15;
+  cursor: not-allowed;
+}
+
+.dt-picker-clock {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.dt-picker-segment {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+
+.dt-picker-segment-label,
+.dt-picker-shichen-label {
+  color: var(--color-fog);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+}
+
+.dt-picker-segment-row {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-edge);
+  background: var(--color-void);
+}
+
+.dt-picker-segment-row:focus-within {
+  border-color: var(--color-signal);
+}
+
+.dt-picker-step {
+  display: inline-flex;
+  width: 2rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-fog);
+  transition: color 120ms ease;
+}
+
+.dt-picker-step:hover {
+  color: var(--color-signal);
+}
+
+.dt-picker-segment-input {
+  width: 2.6ch;
+  border: 0;
+  background: transparent;
+  color: var(--color-signal);
+  font: inherit;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  outline: none;
+}
+
+.dt-picker-colon {
+  padding-bottom: 0.55rem;
+  color: var(--color-signal);
+  font-size: 1.5rem;
+  animation: dt-picker-blink 1.2s steps(1) infinite;
+}
+
+@keyframes dt-picker-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-picker-colon {
+    animation: none;
+  }
+}
+
+.dt-picker-shichen-label {
+  margin: 0.9rem 0 0.4rem;
+}
+
+.dt-picker-shichen {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+}
+
+@container (min-width: 34rem) {
+  .dt-picker-shichen {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.dt-picker-branch {
+  display: flex;
+  min-height: 2.75rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.05rem;
+  border: 1px solid var(--color-edge);
+  color: var(--color-ink);
+  transition: border-color 100ms ease, background-color 100ms ease;
+}
+
+.dt-picker-branch:hover {
+  border-color: var(--color-edge-bright);
+}
+
+.dt-picker-branch[aria-pressed="true"] {
+  border-color: var(--color-signal);
+  background: color-mix(in srgb, var(--color-signal) 14%, transparent);
+  color: var(--color-signal);
+}
+
+.dt-picker-branch-char {
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+.dt-picker-branch-range {
+  color: var(--color-fog);
+  font-size: 0.625rem;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-picker-branch[aria-pressed="true"] .dt-picker-branch-range {
+  color: var(--color-signal);
+}
+
+.dt-picker-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid var(--color-edge);
+}
+
+.dt-picker-footer-btn {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  border: 1px solid var(--color-edge);
+  padding: 0.35rem 1rem;
+  color: var(--color-fog);
+  font-size: 0.9375rem;
+  letter-spacing: 0.12em;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.dt-picker-footer-btn:hover {
+  border-color: var(--color-edge-bright);
+  color: var(--color-ink);
+}
+
+.dt-picker-footer-btn.is-primary {
+  border-color: var(--color-signal);
+  color: var(--color-signal);
+}
+
+.dt-picker-footer-btn.is-primary:hover {
+  background: color-mix(in srgb, var(--color-signal) 12%, transparent);
 }
