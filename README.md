@@ -1,4 +1,6 @@
-# HEX//64
+# [HEX//64](https://liuyao.lemontea.xyz)
+
+<a href="https://liuyao.lemontea.xyz"><img src="docs/readme-banner.png" alt="HEX//64 六爻排盘：摇铜钱、一键排盘、交给 AI 解读" width="100%" /></a>
 
 `HEX//64` 是一款运行在浏览器本地的六爻起卦与排盘工具，支持多种起卦方式、完整传统排盘以及适合交给 AI 解读的文本输出。
 
